@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>City on the Edge</title>
-<meta name="claude:search" content="City on the Edge: a five-minute browser strategy game about running Ulaanbaatar's buses and electricity. The player sends buses, redraws a bus line, cuts or boosts power, repairs failures and buys upgrades before public trust runs out. Three days to play: a winter day, Tsagaan Sar and a summer Naadam, plus a daily challenge that is the same for everyone. In Mongolian and English. Badges, a leaderboard and a score picture to share. Cartoon night map with landmarks such as Blue Sky Tower and Zaisan Memorial. Similar to Mini Metro style time-management games.">
+<meta name="claude:search" content="City on the Edge: a five-minute browser strategy game about running Ulaanbaatar's buses and electricity. The player sends buses, redraws a bus line, cuts or boosts power, repairs failures, charges electric buses, blocks spreading blackouts and survives rush hours before public trust runs out. Three days to play: a winter day, Tsagaan Sar and a summer Naadam, plus a daily challenge that is the same for everyone. In Mongolian and English. Badges, a leaderboard and a score picture to share. Cartoon night map with landmarks such as Blue Sky Tower and Zaisan Memorial. Similar to Mini Metro style time-management games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b1d45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,12 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 #bT .fl{background:var(--good)}
 #bT.warn .fl,#bP.warn .fl{background:var(--bad)}
 
+.eb{width:100%;min-height:44px;padding:0 10px;border-radius:12px;background:var(--raise);text-align:left;box-shadow:0 3px 0 #12143a}
+.eb .fl{background:#7dffe8}
+.eb.hold{background:var(--glow);color:var(--ink)}
+.eb.hold .fl{background:#b98222}
+.eb.hold.warn span:last-child,.eb.hold.warn svg{color:var(--ink)}
+.eb:active{transform:translateY(3px);box-shadow:none}
 #info{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:24px;font-size:14px;line-height:1.3}
 #info b{font:400 17px/1.2 var(--sign)}
 #info span{display:inline-flex;gap:4px;align-items:center;color:var(--dim)}
@@ -65,7 +71,7 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 @keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .pulse{animation:pu .8s infinite alternate}
 @keyframes pu{to{outline:5px solid var(--glow);outline-offset:1px}}
-.ups{display:grid;grid-template-columns:minmax(58px,.65fr) repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.ups{display:grid;grid-template-columns:minmax(52px,.8fr) repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
 #cash{align-self:center;font-size:13px;line-height:1.2;color:var(--dim)}
 #cash b{display:block;font:400 18px/1.1 var(--sign);color:var(--glow);font-variant-numeric:tabular-nums}
 .u{min-height:48px;border-radius:12px;background:var(--raise);color:var(--dim);font-size:13px;line-height:1.2;padding:4px 2px;display:grid;justify-items:center;align-content:center;gap:2px}
@@ -82,8 +88,8 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 .ev{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:5px 6px 5px 9px;min-height:38px;font-weight:700;border-radius:12px;background:#fff;color:var(--ink);font-size:14px;line-height:1.25;box-shadow:0 3px 0 #10123366}
 .ev.soon{background:var(--glow)}
 .ev svg{font-size:18px}
-.ev b{background:#1a1c4022;border-radius:7px;padding:3px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ev button{background:var(--ink);color:#fff;border-radius:9px;min-height:44px;margin:-3px -3px -3px 0;padding:0 10px;font-weight:700;white-space:nowrap}
+.ev b{flex:none;background:#1a1c4022;border-radius:7px;padding:3px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev button{flex:none;background:var(--ink);color:#fff;border-radius:9px;min-height:44px;margin:-3px -3px -3px 0;padding:0 10px;font-weight:700;white-space:nowrap}
 #toast{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);padding:7px 13px;border-radius:11px;background:#12143af0;font-size:14px;line-height:1.3;text-align:center;opacity:0;transition:opacity .15s;pointer-events:none}
 #toast.s{opacity:1}
 #frost{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at center,#fff0 52%,#dff1ffb8 100%)}
@@ -174,15 +180,22 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 #board label{display:block;font:400 18px/1.2 var(--sign);margin-top:22px}
 
 @media(max-width:480px){#snd em{display:none}}
+@media(max-width:859px),(max-height:520px){   /* keep the map in view: a slimmer charging bar with the same touch area, and warnings side by side */
+ .eb,.eb.hold{background:none;box-shadow:none;margin:-6px 0 -8px;position:relative;isolation:isolate}
+ .eb::before{content:'';position:absolute;inset:7px 0;border-radius:9px;background:var(--raise);z-index:-1}
+ .eb.hold::before{background:var(--glow)}
+ .eb:active{transform:none}.eb:active::before{background:var(--line)}
+ #ban{flex-wrap:nowrap}.ev.sm{flex:none}.ev.sm>span{display:none}
+}
 @media(max-width:380px){.days button{font-size:13px}.bar span:last-child{min-width:132px}.k{font-size:14px;column-gap:4px}.k svg.i{font-size:13px}.top{gap:9px}}
 @media(max-width:480px){html[lang=mn] .k{letter-spacing:-.03em;font-size:14px}}
-@media(max-width:480px),(max-height:520px){html[lang=mn] #kO.alert svg{display:none}html[lang=mn] #kO.alert span{grid-column:1/-1}}   /* 'Fix the plant' is long in Mongolian, so the flame makes room for it */
-@media(max-width:350px){.k,html[lang=mn] .k{font-size:12.5px;column-gap:3px}.ups{gap:4px;grid-template-columns:52px repeat(3,minmax(0,1fr))}.u b{font-size:12px;letter-spacing:-.02em}#cash b{font-size:16px}#info{gap:2px 8px}}
+@media(max-width:480px),(max-height:520px){html[lang=mn] #kO.alert svg{display:none}html[lang=mn] #kO.alert span{grid-column:1/-1}html[lang=mn] #u3 b{letter-spacing:-.05em}}   /* 'Fix the plant' is long in Mongolian, so the flame makes room for it */
+@media(max-width:350px){.k,html[lang=mn] .k{font-size:12.5px;column-gap:3px}.ups{gap:4px;grid-template-columns:50px repeat(4,minmax(0,1fr))}.u b{font-size:12px;letter-spacing:-.02em}#cash b{font-size:16px}#info{gap:2px 8px}.ev{font-size:13px;gap:5px}}
 @media(max-height:620px) and (orientation:portrait){.k{min-height:48px}.u{min-height:44px}#desk,.acts{gap:6px}}
 @media(min-width:860px),(orientation:landscape) and (max-height:520px){
  #app{grid-template:"map hud" auto "map desk" minmax(0,1fr)/minmax(0,1fr) 372px}
  #hud{padding:16px 18px 10px;gap:12px}
- #desk{padding:10px 18px 18px;align-content:start;gap:16px;overflow:auto}
+ #desk{padding:10px 18px 18px;align-content:start;gap:12px;overflow:auto}
  .top b{font-size:25px}
  #snd em{display:none}
  .k{min-height:clamp(84px,13vh,116px);grid-template-columns:auto;justify-items:center;row-gap:4px;font-size:16px}
@@ -198,9 +211,12 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
  .u>span{grid-area:1/2/3/3;font-size:15px;font-weight:700}
  #info{min-height:46px;align-content:start}
  .bar .tr{height:16px}
+ .eb:hover{filter:brightness(1.12)}
  .keys{display:block;font-size:14px;color:var(--dim);margin:0}
  .keys b{color:var(--snow)}
 }
+@media(min-width:860px) and (max-height:770px){#hud{padding:10px 18px 6px;gap:8px}#desk{gap:9px;padding-bottom:10px}#info{min-height:24px}.k{min-height:70px;row-gap:2px}.u{min-height:46px;padding:3px 14px}.ups{gap:6px}.keys{font-size:13px;line-height:1.3}}   /* small laptops: four upgrades have to fit */
+@media(min-width:860px) and (max-height:690px){#desk{gap:7px}.k{min-height:59px;row-gap:1px}.u{min-height:44px}.u em,.keys{display:none}.u>span{grid-row:1}}
 @media(orientation:landscape) and (max-height:520px){
  #app{grid-template-columns:minmax(0,1fr) 330px}
  #hud{padding:6px 10px 4px;gap:5px}
@@ -208,7 +224,7 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
  .top b{font-size:18px}
  .k{min-height:48px;grid-template-columns:auto auto;font-size:14px;row-gap:0}
  .k svg.i{font-size:14px}
- .ups{grid-template-columns:minmax(52px,.6fr) repeat(3,minmax(0,1fr))}
+ .ups{grid-template-columns:minmax(50px,.8fr) repeat(4,minmax(0,1fr))}
  #cash{display:block;font-size:13px}
  #cash b{font-size:16px}
  .u{min-height:44px;grid-template-columns:minmax(0,1fr);justify-items:center;padding:4px 1px}
@@ -237,6 +253,7 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
   </div>
   <div class="bar" id="bT"><span data-i="heart"></span><div class="tr"><div class="fl"></div></div><span></span></div>
   <div class="bar" id="bP"><span data-i="bolt"></span><div class="tr"><div class="fl"></div><div class="need"></div></div><span></span></div>
+  <button class="bar eb" id="bE" aria-label="Electric bus charging: on or on hold"><span data-i="bus"></span><div class="tr"><div class="fl"></div></div><span></span></button>
  </header>
  <main id="map">
   <canvas id="cv" role="img" aria-label="Map of five city districts, the coal plant and the wind farm"></canvas>
@@ -249,7 +266,7 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
   <div id="info"></div>
   <div class="acts" id="acts"></div>
   <div class="ups" id="ups"></div>
-  <p class="keys" id="keys"><b>1 to 5</b> district, <b>B</b> bus, <b>R</b> crew, <b>C</b> cut, <b>O</b> overdrive, <b>V</b> battery, <b>L</b> line, <b>Space</b> pause</p>
+  <p class="keys" id="keys"><b>1 to 5</b> district, <b>B</b> bus, <b>R</b> crew, <b>C</b> cut, <b>O</b> overdrive, <b>V</b> battery, <b>L</b> line, <b>E</b> charging, <b>Space</b> pause</p>
  </section>
 </div>
 
@@ -301,7 +318,7 @@ const TUNE = {
   coldAfter: 14,            // seconds in the dark before the pain gets 50% worse
 
   // Electricity
-  coalPower: 88,            // higher = easier
+  coalPower: 91,            // higher = easier
   windMin: 6, windMax: 28,  // wind keeps changing between these
   powerNeed: 1.0,           // all electricity demand. 1.1 = 10% harder
   batterySize: 300, batteryPower: 22,
@@ -338,9 +355,27 @@ const TUNE = {
   // The three days you can play. 1.1 = 10% more
   days: {
     winter:  { power: 1.00, people: 1.00, coal: 1.00 },
-    tsagaan: { power: 1.03, people: 0.93, coal: 0.98 },
+    tsagaan: { power: 1.02, people: 0.93, coal: 0.98 },
     naadam:  { power: 1.01, people: 1.00, coal: 0.92 }
   },
+
+  // Rush hours: when they start (0 = morning, 1 = midnight), and what they do
+  rushTimes: [0.083, 0.639],
+  rushCrowd: 1.30,          // passengers everywhere during a rush hour
+  rushPay: 1.5,             // each passenger pays this many times more then
+
+  // Electric buses
+  evSpeed: 1.25, evPay: 1.5,   // faster, and each passenger earns more
+  evDrain: 0.018,           // battery used each second of driving (1 = full)
+  evCold: 1.6,              // a cold snap drains batteries this many times faster
+  evLow: 0.30,              // plugs in by itself below this
+  evCharge: 0.10,           // battery gained each second while charging
+  evPower: 8,               // electricity each charging bus takes from the city
+  evEmpty: 0.45,            // speed of a bus with an empty battery
+
+  // Blackouts that spread
+  spreadAfter: 18,          // seconds until an unrepaired blackout jumps to a neighbour
+  spreadWarn: 8,            // how many of those seconds you can see it coming
 
   // Repairs, upgrades, scoring
   crewSpeed: 1.3, fixBlackout: 5, fixBus: 4, fixPlant: 7,
@@ -356,9 +391,11 @@ const DIST = [[0,5,5.5,9.5,7,4],[5,0,4,6,7.5,7],[5.5,4,0,5,4.5,5],[9.5,6,5,0,6,8
 const POWER_DAY = [[0,.8],[.12,1.02],[.3,.95],[.5,.95],[.65,1.12],[.8,1.3],[.92,1.24],[1,1.1]];
 const CROWD_DAY = [[0,.9],[.1,1.3],[.25,.95],[.5,1],[.66,1.45],[.82,1.5],[1,1]];
 const PLANT = 5;
-const UP = [['Bigger buses','+7 seats, 10% faster'],['More power','+9 power, bigger battery'],['Faster crew','40% faster, clears jams']];
+const UP = [['Seats','+7 seats, 10% faster'],['Power','+9 power, bigger battery'],['Crew','40% faster, clears jams'],['Electric','One more electric bus']];
 // What each event does. The words in quotes after need, coal, slow, crowd, all and pay name a number in TUNE.
 const EVT = {
+  fault:    {i:'bolt', soon:'{0} transformer fails in',now:'{0} transformer',dur:4,named:1,fault:1,why:'a transformer burned out'},
+  peak:     {i:'people',soon:'Rush hour in',       now:'Rush hour',      dur:20,all:'rushCrowd',pay:'rushPay',say:'Rush hour! Every stop fills up, and fares pay more'},
   cold:     {i:'snow', soon:'Cold snap in',        now:'Cold snap',      dur:22,need:'coldSnapNeed',chill:1,say:'Cold snap! Homes need more power',why:'the cold snap hit'},
   concert:  {i:'note', soon:'{0} concert ends in', now:'{0} crowd',      dur:14,crowd:'concertCrowd',named:1,say:'The concert is over. Send buses to {0}'},
   bus:      {i:'bus',  soon:'Bus failing in',      now:'',               dur:0},
@@ -373,12 +410,12 @@ const EVT = {
   fry:      {i:'bowl', soon:'Khuushuur rush in',   now:'Khuushuur rush', dur:18,need:'kitchenNeed',say:'Every stall is frying khuushuur. Homes need more power',why:'every stall fried khuushuur at once'}
 };
 const DAY = {
-  winter: {n:'Winter day', i:'snow',deck:['cold','concert','bus','fuel','smog','wrestling'],p:'Keep the buses moving and the lights on until midnight.',hi:'Good morning. Keep the city running'},
-  tsagaan:{n:'Tsagaan Sar',i:'gift',deck:['cold','visits','bus','buuz','wrestling','fuel'], p:'Families visit all over the city and every kitchen steams buuz.',hi:'Happy Tsagaan Sar! Get everyone to their family'},
-  naadam: {n:'Naadam',     i:'flag',deck:['opening','race','bus','fry','storm','fuel'],     p:'Stadium crowds, horse races and summer storms.',hi:'Happy Naadam! The whole city is going out'}
+  winter: {n:'Winter day', i:'snow',deck:['cold','concert','bus','fuel','smog','wrestling','fault'],p:'Keep the buses moving and the lights on until midnight.',hi:'Good morning. Keep the city running'},
+  tsagaan:{n:'Tsagaan Sar',i:'gift',deck:['cold','visits','bus','buuz','wrestling','fuel','fault'], p:'Families visit all over the city and every kitchen steams buuz.',hi:'Happy Tsagaan Sar! Get everyone to their family'},
+  naadam: {n:'Naadam',     i:'flag',deck:['opening','race','bus','fry','storm','fuel','fault'],     p:'Stadium crowds, horse races and summer storms.',hi:'Happy Naadam! The whole city is going out'}
 };
 const DAY_IDS = Object.keys(DAY);
-const RULES = 2, STEP = 1/60;   // raise RULES when a change here would give an old round a different score
+const RULES = 3, STEP = 1/60;   // raise RULES when a change here would give an old round a different score
 
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
 const curve = (c,x) => { for(let i=1;i<c.length;i++) if(x<=c[i][0]){const a=c[i-1],b=c[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);} return c[c.length-1][1]; };
@@ -388,14 +425,14 @@ const clock = t => { const m=Math.floor((6+18*Math.min(1,t/TUNE.roundSeconds))*6
 let S, emit = () => {};
 function newGame(seed,day='winter'){
   seed=(seed??Math.random()*2**31)|0;
-  return {day,seed,rs:seed,ro:seed^0x5bd1e995,k:0,log:[],t:0,over:0,trust:TUNE.startTrust,score:0,money:0,combo:1,cm:0,up:[0,0,0],sel:2,
-    d:NEED.map(()=>({w:6,dark:0,dt:0,jam:0,full:0})),
-    bus:[0,2,3].map((n,i)=>({at:n,from:n,to:-1,t:0,goal:-1,load:0,wait:.4+i*.5,broken:0,will:0})),
+  return {day,seed,rs:seed,ro:seed^0x5bd1e995,k:0,log:[],t:0,over:0,trust:TUNE.startTrust,score:0,money:0,combo:1,cm:0,up:[0,0,0,0],hold:0,pk:0,sel:2,
+    d:NEED.map(()=>({w:6,dark:0,dt:0,jam:0,full:0,sp:0,to:-1})),
+    bus:[0,2,3].map((n,i)=>({at:n,from:n,to:-1,t:0,goal:-1,load:0,wait:.4+i*.5,broken:0,will:0,e:i?0:1,c:1,chg:0,plug:0})),
     crew:{at:2,from:2,to:-1,t:0,goal:-1,work:0,need:0},
     line:[0,1,2,3,4],draw:null,last:[-9,-9,-9,-9,-9],busCd:0,
     od:0,heat:0,plant:0,bat:TUNE.batterySize*.6,batOn:0,strain:0,wind:18,windTo:20,windT:6,
     ev:[],nextEv:TUNE.firstEvent,bag:[],evN:0,tut:0,need:1,
-    lost:{blackout:0,cut:0,crowd:0},darkBy:[0,0,0,0,0],crowdBy:[0,0,0,0,0],cutBy:[0,0,0,0,0],n:{blackout:0,plant:0,fixed:0,rode:0,combo:1},first:null};
+    lost:{blackout:0,cut:0,crowd:0},darkBy:[0,0,0,0,0],crowdBy:[0,0,0,0,0],cutBy:[0,0,0,0,0],n:{blackout:0,plant:0,fixed:0,rode:0,combo:1,spread:0,blocked:0},first:null};
 }
 // Two streams of chance: 'rs' for wind and events, 'ro' for overdrive. So what you do never changes which events come.
 function rnd(q='rs'){ let t=S[q]=(S[q]+0x6D2B79F5)|0; t=Math.imul(t^t>>>15,1|t); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }
@@ -412,7 +449,9 @@ function needOf(i,raw){
   for(const n of NEAR[i]) if(S.d[n].dark===2) v*=1.05;   // neighbours carry the extra load
   return v;
 }
-const demand = () => S.d.reduce((a,_,i)=>a+needOf(i),0);
+const charging = () => S.bus.filter(b=>b.chg).length;
+const demand = () => S.d.reduce((a,_,i)=>a+needOf(i),0)+charging()*TUNE.evPower;
+const threat = i => S.d.findIndex(d=>d.dark===2&&d.to===i);   // which blackout is about to jump to district i, or -1
 function supply(){
   let c=TUNE.coalPower*today().coal*(S.plant?.5:1)*effect('coal');
   if(S.od) c+=TUNE.overdrivePower;
@@ -493,18 +532,24 @@ function step(dt){
     if(f&&!d.full){ S.combo=Math.max(1,S.combo-1); S.cm=0; emit('full',i); }
     d.full=f?1:0;
   });
+  if(!S.tut) spread(dt);
   if(!dark&&!full) S.trust=Math.min(100,S.trust+TUNE.trustGain*dt);
   if(!S.tut) S.score+=(5-dark)*1.5*S.combo*dt;
   // buses
   S.busCd=Math.max(0,S.busCd-dt);
   for(const b of S.bus){
-    if(b.broken) continue;
+    if(b.broken){ b.chg=0; continue; }
     if(b.at>=0){
+      if(b.chg){ // plugged in at a stop
+        b.c=Math.min(1,b.c+TUNE.evCharge*(S.up[3]>2?2:1)*dt);
+        if(b.c<1&&!S.hold&&!S.d[b.at].dark) continue; b.chg=0;
+      }
       b.wait-=dt;   // buses keep a gap so they do not bunch up
       if(b.wait<=0&&(S.tut||S.t-S.last[b.at]>=3)){ S.last[b.at]=S.t; const n=nextStop(b.at); if(n!==b.at) go(b,n); else b.wait=1; }
       continue;
     }
-    const v=TUNE.busSpeed*(1+.1*S.up[0])*(b.goal>=0?1.6:1)*(active('cold')?.87:1)*effect('slow');
+    const v=TUNE.busSpeed*(1+.1*S.up[0])*(b.goal>=0?1.6:1)*(active('cold')?.87:1)*effect('slow')*(b.e?(b.c>0?TUNE.evSpeed:TUNE.evEmpty):1);
+    b.chg=0; if(b.e&&b.c>0&&!S.tut){ b.c-=TUNE.evDrain*(active('cold')?TUNE.evCold:1)*dt; if(b.c<=0){ b.c=0; emit('evflat'); } }
     if(travel(b,v,dt)) serve(b);
   }
   // repair crew
@@ -524,13 +569,30 @@ function hurt(k,p){ if(S.tut) return; S.trust-=p; S.lost[k]+=p; }
 function serve(b){
   const d=S.d[b.at]; b.goal=-1;
   if(b.load){
-    const n=b.load; b.load=0; S.n.rode+=n; S.money+=n*effect('pay'); S.score+=n*10*S.combo; S.trust=Math.min(100,S.trust+n*.012);
+    const n=b.load; b.load=0; S.n.rode+=n; S.money+=n*effect('pay')*(b.e?TUNE.evPay:1); S.score+=n*10*S.combo; S.trust=Math.min(100,S.trust+n*.012);
     if(!S.d.some(q=>q.dark)&&S.combo<TUNE.comboMax){ S.cm+=n; if(S.cm>=TUNE.comboStep*S.combo){ S.cm=0; S.combo++; S.n.combo=Math.max(S.n.combo,S.combo); emit('combo'); } }
     emit('deliver',{d:b.at,n});
   }
   if(b.will){ b.will=0; b.broken=1; emit('busbroke',b.at); return; }
   b.load=Math.min(seats(),Math.floor(d.w)); d.w-=b.load;
   b.wait=.7+d.jam*1.4;
+  if(b.e&&!S.hold&&!S.tut&&!d.dark&&(b.c<TUNE.evLow||(b.plug&&b.c<.85))){ b.chg=1; emit('plug',b.at); }
+  b.plug=0;
+}
+function spread(dt){ // a blackout nobody repairs jumps to a neighbour. A district you cut in time blocks it
+  S.d.forEach((d,i)=>{
+    if(d.dark!==2){ if(d.to>=0) emit('stopped',i); d.sp=0; d.to=-1; return; }
+    d.sp+=dt;
+    if(d.to<0&&d.sp>=TUNE.spreadAfter-TUNE.spreadWarn){
+      const L=NEAR[i].filter(n=>!S.d[n].dark&&threat(n)<0); if(!L.length){ d.sp=0; return; }
+      d.to=L.reduce((a,b)=>needOf(b)>needOf(a)?b:a); emit('spread',{from:i,to:d.to});
+    }
+    if(d.to>=0&&d.sp>=TUNE.spreadAfter){
+      const n=d.to; d.to=-1; d.sp=0;
+      if(S.d[n].dark===1){ S.n.blocked++; S.score+=300*S.combo; S.trust=Math.min(100,S.trust+2); emit('blocked',n); }
+      else if(!S.d[n].dark){ S.n.spread++; blackout(n); }
+    }
+  });
 }
 function blackout(i){
   if(i<0) return;
@@ -554,11 +616,13 @@ function events(dt){
     if(e.warn>0){ e.warn-=dt; if(e.warn<=0){
       if(e.k==='bus'){ const ok=S.bus.filter(b=>!b.broken&&!b.will), n=rnd(); if(ok.length) ok[Math.floor(n*ok.length)].will=1; }
       if(EVT[e.k].jolt) S.strain=Math.min(.9,S.strain+TUNE[EVT[e.k].jolt]);
+      if(EVT[e.k].fault){ const c=S.d[e.d].dark===1; e.safe=c?1:0; if(!S.d[e.d].dark) blackout(e.d); if(c){ S.n.blocked++; S.score+=300*S.combo; } }
       emit('event',e); } }
     else { e.left-=dt; if(e.left<=0&&e.k!=='bus'){ S.score+=200*S.combo; emit('evend',e); } }
   }
   S.ev=S.ev.filter(e=>e.warn>0||e.left>0);
   if(S.tut) return;
+  if(S.pk<TUNE.rushTimes.length&&S.t>=TUNE.rushTimes[S.pk]*TUNE.roundSeconds-5){ S.pk++; S.ev.push({k:'peak',d:-1,warn:5,left:EVT.peak.dur}); S.nextEv=Math.max(S.nextEv,9); emit('warn','peak'); }
   S.nextEv-=dt;
   if(S.nextEv<=0&&S.t<TUNE.roundSeconds-18){
     if(!S.bag.length){
@@ -605,16 +669,17 @@ const act = {
     S.line=l; emit('drawn'); return true;
   },
   point(i){ if(i===PLANT||S.draw.includes(i)) return true; S.draw.push(i); emit('point',i); if(S.draw.length===5) act.line(); return true; },
+  charge(){ S.hold=S.hold?0:1; if(!S.hold) for(const b of S.bus) b.plug=1; emit('hold'); return true; },
   up(k){
     const l=S.up[k]; if(l>=3) return 'Already fully upgraded';
     const c=TUNE.upgradeCost[l]; if(S.money<c) return ['You need ₮{0} more',c-Math.floor(S.money)];
-    S.money-=c; S.up[k]++; emit('up',k); return true;
+    S.money-=c; S.up[k]++; if(k===3){ const b=S.bus.find(b=>!b.e); if(b){ b.e=1; b.c=1; } } emit('up',k); return true;
   },
   rush(){ const e=S.ev.find(e=>e.k==='fuel'); if(!e) return true; if(S.money<80) return 'You need ₮80 to rush the trucks'; S.money-=80; S.ev=S.ev.filter(q=>q!==e); emit('rush'); return true; },
   nodraw(){ S.draw=null; return true; }
 };
 /* ---------- A round is its seed, its day and the moves you made, so it can be played again exactly ---------- */
-const ACTS = ['select','bus','crew','cut','over','bat','line','up','rush','nodraw'];
+const ACTS = ['select','bus','crew','cut','over','bat','line','up','rush','nodraw','charge'];
 function move(name,v=0){ // do something and write it down: when, what, where
   if(S.over) return 'The day is over'; const k=S.k, r=act[name](v); if(r===true&&S.log) S.log.push(k,ACTS.indexOf(name),v); return r;
 }
@@ -624,7 +689,7 @@ function replay(seed,day,log){ // the state at the end of the round, or null if 
     if(!DAY[day]||log.length%3) return null;
     S=newGame(seed,day); S.log=null;
     for(let i=0;i<log.length;i+=3){
-      const k=log[i], a=ACTS[log[i+1]], v=log[i+2]; if(!a||!Number.isInteger(v)||v<0||v>(a==='up'?2:5)) return null;
+      const k=log[i], a=ACTS[log[i+1]], v=log[i+2]; if(!a||!Number.isInteger(v)||v<0||v>(a==='up'?3:5)) return null;
       while(S.k<k&&!S.over) step(STEP);
       if(S.over||S.k!==k||act[a](v)!==true) return null;
     }
@@ -667,11 +732,18 @@ const MN = {
 'Send bus':'Автобус','Send crew':'Засварчин','Cut power':'Тог салгах','Turn on':'Тог өгөх','Overdrive':'Дээд хүч','Stop now':'Зогсоох','Fix plant':'Станц засах','Battery':'Батарей','New line':'Чиглэл','Cancel':'Болих','Done':'Болсон',
 'Ready in {0} s':'{0} сек дараа','Nearest: {0} s':'Ойрх нь {0} сек','Pick a district':'Дүүрэг сонго','None free':'Сул нь алга','Nothing broken':'Эвдрэл алга','Fixing, {0} s':'Засахад {0} сек','Driving':'Замдаа яваа','Fix it here':'Эндхийг засах','{0} broken, pick':'{0} эвдрэл бий','Already dark':'Тоггүй байна','Needs {0}':'Хэрэгцээ {0}','Frees {0}':'+{0} хүч','Crew on it':'Засаж байна','Half power':'Хагас хүчтэй',
 'Risk: low':'Эрсдэл бага','Risk: medium':'Эрсдэл дунд','Risk: high':'Эрсдэл өндөр','Still hot':'Халуун хэвээр','+{0} power':'+{0} хүч','{0}% full':'{0}% цэнэгтэй','On, {0}% full':'Асаалттай, {0}%','{0} of 5 stops':'{0}/5 буудал','{0} stops':'{0} буудал',
-'Bigger buses':'Том автобус','+7 seats, 10% faster':'+7 суудал, 10% хурдан','More power':'Илүү хүч','+9 power, bigger battery':'+9 хүч, том батарей','Faster crew':'Шуурхай баг','40% faster, clears jams':'40% хурдан, түгжрэл багасна','Max':'Дээд',
+'Seats':'Суудал','+7 seats, 10% faster':'+7 суудал, 10% хурдан','Power':'Хүч','+9 power, bigger battery':'+9 хүч, том батарей','Crew':'Засвар','40% faster, clears jams':'40% хурдан, түгжрэл багасна','Electric':'Цахилгаан','One more electric bus':'Дахин нэг цахилгаан автобус','Buses charge twice as fast':'Автобус 2 дахин хурдан цэнэглэнэ','Max':'Дээд',
 'You can afford an upgrade. Pick one of the blue buttons':'Сайжруулалт авах мөнгөтэй боллоо. Цэнхэр товчнуудаас сонгоорой','Rush ₮80':'Яаруул ₮80','{0} s':'{0} сек',
 'Bus coming':'Автобус явлаа','Crew coming':'Засварчид явлаа','Fixed!':'Заслаа!','Power cut':'Тог салгалаа','Lights on':'Тог ирлээ','Overdrive!':'Дээд хүч!','Cooling down':'Хөрж байна','Battery on: +{0} power':'Батарей аслаа: +{0} хүч','Battery off':'Батарей унтарлаа','Battery is empty':'Батарей дууслаа','Breakdown!':'Эвдэрлээ!',
 'The coal plant broke. Press Fix plant':'Цахилгаан станц эвдэрлээ. «Станц засах» товчийг дар','Blackout!':'Тог тасарлаа!','{0} went dark. Traffic lights are out':'{0} дүүрэг харанхуй боллоо. Гэрлэн дохио ажиллахгүй байна','Too crowded!':'Хэт олон хүн!','Combo ×{0}':'Комбо ×{0}','Bus broke down':'Автобус эвдэрлээ','A bus broke down in {0}. Send the crew':'{0} дүүрэгт автобус эвдэрлээ. Засварчин явуул','You got through it: +{0}':'Амжилттай давлаа: +{0}','Coal is here. Full power again':'Нүүрс ирлээ. Хүч бүрэн сэргэлээ','Time slows while you draw':'Чиглэл зурах үед цаг удааширна','New line: {0}':'Шинэ чиглэл: {0}',
 'Pick a district first':'Эхлээд дүүрэг сонго','Next bus in {0} s':'Дараагийн автобус {0} секундийн дараа','No bus is free right now':'Одоогоор сул автобус алга','Nothing is broken':'Эвдэрсэн зүйл алга','Tap the place you want to fix first':'Эхлээд засуулах газраа дар','The crew is already on it':'Засварчид хэдийн ажиллаж байна','Blackout here. Send the crew':'Энд тог тасарсан. Засварчин явуул','Battery is empty. It refills when you have spare power':'Батарей хоосон. Хүч илүүдэх үед өөрөө цэнэглэгдэнэ','You need ₮{0} more':'₮{0} дутуу байна','Already fully upgraded':'Дээд түвшинд хүрсэн','You need ₮80 to rush the trucks':'Нүүрсний машиныг яаруулахад ₮80 хэрэгтэй','The day is over':'Өдөр дууссан',
+'Electric bus charging: on or on hold':'Цахилгаан автобусны цэнэглэлт: асаалттай эсвэл түр зогссон','Auto charge, {0}%':'Автобусны цэнэг {0}%','Charging, uses {0}':'Цэнэглэхэд {0} хүч','Charging on hold':'Цэнэглэлт зогссон','Charging':'Цэнэглэж байна',
+'Electric buses use city power to charge. Tap the bus bar to put charging on hold':'Цахилгаан автобус хотын хүчээр цэнэглэгдэнэ. Түр зогсоох бол автобустай мөрийг дар','An electric bus is empty and crawling. Let it charge':'Цахилгаан автобусны цэнэг дуусаж, арай ядан явж байна. Цэнэглүүлээрэй','Charging on hold. More power for homes':'Цэнэглэлтийг түр зогсоолоо. Айл өрхөд илүү хүч үлдэнэ','Charging on. Buses plug in at the next stop':'Цэнэглэлт асаалттай. Автобус дараагийн буудал дээр цэнэглэгдэнэ','A bus went electric: faster, and earns 50% more':'Нэг автобус цахилгаан боллоо: илүү хурдан, 50% илүү орлоготой','Fast charging: buses charge twice as fast':'Хурдан цэнэглэгч: автобус хоёр дахин хурдан цэнэглэгдэнэ',
+'Spreading!':'Тархаж байна!','Blackout heading for {0}. Fix {1}, or cut {0} to block it':'Тог тасралт {0} дүүрэг рүү тархаж байна. {1} дүүргийг зас, эсвэл {0} дүүргийн тогийг салгаж зогсоо','Spread stopped':'Тархалт зогслоо','Blocked!':'Зогсоолоо!','You blocked it! Turn {0} back on':'Тархалтыг зогсоолоо! {0} дүүргийн тогийг буцааж залга','Blocked':'Хамгаалсан','Dark in {0} s':'Тасрахад {0} сек','Blocking it':'Хамгаалсан','Blocks it':'Тархахгүй',
+'Rush hour in':'Оргил цаг эхлэхэд','Rush hour':'Оргил цаг','Rush hour! Every stop fills up, and fares pay more':'Оргил цаг! Буудал бүр хүнээр дүүрч, орлого нэмэгдэнэ',
+'{0} transformer fails in':'{0}: трансформатор','{0} transformer':'{0}: шатсан','Cut {0} before its transformer blows':'Трансформатор нь шатахаас өмнө {0} дүүргийн тогийг салга','Saved!':'Аварлаа!','{0} was off when the transformer blew. Turn it back on':'Тогийг нь салгасан байсан тул {0} дүүрэг аврагдлаа. Буцааж залга','a transformer burned out':'трансформатор шатаж',
+'Blackouts. {0} was dark for {1} s, and {2} spread to a neighbour':'Тог тасралт. {0} дүүрэг {1} секунд харанхуй байв. Хөрш рүү {2} удаа тархсан','Next time, cut a neighbour to block a spreading blackout, then turn it back on.':'Дараагийн удаа хөрш дүүргийн тогийг түр салгаж тархалтыг зогсоогоод, дараа нь буцааж залгаарай.',
+'Firebreak':'Хотын хамгаалагч','Stop 2 blackouts in one day by cutting power first':'Нэг өдөрт тогийг урьдчилан салгаж 2 тасралт зогсоо','Electric violet':'Нил ягаан',
 'Cold snap in':'Хүйтний эрч чангарахад','Cold snap':'Хүйтний эрч чангарлаа','Cold snap! Homes need more power':'Хүйтний эрч чангарлаа! Айл өрхөд илүү хүч хэрэгтэй','the cold snap hit':'хүйтний эрч чангарч',
 '{0} concert ends in':'{0}: концерт дуусахад','{0} crowd':'{0}: олон хүн','The concert is over. Send buses to {0}':'Концерт дууслаа. {0} дүүрэг рүү автобус явуул','Bus failing in':'Автобус эвдрэхэд',
 'Fuel delay in':'Нүүрс хоцроход','Fuel delay':'Нүүрс хоцорлоо','Coal trucks are late. Less power for a while':'Нүүрсний машин хоцорч байна. Түр хугацаанд хүч багасна','the coal was late':'нүүрс хоцорч',
@@ -684,7 +756,7 @@ const MN = {
 'Thunderstorm in':'Аадар бороо ороход','Thunderstorm':'Аадар бороо','Lightning hit the grid! Strong wind, slow roads':'Цахилгаан шугамд аянга буулаа! Салхи хүчтэй, замын хөдөлгөөн удаан','lightning hit the grid':'шугамд аянга бууж',
 'Khuushuur rush in':'Хуушуур хайрахад','Khuushuur rush':'Хуушуурны цаг','Every stall is frying khuushuur. Homes need more power':'Бүх мухлаг хуушуур хайрч байна. Илүү хүч хэрэгтэй','every stall fried khuushuur at once':'бүх мухлаг зэрэг хуушуур хайрч',
 'the coal plant broke down':'цахилгаан станц эвдэрч','the wind dropped':'салхи намдаж','demand outgrew your power':'хэрэглээ хүчнээс давж',
-'People are waiting. Tap <b>Sükhbaatar</b> on the map.':'Хүмүүс хүлээж байна. Газрын зураг дээр <b>Сүхбаатар</b> дүүргийг дар.','Press <b>Send bus</b>. The nearest bus races there and earns you money.':'<b>Автобус</b> товчийг дар. Хамгийн ойрын автобус очиж, танд мөнгө олж өгнө.','You need more power than you have. Press <b>Overdrive</b>, but stop it before it overheats.':'Хүч хүрэлцэхгүй байна. <b>Дээд хүч</b> товчийг дар, гэхдээ хэт халахаас нь өмнө зогсоо.','Blackout! Dark streets jam up. Tap <b>Bayanzürkh</b>, then <b>Send crew</b>.':'Тог тасарлаа! Харанхуй гудамж түгжирнэ. Газрын зураг дээр <b>Баянзүрх</b> дүүргийг, дараа нь <b>Засварчин</b> товчийг дар.','Keep trust above zero until midnight. Good luck!':'Шөнө дунд хүртэл хотынхны итгэлийг тэгээс дээш байлга. Амжилт хүсье!','Skip':'Алгасах',
+'People are waiting. Tap <b>Sükhbaatar</b> on the map.':'Хүмүүс хүлээж байна. Газрын зураг дээр <b>Сүхбаатар</b> дүүргийг дар.','Press <b>Send bus</b>. The nearest bus races there and earns you money.':'<b>Автобус</b> товчийг дар. Хамгийн ойрын автобус очиж, танд мөнгө олж өгнө.','You need more power than you have. Press <b>Overdrive</b>, but stop it before it overheats.':'Хүч хүрэлцэхгүй байна. <b>Дээд хүч</b> товчийг дар, гэхдээ хэт халахаас нь өмнө зогсоо.','Blackout! It spreads if you wait. Tap <b>Bayanzürkh</b>, then <b>Send crew</b>.':'Тог тасарлаа! Удвал тархана. Газрын зураг дээр <b>Баянзүрх</b> дүүргийг, дараа нь <b>Засварчин</b> товчийг дар.','Keep trust above zero until midnight. Good luck!':'Шөнө дунд хүртэл хотынхны итгэлийг тэгээс дээш байлга. Амжилт хүсье!','Skip':'Алгасах',
 'Paused':'Түр зогссон','The city waits for you.':'Хот таныг хүлээж байна.','Keep going':'Үргэлжлүүлэх','Start over':'Дахин эхлэх','Change day':'Өдөр солих',
 'The city made it to midnight':'Хот шөнө дунд хүртэл тэсэж чадлаа','The city lost its trust in you':'Хотынхон танд итгэхээ больлоо','You finished with {0} trust and moved {1} people.':'Та өдрийг {0} итгэлтэй дуусгаж, {1} зорчигч тээвэрлэлээ.','You held on until {0} and moved {1} people.':'Та {0} цаг хүртэл тэсэж, {1} зорчигч тээвэрлэлээ.','New best score':'Шинэ дээд оноо','Your best today':'Өнөөдрийн шинэ дээд оноо','Play again':'Дахин тоглох','What went wrong':'Юу буруу болов',
 '{0} unlocked':'Нээгдлээ: {0}','Use':'Хэрэглэх','In use':'Сонгосон','Use {0}':'{0} хэрэглэх',
@@ -762,7 +834,7 @@ let sum=0, ramp=null, artDay=''; const GRASS=['#1a4a48','#317055','#5b9f5c','#9c
 const season=(c,R=GRASS)=>{ if(typeof c!=='string'||c[0]!=='#'||c.length<7) return c; const v=i=>parseInt(c.substr(i,2),16)/255, l=clamp((v(1)*.3+v(3)*.59+v(5)*.11-.28)/.72,0,1)*(R.length-1), i=Math.min(R.length-2,l|0); return mix(R[i],R[i+1],l-i)+c.slice(7); };
 const land=(f,R=GRASS)=>{ const was=ramp; ramp=sum?R:null; f(); ramp=was; };
 /* What the player has picked in Rewards */
-const BUSES={orange:{n:'City orange',o:'#ff8238',c:'#fff3df'},blue:{n:'Sky blue',o:'#2f8fe0',c:'#eef7ff'},red:{n:'Express red',o:'#e0383e',c:'#ffe9e2'},green:{n:'Steppe green',o:'#2f9e63',c:'#f1fbe9'},gold:{n:'Gold',o:'#d99a1c',c:'#fff0b0',band:['#fff7d6']},khadag:{n:'Khadag blue',o:'#3f7fe0',c:'#bfe0ff',band:['#ffffff','#7db8ff','#ffffff']},naadam:{n:'Naadam',o:'#d8323c',c:'#ff8a7a',band:['#2f6fd0','#2f6fd0','#ffd24a']}};
+const BUSES={orange:{n:'City orange',o:'#ff8238',c:'#fff3df'},blue:{n:'Sky blue',o:'#2f8fe0',c:'#eef7ff'},red:{n:'Express red',o:'#e0383e',c:'#ffe9e2'},green:{n:'Steppe green',o:'#2f9e63',c:'#f1fbe9'},violet:{n:'Electric violet',o:'#8a4fe0',c:'#efe6ff',band:['#7dffe8']},gold:{n:'Gold',o:'#d99a1c',c:'#fff0b0',band:['#fff7d6']},khadag:{n:'Khadag blue',o:'#3f7fe0',c:'#bfe0ff',band:['#ffffff','#7db8ff','#ffffff']},naadam:{n:'Naadam',o:'#d8323c',c:'#ff8a7a',band:['#2f6fd0','#2f6fd0','#ffd24a']}};
 const LIGHTS={warm:{n:'Warm windows',w:['#ffdc94','#ffc562','#fff0c6','#ffb04c']},party:{n:'Garlands',bulbs:['#ff5f5a','#ffd24a','#5fdc8f','#6fc4ff']},ice:{n:'Ice blue',w:['#bfe8ff','#8fd2ff','#eaf8ff','#6fbcff'],bulbs:['#bfe8ff','#ffffff']},rainbow:{n:'Rainbow',w:['#ffa0b8','#ffd68a','#a2f0bf','#a6d4ff'],bulbs:['#ff5f7a','#ff9d45','#ffe05a','#5fdc8f','#5fb8ff','#b98aff']}};
 let skin=BUSES.orange;
 const paint=c=>{ if(!lights){ q.globalCompositeOperation='source-over'; return ramp?season(c,ramp):c; } q.globalCompositeOperation='destination-out'; return typeof c==='string'&&c.length===9?'#0000':'#000'; };
@@ -913,6 +985,7 @@ function drawPlant(){ // coal plant: cooling towers, boiler house, two tall chim
   shape('M-74 11C-68 0 -60 -7 -53 -7C-46 -6 -38 2 -32 11Q-54 16 -74 11Z',grad(-66,-6,-36,11,'#5a5a80','#33345c','#1f2046')); if(!sum) shape('M-60 -5Q-54 -9 -47 -4Q-52 -2 -54 -4Q-57 -1 -60 -5Z','#eef3ff'); line('M-46 -3L-12 -26','#6b6d98',3); line('M-46 -4.5L-12 -27.5','#f4f7ff',1.2);
   post(-26,15); post(56,14);
 }
+const drawElectric=()=>{ drawBusArt(); rect(-13,-22.5,20,3.6,grad(0,-22.5,0,-19,'#9ff5e6','#2fae9e')); for(const X of [-8.5,-3.5,1.5]) rect(X,-22.5,.7,3.6,'#17706a'); lamp(-18.5,-3.2,33.5,1.2,'#7dffe8'); };
 function drawBusArt(){ // seen from the side with its nose to the right
   if(lit){ const l=q.createLinearGradient(20,0,46,0); l.addColorStop(0,'#fff2b8a0'); l.addColorStop(1,'#fff2b800'); if(!lights){ q.fillStyle=l; q.beginPath(); q.moveTo(20,-6); q.lineTo(46,-9); q.lineTo(46,5); q.lineTo(20,-1); q.fill(); } }
   disc(1,2.5,22,3,'#14164870'); const O=lit?skin.o:mix(skin.o,'#6d6a8c',.62), C=lit?skin.c:mix(skin.c,'#8f8ca8',.6);
@@ -998,7 +1071,7 @@ function layout(size){   // give a size {width,height,dpr,sc,at} to paint for a 
   spr=PLACE.map((f,i)=>{ const art=()=>{ f(); festive(i); }; return [picture(SW,SH,SB,1,art,77+i*31),picture(SW,SH,SB,0,art,77+i*31)]; });
   plantSpr=[picture(SW,SH,SB,1,drawPlant,9),picture(SW,SH,SB,0,drawPlant,9)];
   puffPic=['#eceafc','#4a3c5c'].map(c=>{ const [p,k]=canvas(40,40),l=k.createRadialGradient(17,16,2,20,20,20); l.addColorStop(0,c+'e6'); l.addColorStop(.55,c+'99'); l.addColorStop(1,c+'00'); k.fillStyle=l; k.fillRect(0,0,40,40); return p; });
-  busPic=[picture(96,40,10,1,drawBusArt),picture(96,40,10,0,drawBusArt,1,'#10123f40')]; crewPic=picture(56,40,10,1,drawCrewArt); carPic=CAR.map(c=>picture(24,16,5,1,drawCar(c))); folk=picture(72,20,5,1,drawPeople);
+  busPic=[picture(96,40,10,1,drawBusArt),picture(96,40,10,0,drawBusArt,1,'#10123f40'),picture(96,40,10,1,drawElectric)]; crewPic=picture(56,40,10,1,drawCrewArt); carPic=CAR.map(c=>picture(24,16,5,1,drawCar(c))); folk=picture(72,20,5,1,drawPeople);
   const n=calm?0:maxDpr<1.5?34:Math.min(90,W*H/5200|0); flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,s:1+Math.random()*1.8,v:14+Math.random()*26}));
 }
 const font=(n,b)=>`${b?700:500} ${n}px "Golos Text",system-ui,sans-serif`;
@@ -1012,9 +1085,10 @@ function place(m,ox,oy){ // where a vehicle is on screen, and which way it faces
 }
 function drawBus(b,i){
   const [x,y,f0]=place(b,(i-1)*27,19); if(f0) vis.face[i]=f0; const f=vis.face[i];
-  g.save(); g.translate(x,y); g.scale(f,1); g.drawImage(busPic[b.broken?1:0],-48*sc,-30*sc,96*sc,40*sc); g.restore();
+  g.save(); g.translate(x,y); g.scale(f,1); g.drawImage(busPic[b.broken?1:b.e?2:0],-48*sc,-30*sc,96*sc,40*sc); g.restore();
   if(b.goal>=0){ g.strokeStyle='#fff'; g.lineWidth=2; g.beginPath(); for(const k of [0,1,2]){ g.moveTo(x-f*(23+k*3)*sc,y-(13-k*5)*sc); g.lineTo(x-f*(32+k*3)*sc,y-(13-k*5)*sc); } g.stroke(); }
   const ty=y-20*sc-16;
+  if(b.e&&!b.broken){ box(x-14,y+5*sc,28,7,3,'#1a1c40'); box(x-12.5,y+5*sc+1.5,25*clamp(b.c,.04,1),4,2,b.c<.15?'#ff6b83':'#7dffe8'); if(b.chg){ box(x-11,ty-3,22,19,6,'#7dffe8'); icon('bolt',x,ty+6.5+(calm?0:Math.sin(now/130)*1.5),15,'#1a1c40'); } }
   if(b.broken){ box(x-12,ty-3,24,18,6,'#ff4f6d'); icon('wrench',x,ty+6,14,'#fff'); }
   else if(b.load&&b.at<0){ box(x-12,ty,24,15,5,'#1a1c40e6'); g.font=font(13,1); g.fillStyle='#fff'; g.textAlign='center'; g.fillText(b.load,x,ty+12); }
 }
@@ -1074,6 +1148,10 @@ function render(dt){
   // smoke
   if(!calm&&mode!=='paused'&&puffs.length<40&&Math.random()<dt*(S.plant?9:S.od?15:7)){ const k=Math.random(), t=!S.plant&&k<.45; puffs.push({x:P[0]+(t?(k<.22?-52:-27):k<.72?20:36)*sc,y:P[1]-(S.plant?24:t?(k<.22?54:65):k<.72?93:85)*sc,a:0,b:!t&&(S.plant||S.heat>.6),z:t?1.5:1}); }
   puffs=puffs.filter(q=>(q.a+=dt*.42)<1); for(const q of puffs){ const r=(5+q.a*17)*q.z*sc; g.globalAlpha=(1-q.a)*.85; g.drawImage(puffPic[q.b?1:0],q.x+q.a*(12+S.wind)*sc-r,q.y-q.a*46*sc-r,r*2,r*2); } g.globalAlpha=1;
+  S.d.forEach((d,i)=>{ // a blackout creeping down the road to the next district
+    if(d.dark!==2||!(d.to>=0)) return; const f=clamp(1-(TUNE.spreadAfter-d.sp)/TUNE.spreadWarn,.03,1); g.lineCap='round';
+    for(const [c,w] of [['#1a1c40',9],['#ff4f6d',5]]){ g.strokeStyle=c; g.lineWidth=w*sc; g.beginPath(); for(let k=0;k<=16;k++){ const q=road(i,d.to,f*k/16); k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]); } g.stroke(); }
+    const q=road(i,d.to,f); oval(q[0],q[1],11,11,'#ff4f6d'); icon('bolt',q[0],q[1],15,'#fff'); });
   g.textBaseline='alphabetic'; S.bus.forEach(drawBus); drawCrew();
   // smog and storm clouds, under the names so those stay readable
   const cold=active('cold'), rain=active('storm'), to=active('smog')?1:0; vis.haze+=(to-vis.haze)*Math.min(1,dt*1.500);
@@ -1094,6 +1172,7 @@ function render(dt){
     for(const [k,c,f] of B){ const up=calm?0:Math.sin(now/170)*2; oval(bx+12,by+up,13,13,c); icon(k,bx+12,by+up,16,f); if(k==='bolt'){ g.strokeStyle='#fff'; g.lineWidth=2.5; g.beginPath(); g.moveTo(bx+4,by+up-8); g.lineTo(bx+20,by+up+8); g.stroke(); } bx+=28; }
     const ring=(r,c,wd,dash)=>{ g.strokeStyle=c; g.lineWidth=wd; g.setLineDash(dash); g.beginPath(); g.arc(p[0],p[1]-18*sc,r*sc,0,7); g.stroke(); g.setLineDash([]); };
     if(S.draw&&i<5){ const k=S.draw.indexOf(i); ring(44,k>=0?'#ffcf70':'#fff',4,k>=0?[]:[7,7]); if(k>=0){ oval(p[0],p[1]-18*sc,16,16,'#ffcf70'); g.fillStyle='#1a1c40'; g.font=font(18,1); g.textAlign='center'; g.fillText(k+1,p[0],p[1]-18*sc+6.5); } }
+    const th=i<5?threat(i):-1; if(th>=0){ const safe=d.dark===1, T=safe?txt('Blocked'):txt('Dark in {0} s',Math.max(1,Math.ceil(TUNE.spreadAfter-S.d[th].sp))); ring(50+(calm?0:Math.sin(now/110)*3),safe?'#8fe3c0':'#ff4f6d',5,[9,8]); g.font=font(15,1); const w2=g.measureText(T).width+16; box(p[0]-w2/2,p[1]-30*sc-12,w2,25,8,safe?'#8fe3c0':'#d92c4d'); g.textAlign='center'; g.fillStyle=safe?'#1a1c40':'#fff'; g.fillText(T,p[0],p[1]-30*sc+6); }
     if(tut&&tut.map===i) ring(56+(calm?0:Math.sin(now/150)*6),'#ffcf70',6,[]);
   }
   rings=rings.filter(r=>(r.a+=dt*1.8)<1); for(const r of rings){ g.globalAlpha=1-r.a; g.strokeStyle=r.c; g.lineWidth=5*(1-r.a)+1; g.beginPath(); g.arc(pos[r.n][0],pos[r.n][1]-16*sc,(20+r.a*70)*sc,0,7); g.stroke(); } g.globalAlpha=1;
@@ -1220,7 +1299,7 @@ cache.clear();
 const cache=new Map(); let qn=0;
 function put(el,k,v){ const id=(el.id||el.dataset.q||(el.dataset.q='q'+qn++))+k; if(cache.get(id)===v) return; cache.set(id,v); if(k==='text') el.textContent=v; else if(k==='html') el.innerHTML=v; else if(k==='class') el.className=v; else el.style[k]=v; }
 function key(id,label,sub,cls,fill=0){ const e=$(id); put(e,'class','k '+cls+(tut&&tut.btn===id?' pulse':'')); put(e.children[2],'text',label); put(e.children[3],'text',sub); put(e.children[0],'transform',`scaleX(${fill.toFixed(2)})`); }
-let hinted=0;
+let hinted=0, told=0;
 let toastT=0; function toast(m,s=1.8){ $('toast').textContent=m; $('toast').classList.add('s'); toastT=s; }
 let shown=0,hudT=0;
 function hud(){
@@ -1229,6 +1308,7 @@ function hud(){
   put(bT,'class','bar'+(tr<30?' warn':'')); put(bT.children[1].children[0],'transform',`scaleX(${(S.trust/100).toFixed(3)})`); put(bT.children[2],'text',txt(tr<30?'Trust {0} (danger)':'Trust {0}',tr));
   put(bP,'class','bar'+(r?' warn':'')); put(bP.children[1].children[0],'transform',`scaleX(${clamp(sup/M,0,1).toFixed(3)})`); put(bP.children[1].children[1],'left',(clamp(dem/M,0,1)*100).toFixed(1)+'%');
   put(bP.children[2],'text',r?txt('Blackout in {0} s',Math.max(1,Math.ceil((1-S.strain)/r))):txt('Power {0}, need {1}',Math.round(sup),Math.round(dem)));
+  { const E=S.bus.filter(b=>b.e), c=E.reduce((a,b)=>a+b.c,0)/(E.length||1), n=charging(), bE=$('bE'); put(bE,'class','bar eb'+(S.hold?' hold':'')+(E.some(b=>b.c<.15)?' warn':'')); put(bE.children[1].children[0],'transform',`scaleX(${c.toFixed(3)})`); put(bE.children[2],'text',S.hold?txt('Charging on hold'):n?txt('Charging, uses {0}',n*TUNE.evPower):txt('Auto charge, {0}%',Math.round(c*100))); }
   const i=S.sel, d=S.d[i], noD=i===PLANT; let h;
   if(S.draw) h=`<b>${txt('New bus line')}</b><span>${txt('Tap districts in the order you want')}</span>`;
   else if(noD) h=`<b>${txt('Coal plant')}</b>`+(S.plant?`<span class="x">${svg('wrench')}${txt('Broken, half power')}</span>`:`<span>${svg('bolt')}${txt('Running')}</span>`);
@@ -1238,19 +1318,20 @@ function hud(){
   key('kB',txt('Send bus'),S.busCd>0?txt('Ready in {0} s',Math.ceil(S.busCd)):best?txt('Nearest: {0} s',Math.max(1,Math.round(eta(best,i)/1.6))):txt(noD?'Pick a district':'None free'),S.busCd>0||!best?'off':'');
   const j=jobs(), c=S.crew, work=c.need>0, busy=work||c.goal>=0;
   key('kR',txt('Send crew'),!j.length?txt('Nothing broken'):work?txt('Fixing, {0} s',Math.ceil(c.need-c.work)):busy?txt('Driving'):broken(i)?txt('Fix it here'):j.length>1?txt('{0} broken, pick',j.length):txt(NAME[j[0]]),!j.length?'off':busy&&!(broken(i)&&c.goal!==i&&c.at!==i)?'on':'alert');
-  key('kC',txt(!noD&&d.dark===1?'Turn on':'Cut power'),noD?txt('Pick a district'):d.dark===2?txt('Already dark'):txt(d.dark?'Needs {0}':'Frees {0}',Math.round(needOf(i,1))),noD||d.dark===2?'off':d.dark?'on':'');
+  key('kC',txt(!noD&&d.dark===1?'Turn on':'Cut power'),noD?txt('Pick a district'):d.dark===2?txt('Already dark'):threat(i)>=0?txt(d.dark?'Blocking it':'Blocks it'):txt(d.dark?'Needs {0}':'Frees {0}',Math.round(needOf(i,1))),noD||d.dark===2?'off':d.dark?'on':threat(i)>=0?'alert':'');
   if(S.plant){ const o=c.goal===PLANT||(c.at===PLANT&&work); key('kO',txt('Fix plant'),txt(o?'Crew on it':'Half power'),o?'on':'alert'); }
   else key('kO',txt(S.od?'Stop now':'Overdrive'),S.od?txt(S.heat<.35?'Risk: low':S.heat<.65?'Risk: medium':'Risk: high'):S.heat>.2?txt('Still hot'):txt('+{0} power',TUNE.overdrivePower),'',S.heat);
   key('kV',txt('Battery'),txt(S.batOn?'On, {0}% full':'{0}% full',Math.round(S.bat/batMax()*100)),S.batOn?'on':S.bat<TUNE.batteryPower?'off':'');
   key('kL',txt(S.draw?(S.draw.length<2?'Cancel':'Done'):'New line'),S.draw?txt('{0} of 5 stops',S.draw.length):txt('{0} stops',S.line.length),S.draw?'on':'');
   put($('cash').children[0],'text','₮'+Math.floor(S.money));
-  for(let k=0;k<3;k++){ const e=$('u'+k),l=S.up[k],cost=TUNE.upgradeCost[l]; put(e,'class','u'+(l<3&&S.money>=cost?' can':'')); put(e.children[2],'html','<span class="p">'+[0,1,2].map(q=>`<s${q<l?' class="f"':''}></s>`).join('')+'</span>'+(l<3?'₮'+cost:txt('Max'))); }
+  for(let k=0;k<UP.length;k++){ const e=$('u'+k),l=S.up[k],cost=TUNE.upgradeCost[l]; put(e,'class','u'+(l<3&&S.money>=cost?' can':'')); put(e.children[2],'html','<span class="p">'+[0,1,2].map(q=>`<s${q<l?' class="f"':''}></s>`).join('')+'</span>'+(l<3?'₮'+cost:txt('Max'))); if(k===3) put(e.children[1],'text',txt(l>1?'Buses charge twice as fast':UP[3][1])); }
   if(!hinted&&mode==='play'&&S.money>=TUNE.upgradeCost[0]){ hinted=1; toast(txt('You can afford an upgrade. Pick one of the blue buttons'),3.5); }
   banners(); put($('frost'),'class',active('cold')?'s':'');
 }
+const where=e=>e.d<0?'':txt(NAME[e.d]);   // a rush hour is everywhere
 function banners(){
   const L=tut?[]:S.ev.slice(-2), k=lang+L.map(e=>e.k+(e.warn>0)+e.d).join(), box=$('ban');
-  if(cache.get('ban')!==k){ cache.set('ban',k); box.innerHTML=L.map(e=>{ const E=EVT[e.k],w=e.warn>0; return `<div class="ev ${w?'soon':''}">${svg(E.i)}<span>${txt(w?E.soon:E.now||'Slow',txt(NAME[e.d]))}</span><b></b>${e.k==='fuel'?'<button data-rush>'+txt('Rush ₮80')+'</button>':''}</div>`; }).join(''); }
+  if(cache.get('ban')!==k){ cache.set('ban',k); box.innerHTML=L.map(e=>{ const E=EVT[e.k],w=e.warn>0; return `<div class="ev ${w?'soon':''} ${e===L[L.length-1]?'':'sm'}">${svg(E.i)}<span>${txt(w?E.soon:E.now||'Slow',where(e))}</span><b></b>${e.k==='fuel'?'<button data-rush>'+txt('Rush ₮80')+'</button>':''}</div>`; }).join(''); }
   L.forEach((e,i)=>{ const b=box.children[i].querySelector('b'), v=txt('{0} s',Math.max(1,Math.ceil(e.warn>0?e.warn:e.left))); if(b.textContent!==v) b.textContent=v; });
 }
 
@@ -1274,10 +1355,16 @@ const FX={
   deliver({d,n}){ pop(d,'+'+(n*10*S.combo),S.combo>2?'#ffcf70':'#fff',14+S.combo*1.5); tone(500+S.combo*90,.09,'sine',.09); tone((500+S.combo*90)*1.5,.12,'sine',.07,0,.06); },
   combo(){ pop(2,txt('Combo ×{0}',S.combo),'#ffcf70',26); arp([523,659,784,1047].slice(0,S.combo),.06,.18); },
   busbroke(i){ shake=.4; pop(i,txt('Bus broke down'),'#ff6b83',17); toast(txt('A bus broke down in {0}. Send the crew',txt(NAME[i])),2.6); tone(160,.4,'sawtooth',.13,70); },
-  warn(){ tone(740,.1,'square',.05); tone(740,.1,'square',.05,0,.18); },
-  event(e){ const E=EVT[e.k]; if(E.say) toast(txt(E.say,txt(NAME[e.d])),2.8); if(E.crowd){ ring(e.d,'#ffcf70'); arp([392,494,587,784],.09,.16,'square',.04); } if(E.chill) tone(900,.8,'sine',.08,300); if(E.jolt){ vis.flash=calm?0:1; shake=.7; tone(90,1.1,'sawtooth',.2,30); } if(e.k==='smog') tone(130,.9,'sine',.12,80); if(E.need&&!E.chill||E.pay) arp([523,587,784],.09,.18); },
+  warn(k){ if(k==='fault'){ const e=S.ev[S.ev.length-1]; toast(txt('Cut {0} before its transformer blows',txt(NAME[e.d])),3.5); ring(e.d,'#ff4f6d'); } tone(740,.1,'square',.05); tone(740,.1,'square',.05,0,.18); },
+  event(e){ const E=EVT[e.k]; if(e.safe){ ring(e.d,'#8fe3c0'); pop(e.d,txt('Saved!'),'#8fe3c0',22); toast(txt('{0} was off when the transformer blew. Turn it back on',txt(NAME[e.d])),2.8); return arp([392,523,659,784],.06,.2); } if(E.say) toast(txt(E.say,where(e)),2.8); if(E.crowd){ ring(e.d,'#ffcf70'); arp([392,494,587,784],.09,.16,'square',.04); } if(E.chill) tone(900,.8,'sine',.08,300); if(E.jolt){ vis.flash=calm?0:1; shake=.7; tone(90,1.1,'sawtooth',.2,30); } if(e.k==='smog') tone(130,.9,'sine',.12,80); if(E.need&&!E.chill||E.pay) arp([523,587,784],.09,.18); },
   evend(){ toast(txt('You got through it: +{0}',200*S.combo)); arp([523,784],.08); },
-  up(k){ toast(txt(UP[k][0])+': '+txt(UP[k][1])); arp([523,659,784,1047],.05,.22); ring(k===1?5:2,'#6fd0ff'); },
+  plug(i){ tone(660,.1,'sine',.07,990); pop(i,txt('Charging'),'#7dffe8',15); if(!told){ told=1; toast(txt('Electric buses use city power to charge. Tap the bus bar to put charging on hold'),4); } },
+  evflat(){ toast(txt('An electric bus is empty and crawling. Let it charge'),2.6); tone(260,.4,'triangle',.1,120); },
+  hold(){ toast(txt(S.hold?'Charging on hold. More power for homes':'Charging on. Buses plug in at the next stop')); tone(S.hold?420:640,.12); },
+  spread({from,to}){ pop(to,txt('Spreading!'),'#ff6b83',18); toast(txt('Blackout heading for {0}. Fix {1}, or cut {0} to block it',txt(NAME[to]),txt(NAME[from])),4); arp([600,480,600,480],.12,.12,'square',.06); },
+  stopped(i){ pop(i,txt('Spread stopped'),'#8fe3c0',16); },
+  blocked(i){ ring(i,'#8fe3c0'); pop(i,txt('Blocked!'),'#8fe3c0',22); toast(txt('You blocked it! Turn {0} back on',txt(NAME[i])),2.6); arp([392,523,659,784],.06,.2); },
+  up(k){ toast(k===3?txt(S.up[3]>2?'Fast charging: buses charge twice as fast':'A bus went electric: faster, and earns 50% more'):txt(UP[k][0])+': '+txt(UP[k][1])); arp([523,659,784,1047],.05,.22); ring(k===1?5:2,'#6fd0ff'); },
   rush(){ toast(txt('Coal is here. Full power again')); arp([392,587],.08); },
   draw(){ toast(txt('Time slows while you draw'),2); tone(600,.1); },
   point(){ tone(500+S.draw.length*90,.1); },
@@ -1298,7 +1385,7 @@ const LESSON=[
   {s:6,T:'People are waiting. Tap <b>Sükhbaatar</b> on the map.',map:2,go(){ S.sel=1; S.d[2].w=28; },ok:()=>S.sel===2},
   {s:6,T:'Press <b>Send bus</b>. The nearest bus races there and earns you money.',btn:'kB',go(){ S.sel=2; },ok:()=>S.busCd>0},
   {s:7,T:'You need more power than you have. Press <b>Overdrive</b>, but stop it before it overheats.',btn:'kO',go(){ S.need=1.65; },ok:()=>S.od},
-  {s:7,T:'Blackout! Dark streets jam up. Tap <b>Bayanzürkh</b>, then <b>Send crew</b>.',map:3,btn:'kR',go(){ S.need=1; S.od=0; S.strain=0; blackout(3); S.sel=2; },ok:()=>S.crew.goal===3||S.crew.at===3},
+  {s:7,T:'Blackout! It spreads if you wait. Tap <b>Bayanzürkh</b>, then <b>Send crew</b>.',map:3,btn:'kR',go(){ S.need=1; S.od=0; S.strain=0; blackout(3); S.sel=2; },ok:()=>S.crew.goal===3||S.crew.at===3},
   {s:3,T:'Keep trust above zero until midnight. Good luck!',go(){},ok:()=>false}
 ];
 function lesson(i){ if(i>=LESSON.length) return play(); const l=LESSON[i]; tut={i,left:l.s,map:l.map??-1,btn:l.btn,done:0}; l.go(); $('coach').children[0].innerHTML=txt(l.T); hudT=0; }
@@ -1328,6 +1415,7 @@ const BADGES=[
   {id:'score',   n:'Six figures',    how:'Score 100,000',ok:s=>s.score>=1e5,gift:['bus','gold']},
   {id:'tsagaan', n:'White Moon',     how:'Reach midnight on Tsagaan Sar',ok:s=>s.over>0&&s.day==='tsagaan',gift:['bus','khadag']},
   {id:'naadam',  n:'Naadam champion',how:'Reach midnight at Naadam',ok:s=>s.over>0&&s.day==='naadam',gift:['bus','naadam']},
+  {id:'firebreak',n:'Firebreak',     how:'Stop 2 blackouts in one day by cutting power first',ok:s=>s.n.blocked>=2,gift:['bus','violet']},
   {id:'midnight',n:'Midnight',       how:'Reach midnight on any day',ok:s=>s.over>0,gift:['lights','party']},
   {id:'steady',  n:'Steady hands',   how:'Reach midnight without breaking the coal plant',ok:s=>s.over>0&&!s.n.plant,gift:['lights','rainbow']},
   {id:'bright',  n:'No blackouts',   how:'Reach midnight without a blackout',ok:s=>s.over>0&&!s.n.blackout,gift:['lights','ice']}
@@ -1505,7 +1593,7 @@ function reset(){ // a fresh round. The daily challenge takes its day and its ev
 function setLang(l){ // the words on the buttons are written in English in the page, and swapped here
   lang=l; document.documentElement.lang=l; $('lang').textContent=l==='mn'?'English':'Монгол'; $('lang').lang=l==='mn'?'en':'mn';
   for(const e of document.querySelectorAll('[data-t]')) e.textContent=txt(e.dataset.t); for(const [a,k] of [['aria-label','l'],['placeholder','p'],['alt','a']]) for(const e of document.querySelectorAll(`[data-${k}w]`)) e.setAttribute(a,txt(e.dataset[k+'w']));
-  $('keys').innerHTML=l==='mn'?'<b>1–5</b> дүүрэг, <b>B</b> автобус, <b>R</b> засварчин, <b>C</b> тог салгах, <b>O</b> дээд хүч, <b>V</b> батарей, <b>L</b> чиглэл, <b>Space</b> зогсоох':keysEn;
+  $('keys').innerHTML=l==='mn'?'<b>1–5</b> дүүрэг, <b>B</b> автобус, <b>R</b> засварчин, <b>C</b> тог салгах, <b>O</b> дээд хүч, <b>V</b> батарей, <b>L</b> чиглэл, <b>E</b> цэнэглэлт, <b>Space</b> зогсоох':keysEn;
   for(const n of [1,2]) $('rw'+n).innerHTML=svg('medal')+txt('Rewards'); $('menu1').innerHTML=svg('day')+txt('Change day'); drawKeys(); setSound(snd,1);
 }
 const keysEn=$('keys').innerHTML;
@@ -1531,12 +1619,12 @@ function finish(){
   $('eP').textContent=txt(win?'You finished with {0} trust and moved {1} people.':'You held on until {0} and moved {1} people.',win?Math.ceil(S.trust):clock(S.t),num(S.n.rode));
   $('nb').hidden=!nb&&!nt; $('nb').textContent=txt(nb?'New best score':'Your best today'); $('eS').textContent=num(sc); $('eB').textContent=num(S.daily?prof.dd.score:prof.best); $('eB').nextElementSibling.textContent=txt(S.daily?'Best today':'Best');
   const top=a=>a.indexOf(Math.max(...a)), at=a=>txt(NAME[top(a)]), rows=[
-    ['blackout','bolt',S.lost.blackout,txt('Blackouts. {0} was dark for {1} s',at(S.darkBy),Math.round(Math.max(...S.darkBy)))],
+    ['blackout','bolt',S.lost.blackout,txt(S.n.spread?'Blackouts. {0} was dark for {1} s, and {2} spread to a neighbour':'Blackouts. {0} was dark for {1} s',at(S.darkBy),Math.round(Math.max(...S.darkBy)),S.n.spread)],
     ['crowd','people',S.lost.crowd,txt('Crowded stops, worst in {0}',at(S.crowdBy))],
     ['cut','power',S.lost.cut,txt('Power you cut, mostly in {0}',at(S.cutBy))]].filter(r=>r[2]>=1).sort((a,b)=>b[2]-a[2]);
   $('why').innerHTML=rows.length?rows.map(r=>`<div>${svg(r[1])}<span>${r[3]}</span><b>${txt('-{0} trust',Math.round(r[2]))}</b><u style="width:${Math.round(r[2]/rows[0][2]*100)}%"></u></div>`).join(''):txt('Almost nothing. A very smooth day.');
   const f=S.first?txt('Trouble began at {0}, when {1} and {2} went dark.',clock(S.first.t),txt(S.first.why),txt(NAME[S.first.d]))+' ':'', w=rows[0]?.[0];
-  $('tip').textContent=f+(w==='blackout'?txt(S.n.plant>1?'Next time, stop overdrive while the risk is still low.':'Next time, use the battery or a short power cut before the countdown ends.'):w==='crowd'?txt('Next time, send a bus when the crowd badge turns yellow.'):w==='cut'?txt(S.day==='naadam'?'Next time, turn districts back on within {0} seconds, before people lose patience.':'Next time, turn districts back on within {0} seconds, before homes freeze.',TUNE.coldAfter):txt('Try for a higher combo next time.'));
+  $('tip').textContent=f+(w==='blackout'?txt(S.n.spread>1?'Next time, cut a neighbour to block a spreading blackout, then turn it back on.':S.n.plant>1?'Next time, stop overdrive while the risk is still low.':'Next time, use the battery or a short power cut before the countdown ends.'):w==='crowd'?txt('Next time, send a bus when the crowd badge turns yellow.'):w==='cut'?txt(S.day==='naadam'?'Next time, turn districts back on within {0} seconds, before people lose patience.':'Next time, turn districts back on within {0} seconds, before homes freeze.',TUNE.coldAfter):txt('Try for a higher combo next time.'));
   hudT=0; hud(); show('end'); $('end').scrollTop=0; const a=$('again'); a.disabled=true; setTimeout(()=>{ a.disabled=false; if(mode==='end'&&!$('end').hidden) a.focus({preventScroll:true}); },500);
   arp(win?[523,659,784,1047,1319]:[392,330,262,196],win?.1:.17,.35);
 }
@@ -1550,6 +1638,7 @@ addEventListener('pointerup',()=>dragging=false); addEventListener('pointercance
 $('desk').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.a) press(b.dataset.a,b); else if(b.dataset.u) press('up',b,+b.dataset.u); if(e.detail) b.blur(); });
 $('ban').addEventListener('click',e=>{ if(e.target.closest('[data-rush]')) press('rush'); });
 const tap=(id,f)=>$(id).addEventListener('click',e=>{ f(); if(e.detail) $(id).blur(); });
+$('bE').addEventListener('click',e=>{ press('charge',$('bE')); if(e.detail) $('bE').blur(); });
 tap('go1',()=>prof.seen?play():learn()); tap('go2',()=>prof.seen?learn():play()); tap('skip',play); tap('res',resume); tap('rst',()=>was==='tut'?learn():play()); tap('again',play); tap('pz',pause); tap('menu1',menu); tap('menu2',menu); for(const n of [1,2]){ tap('rw'+n,()=>openPage('rewards')); tap('lb'+n,()=>openPage('board')); }
 for(const e of document.querySelectorAll('[data-back]')){ e.innerHTML=svg('back'); e.addEventListener('click',closePage); }
 tap('sh1',openShare); tap('lang',()=>{ prof.lang=lang==='mn'?'en':'mn'; save(); setLang(prof.lang); menu(); });
@@ -1565,6 +1654,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'){ if(live||mode==='paused'){ e.preventDefault(); if(!e.repeat) live?pause():resume(); } return; }
   if(!live||e.repeat) return; const n=+e.key; if(n>=1&&n<=5) return press('select',null,n-1);
   if(e.key==='Escape'&&S.draw) return press('nodraw');
+  if(e.code==='KeyE') return press('charge',$('bE'));
   const k=KEYS.find(k=>e.code==='Key'+k[3]); if(k) press(k[4],$(k[0]));
 });
 addEventListener('keyup',e=>{ if(e.code==='Space'&&(mode==='play'||mode==='tut'||mode==='paused')) e.preventDefault(); });
@@ -1595,11 +1685,11 @@ function boot(d){
   if(up) return; up=true;
   const old=d&&d.S&&d.S.d&&!d.S.over&&!d.S.tut&&DAY[d.S.day||'winter']; load(); setLang(prof.lang||(/^mn/i.test(navigator.language||'')||/Ulaanbaatar|Ulan_Bator|Hovd|Choibalsan/.test(zone())?'mn':'en')); $('pz').innerHTML=svg('pause'); if(old){ prof.day=d.S.day||'winter'; prof.daily=!!d.S.daily; } menu(); connect();
   if(d&&d.nm) $('nm').value=String(d.nm).slice(0,14); if(d&&d.cd) $('cd').value=String(d.cd);
-  if(old){ S=d.S; S.day=prof.day; S.n.combo=S.n.combo||S.combo; if(!S.k) S.log=null; S.daily=S.daily||''; if(artDay!==prof.day) layout(); was='play'; mode='paused'; show('pause'); }
+  if(old){ S=d.S; S.day=prof.day; S.up[3]=S.up[3]||0; S.hold=S.hold||0; S.pk=S.pk??TUNE.rushTimes.filter(x=>x*TUNE.roundSeconds<S.t+5).length; S.n.spread=S.n.spread||0; S.n.blocked=S.n.blocked||0; for(const b of S.bus) b.c=b.c??1; for(const q of S.d){ q.sp=q.sp||0; q.to=q.to??-1; } S.n.combo=S.n.combo||S.combo; if(!S.k) S.log=null; S.daily=S.daily||''; if(artDay!==prof.day) layout(); was='play'; mode='paused'; show('pause'); }
   hud(); sizeWatch.observe($('map')); requestAnimationFrame(t=>{ prev=t; frame(t); });
 }
 // For testing only
-window.cityTest={txt,MN,missed,setLang,finish,boardRows,TUNE,act,step,newGame,move,replay,daily,dateAt,ACTS,get S(){return S;},set S(v){S=v;},get mode(){return mode;},get frameQuality(){return maxDpr;},quiet(f){ const e=emit; emit=()=>{}; try{ return f(); } finally{ emit=e; } },supply,demand,strainRate,jobs,atRisk,eta,needOf,batMax,active,prof,net,DAY,EVT,BADGES,layout,readCode,scoreCode,shareCard,get pos(){return pos;},get sc(){return sc;}};
+window.cityTest={txt,MN,missed,setLang,finish,boardRows,TUNE,act,step,newGame,move,replay,daily,dateAt,ACTS,get S(){return S;},set S(v){S=v;},get mode(){return mode;},get frameQuality(){return maxDpr;},quiet(f){ const e=emit; emit=()=>{}; try{ return f(); } finally{ emit=e; } },supply,demand,threat,charging,strainRate,jobs,atRisk,eta,needOf,batMax,active,prof,net,DAY,EVT,BADGES,layout,readCode,scoreCode,shareCard,get pos(){return pos;},get sc(){return sc;}};
 // If a new version of the page arrives while you play, your round comes back paused.
 const hot=window.claude?.hot; hot?.snapshot?.(()=>({S:(mode==='play'||(mode==='paused'&&was==='play'))?S:null,nm:$('nm').value,cd:$('cd').value}));
 if(hot?.ready) hot.ready(boot); else boot(hot?.data);

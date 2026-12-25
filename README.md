@@ -9,15 +9,21 @@ Play it at https://ariuka126.github.io/city-on-the-edge-browser-game/ or open `i
 - Tap a district, then **Send bus** when its stop gets crowded.
 - Keep power above what the city needs. Use **Battery**, **Overdrive** or **Cut power** when it runs short.
 - Send the crew to repair blackouts, broken buses and the coal plant.
-- Spend money on the three upgrades.
+- A blackout nobody repairs spreads to a neighbour. Send the crew in time, or cut the neighbour's power to block it.
+- A failing transformer does no harm if you cut that district's power before it blows.
+- Electric buses are faster and earn more, but charging uses city power. Tap the bus bar to put charging on hold.
+- Rush hours come twice a day, morning and evening. Every stop fills up and fares pay more.
+- Spend money on the four upgrades.
 - Pick a day on the start screen: Winter day, Tsagaan Sar or Naadam. The Daily challenge gives everyone the same day and the same events, and changes at midnight in Ulaanbaatar.
 - After a round, make a picture of your score to post.
 
-Keys on a computer: `1` to `5` district, `B` bus, `R` crew, `C` cut, `O` overdrive, `V` battery, `L` new line, `Space` pause.
+Keys on a computer: `1` to `5` district, `B` bus, `R` crew, `C` cut, `O` overdrive, `V` battery, `L` new line, `E` charging, `Space` pause.
 
 ## Change the difficulty
 
 The numbers are in `TUNE`, near the top of the script in `index.html`. Each has a note beside it. `TUNE.days` sets each day's electricity need (`power`), crowd size (`people`) and coal plant strength (`coal`).
+
+The biggest levers: `coalPower` and `startTrust` (higher is easier), `spreadAfter` (seconds before a blackout spreads, higher is easier), and `powerNeed` and `passengers` (higher is harder).
 
 After changing any of these numbers, the leaderboard server needs the new rules too. See below.
 
@@ -48,6 +54,7 @@ The scripts in `tests` need [Node.js](https://nodejs.org) 22.7 or newer and Play
 ```
 node tests/features.js
 node tests/extras.js
+node tests/spread.js
 node tests/online.js
 node tests/picture.js
 node tests/replay.js

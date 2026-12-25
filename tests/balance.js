@@ -6,4 +6,4 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 const G=JSON.parse(process.argv[2]||'[["winter",{}],["tsagaan",{}],["naadam",{}]]');const N=+process.argv[3]||60;const out=[];let i=0;
 await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage();await p.goto(GAME);await p.waitForTimeout(400);await p.addScriptTag({path:path.join(__dirname,'bots.js')});
 while(i<G.length){const k=i++,[d,o,t]=G[k];const r=await p.evaluate(([d,o,t,n])=>{self.DAY=d;Object.assign(cityTest.TUNE.days[d],o);Object.assign(cityTest.TUNE,t||{});self.KINDS=['nothing','novice','casual','ok','good'];return batch(n)},[d,o,t,N]);
-out[k]=JSON.stringify(G[k])+'\n'+r.split('\n').map(l=>'  '+l.replace(/ blackouts.*rode2700/,' rode2700').replace(/lost.*/,'')).join('\n');}}));console.log(out.join('\n'));await b.close()})();
+out[k]=JSON.stringify(G[k])+'\n'+r.split('\n').map(l=>'  '+l.replace(/  plant .*rode2700/,' rode2700').replace(/lost.*/,'')).join('\n');}}));console.log(out.join('\n'));await b.close()})();

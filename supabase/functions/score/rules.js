@@ -19,7 +19,7 @@ const TUNE = {
   coldAfter: 14,            // seconds in the dark before the pain gets 50% worse
 
   // Electricity
-  coalPower: 88,            // higher = easier
+  coalPower: 91,            // higher = easier
   windMin: 6, windMax: 28,  // wind keeps changing between these
   powerNeed: 1.0,           // all electricity demand. 1.1 = 10% harder
   batterySize: 300, batteryPower: 22,
@@ -56,9 +56,27 @@ const TUNE = {
   // The three days you can play. 1.1 = 10% more
   days: {
     winter:  { power: 1.00, people: 1.00, coal: 1.00 },
-    tsagaan: { power: 1.03, people: 0.93, coal: 0.98 },
+    tsagaan: { power: 1.02, people: 0.93, coal: 0.98 },
     naadam:  { power: 1.01, people: 1.00, coal: 0.92 }
   },
+
+  // Rush hours: when they start (0 = morning, 1 = midnight), and what they do
+  rushTimes: [0.083, 0.639],
+  rushCrowd: 1.30,          // passengers everywhere during a rush hour
+  rushPay: 1.5,             // each passenger pays this many times more then
+
+  // Electric buses
+  evSpeed: 1.25, evPay: 1.5,   // faster, and each passenger earns more
+  evDrain: 0.018,           // battery used each second of driving (1 = full)
+  evCold: 1.6,              // a cold snap drains batteries this many times faster
+  evLow: 0.30,              // plugs in by itself below this
+  evCharge: 0.10,           // battery gained each second while charging
+  evPower: 8,               // electricity each charging bus takes from the city
+  evEmpty: 0.45,            // speed of a bus with an empty battery
+
+  // Blackouts that spread
+  spreadAfter: 18,          // seconds until an unrepaired blackout jumps to a neighbour
+  spreadWarn: 8,            // how many of those seconds you can see it coming
 
   // Repairs, upgrades, scoring
   crewSpeed: 1.3, fixBlackout: 5, fixBus: 4, fixPlant: 7,
@@ -74,9 +92,11 @@ const DIST = [[0,5,5.5,9.5,7,4],[5,0,4,6,7.5,7],[5.5,4,0,5,4.5,5],[9.5,6,5,0,6,8
 const POWER_DAY = [[0,.8],[.12,1.02],[.3,.95],[.5,.95],[.65,1.12],[.8,1.3],[.92,1.24],[1,1.1]];
 const CROWD_DAY = [[0,.9],[.1,1.3],[.25,.95],[.5,1],[.66,1.45],[.82,1.5],[1,1]];
 const PLANT = 5;
-const UP = [['Bigger buses','+7 seats, 10% faster'],['More power','+9 power, bigger battery'],['Faster crew','40% faster, clears jams']];
+const UP = [['Seats','+7 seats, 10% faster'],['Power','+9 power, bigger battery'],['Crew','40% faster, clears jams'],['Electric','One more electric bus']];
 // What each event does. The words in quotes after need, coal, slow, crowd, all and pay name a number in TUNE.
 const EVT = {
+  fault:    {i:'bolt', soon:'{0} transformer fails in',now:'{0} transformer',dur:4,named:1,fault:1,why:'a transformer burned out'},
+  peak:     {i:'people',soon:'Rush hour in',       now:'Rush hour',      dur:20,all:'rushCrowd',pay:'rushPay',say:'Rush hour! Every stop fills up, and fares pay more'},
   cold:     {i:'snow', soon:'Cold snap in',        now:'Cold snap',      dur:22,need:'coldSnapNeed',chill:1,say:'Cold snap! Homes need more power',why:'the cold snap hit'},
   concert:  {i:'note', soon:'{0} concert ends in', now:'{0} crowd',      dur:14,crowd:'concertCrowd',named:1,say:'The concert is over. Send buses to {0}'},
   bus:      {i:'bus',  soon:'Bus failing in',      now:'',               dur:0},
@@ -91,12 +111,12 @@ const EVT = {
   fry:      {i:'bowl', soon:'Khuushuur rush in',   now:'Khuushuur rush', dur:18,need:'kitchenNeed',say:'Every stall is frying khuushuur. Homes need more power',why:'every stall fried khuushuur at once'}
 };
 const DAY = {
-  winter: {n:'Winter day', i:'snow',deck:['cold','concert','bus','fuel','smog','wrestling'],p:'Keep the buses moving and the lights on until midnight.',hi:'Good morning. Keep the city running'},
-  tsagaan:{n:'Tsagaan Sar',i:'gift',deck:['cold','visits','bus','buuz','wrestling','fuel'], p:'Families visit all over the city and every kitchen steams buuz.',hi:'Happy Tsagaan Sar! Get everyone to their family'},
-  naadam: {n:'Naadam',     i:'flag',deck:['opening','race','bus','fry','storm','fuel'],     p:'Stadium crowds, horse races and summer storms.',hi:'Happy Naadam! The whole city is going out'}
+  winter: {n:'Winter day', i:'snow',deck:['cold','concert','bus','fuel','smog','wrestling','fault'],p:'Keep the buses moving and the lights on until midnight.',hi:'Good morning. Keep the city running'},
+  tsagaan:{n:'Tsagaan Sar',i:'gift',deck:['cold','visits','bus','buuz','wrestling','fuel','fault'], p:'Families visit all over the city and every kitchen steams buuz.',hi:'Happy Tsagaan Sar! Get everyone to their family'},
+  naadam: {n:'Naadam',     i:'flag',deck:['opening','race','bus','fry','storm','fuel','fault'],     p:'Stadium crowds, horse races and summer storms.',hi:'Happy Naadam! The whole city is going out'}
 };
 const DAY_IDS = Object.keys(DAY);
-const RULES = 2, STEP = 1/60;   // raise RULES when a change here would give an old round a different score
+const RULES = 3, STEP = 1/60;   // raise RULES when a change here would give an old round a different score
 
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
 const curve = (c,x) => { for(let i=1;i<c.length;i++) if(x<=c[i][0]){const a=c[i-1],b=c[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);} return c[c.length-1][1]; };
@@ -106,14 +126,14 @@ const clock = t => { const m=Math.floor((6+18*Math.min(1,t/TUNE.roundSeconds))*6
 let S, emit = () => {};
 function newGame(seed,day='winter'){
   seed=(seed??Math.random()*2**31)|0;
-  return {day,seed,rs:seed,ro:seed^0x5bd1e995,k:0,log:[],t:0,over:0,trust:TUNE.startTrust,score:0,money:0,combo:1,cm:0,up:[0,0,0],sel:2,
-    d:NEED.map(()=>({w:6,dark:0,dt:0,jam:0,full:0})),
-    bus:[0,2,3].map((n,i)=>({at:n,from:n,to:-1,t:0,goal:-1,load:0,wait:.4+i*.5,broken:0,will:0})),
+  return {day,seed,rs:seed,ro:seed^0x5bd1e995,k:0,log:[],t:0,over:0,trust:TUNE.startTrust,score:0,money:0,combo:1,cm:0,up:[0,0,0,0],hold:0,pk:0,sel:2,
+    d:NEED.map(()=>({w:6,dark:0,dt:0,jam:0,full:0,sp:0,to:-1})),
+    bus:[0,2,3].map((n,i)=>({at:n,from:n,to:-1,t:0,goal:-1,load:0,wait:.4+i*.5,broken:0,will:0,e:i?0:1,c:1,chg:0,plug:0})),
     crew:{at:2,from:2,to:-1,t:0,goal:-1,work:0,need:0},
     line:[0,1,2,3,4],draw:null,last:[-9,-9,-9,-9,-9],busCd:0,
     od:0,heat:0,plant:0,bat:TUNE.batterySize*.6,batOn:0,strain:0,wind:18,windTo:20,windT:6,
     ev:[],nextEv:TUNE.firstEvent,bag:[],evN:0,tut:0,need:1,
-    lost:{blackout:0,cut:0,crowd:0},darkBy:[0,0,0,0,0],crowdBy:[0,0,0,0,0],cutBy:[0,0,0,0,0],n:{blackout:0,plant:0,fixed:0,rode:0,combo:1},first:null};
+    lost:{blackout:0,cut:0,crowd:0},darkBy:[0,0,0,0,0],crowdBy:[0,0,0,0,0],cutBy:[0,0,0,0,0],n:{blackout:0,plant:0,fixed:0,rode:0,combo:1,spread:0,blocked:0},first:null};
 }
 // Two streams of chance: 'rs' for wind and events, 'ro' for overdrive. So what you do never changes which events come.
 function rnd(q='rs'){ let t=S[q]=(S[q]+0x6D2B79F5)|0; t=Math.imul(t^t>>>15,1|t); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }
@@ -130,7 +150,9 @@ function needOf(i,raw){
   for(const n of NEAR[i]) if(S.d[n].dark===2) v*=1.05;   // neighbours carry the extra load
   return v;
 }
-const demand = () => S.d.reduce((a,_,i)=>a+needOf(i),0);
+const charging = () => S.bus.filter(b=>b.chg).length;
+const demand = () => S.d.reduce((a,_,i)=>a+needOf(i),0)+charging()*TUNE.evPower;
+const threat = i => S.d.findIndex(d=>d.dark===2&&d.to===i);   // which blackout is about to jump to district i, or -1
 function supply(){
   let c=TUNE.coalPower*today().coal*(S.plant?.5:1)*effect('coal');
   if(S.od) c+=TUNE.overdrivePower;
@@ -211,18 +233,24 @@ function step(dt){
     if(f&&!d.full){ S.combo=Math.max(1,S.combo-1); S.cm=0; emit('full',i); }
     d.full=f?1:0;
   });
+  if(!S.tut) spread(dt);
   if(!dark&&!full) S.trust=Math.min(100,S.trust+TUNE.trustGain*dt);
   if(!S.tut) S.score+=(5-dark)*1.5*S.combo*dt;
   // buses
   S.busCd=Math.max(0,S.busCd-dt);
   for(const b of S.bus){
-    if(b.broken) continue;
+    if(b.broken){ b.chg=0; continue; }
     if(b.at>=0){
+      if(b.chg){ // plugged in at a stop
+        b.c=Math.min(1,b.c+TUNE.evCharge*(S.up[3]>2?2:1)*dt);
+        if(b.c<1&&!S.hold&&!S.d[b.at].dark) continue; b.chg=0;
+      }
       b.wait-=dt;   // buses keep a gap so they do not bunch up
       if(b.wait<=0&&(S.tut||S.t-S.last[b.at]>=3)){ S.last[b.at]=S.t; const n=nextStop(b.at); if(n!==b.at) go(b,n); else b.wait=1; }
       continue;
     }
-    const v=TUNE.busSpeed*(1+.1*S.up[0])*(b.goal>=0?1.6:1)*(active('cold')?.87:1)*effect('slow');
+    const v=TUNE.busSpeed*(1+.1*S.up[0])*(b.goal>=0?1.6:1)*(active('cold')?.87:1)*effect('slow')*(b.e?(b.c>0?TUNE.evSpeed:TUNE.evEmpty):1);
+    b.chg=0; if(b.e&&b.c>0&&!S.tut){ b.c-=TUNE.evDrain*(active('cold')?TUNE.evCold:1)*dt; if(b.c<=0){ b.c=0; emit('evflat'); } }
     if(travel(b,v,dt)) serve(b);
   }
   // repair crew
@@ -242,13 +270,30 @@ function hurt(k,p){ if(S.tut) return; S.trust-=p; S.lost[k]+=p; }
 function serve(b){
   const d=S.d[b.at]; b.goal=-1;
   if(b.load){
-    const n=b.load; b.load=0; S.n.rode+=n; S.money+=n*effect('pay'); S.score+=n*10*S.combo; S.trust=Math.min(100,S.trust+n*.012);
+    const n=b.load; b.load=0; S.n.rode+=n; S.money+=n*effect('pay')*(b.e?TUNE.evPay:1); S.score+=n*10*S.combo; S.trust=Math.min(100,S.trust+n*.012);
     if(!S.d.some(q=>q.dark)&&S.combo<TUNE.comboMax){ S.cm+=n; if(S.cm>=TUNE.comboStep*S.combo){ S.cm=0; S.combo++; S.n.combo=Math.max(S.n.combo,S.combo); emit('combo'); } }
     emit('deliver',{d:b.at,n});
   }
   if(b.will){ b.will=0; b.broken=1; emit('busbroke',b.at); return; }
   b.load=Math.min(seats(),Math.floor(d.w)); d.w-=b.load;
   b.wait=.7+d.jam*1.4;
+  if(b.e&&!S.hold&&!S.tut&&!d.dark&&(b.c<TUNE.evLow||(b.plug&&b.c<.85))){ b.chg=1; emit('plug',b.at); }
+  b.plug=0;
+}
+function spread(dt){ // a blackout nobody repairs jumps to a neighbour. A district you cut in time blocks it
+  S.d.forEach((d,i)=>{
+    if(d.dark!==2){ if(d.to>=0) emit('stopped',i); d.sp=0; d.to=-1; return; }
+    d.sp+=dt;
+    if(d.to<0&&d.sp>=TUNE.spreadAfter-TUNE.spreadWarn){
+      const L=NEAR[i].filter(n=>!S.d[n].dark&&threat(n)<0); if(!L.length){ d.sp=0; return; }
+      d.to=L.reduce((a,b)=>needOf(b)>needOf(a)?b:a); emit('spread',{from:i,to:d.to});
+    }
+    if(d.to>=0&&d.sp>=TUNE.spreadAfter){
+      const n=d.to; d.to=-1; d.sp=0;
+      if(S.d[n].dark===1){ S.n.blocked++; S.score+=300*S.combo; S.trust=Math.min(100,S.trust+2); emit('blocked',n); }
+      else if(!S.d[n].dark){ S.n.spread++; blackout(n); }
+    }
+  });
 }
 function blackout(i){
   if(i<0) return;
@@ -272,11 +317,13 @@ function events(dt){
     if(e.warn>0){ e.warn-=dt; if(e.warn<=0){
       if(e.k==='bus'){ const ok=S.bus.filter(b=>!b.broken&&!b.will), n=rnd(); if(ok.length) ok[Math.floor(n*ok.length)].will=1; }
       if(EVT[e.k].jolt) S.strain=Math.min(.9,S.strain+TUNE[EVT[e.k].jolt]);
+      if(EVT[e.k].fault){ const c=S.d[e.d].dark===1; e.safe=c?1:0; if(!S.d[e.d].dark) blackout(e.d); if(c){ S.n.blocked++; S.score+=300*S.combo; } }
       emit('event',e); } }
     else { e.left-=dt; if(e.left<=0&&e.k!=='bus'){ S.score+=200*S.combo; emit('evend',e); } }
   }
   S.ev=S.ev.filter(e=>e.warn>0||e.left>0);
   if(S.tut) return;
+  if(S.pk<TUNE.rushTimes.length&&S.t>=TUNE.rushTimes[S.pk]*TUNE.roundSeconds-5){ S.pk++; S.ev.push({k:'peak',d:-1,warn:5,left:EVT.peak.dur}); S.nextEv=Math.max(S.nextEv,9); emit('warn','peak'); }
   S.nextEv-=dt;
   if(S.nextEv<=0&&S.t<TUNE.roundSeconds-18){
     if(!S.bag.length){
@@ -323,16 +370,17 @@ const act = {
     S.line=l; emit('drawn'); return true;
   },
   point(i){ if(i===PLANT||S.draw.includes(i)) return true; S.draw.push(i); emit('point',i); if(S.draw.length===5) act.line(); return true; },
+  charge(){ S.hold=S.hold?0:1; if(!S.hold) for(const b of S.bus) b.plug=1; emit('hold'); return true; },
   up(k){
     const l=S.up[k]; if(l>=3) return 'Already fully upgraded';
     const c=TUNE.upgradeCost[l]; if(S.money<c) return ['You need ₮{0} more',c-Math.floor(S.money)];
-    S.money-=c; S.up[k]++; emit('up',k); return true;
+    S.money-=c; S.up[k]++; if(k===3){ const b=S.bus.find(b=>!b.e); if(b){ b.e=1; b.c=1; } } emit('up',k); return true;
   },
   rush(){ const e=S.ev.find(e=>e.k==='fuel'); if(!e) return true; if(S.money<80) return 'You need ₮80 to rush the trucks'; S.money-=80; S.ev=S.ev.filter(q=>q!==e); emit('rush'); return true; },
   nodraw(){ S.draw=null; return true; }
 };
 /* ---------- A round is its seed, its day and the moves you made, so it can be played again exactly ---------- */
-const ACTS = ['select','bus','crew','cut','over','bat','line','up','rush','nodraw'];
+const ACTS = ['select','bus','crew','cut','over','bat','line','up','rush','nodraw','charge'];
 function move(name,v=0){ // do something and write it down: when, what, where
   if(S.over) return 'The day is over'; const k=S.k, r=act[name](v); if(r===true&&S.log) S.log.push(k,ACTS.indexOf(name),v); return r;
 }
@@ -342,7 +390,7 @@ function replay(seed,day,log){ // the state at the end of the round, or null if 
     if(!DAY[day]||log.length%3) return null;
     S=newGame(seed,day); S.log=null;
     for(let i=0;i<log.length;i+=3){
-      const k=log[i], a=ACTS[log[i+1]], v=log[i+2]; if(!a||!Number.isInteger(v)||v<0||v>(a==='up'?2:5)) return null;
+      const k=log[i], a=ACTS[log[i+1]], v=log[i+2]; if(!a||!Number.isInteger(v)||v<0||v>(a==='up'?3:5)) return null;
       while(S.k<k&&!S.over) step(STEP);
       if(S.over||S.k!==k||act[a](v)!==true) return null;
     }
