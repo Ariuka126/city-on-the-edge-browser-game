@@ -1,14 +1,18 @@
 # Stage 2: get real people playing
 
-| Card | Owner | Files | State | Done when |
+| Card | Owner | Files | State | Evidence |
 | --- | --- | --- | --- | --- |
-| 1. Rules ready for replays and daily seeds | Integrator | `index.html` (rules), `tests/replay.js` | Merged | A replayed round gives exactly the same score |
-| 2. Public leaderboard server | Leaderboard agent | `supabase/`, `tests/server.js` | Running | Fake rounds refused, honest rounds accepted, public can only read |
-| 3. Score picture | Picture agent | `docs/handoff/share-card.js` | Running | Looks right in both languages on all three days |
-| 4. Mongolian | Integrator, then a language reviewer | `index.html` | Running | No English left on any screen, fits at 320 px |
-| 5. Daily challenge and leaderboard screen | Integrator | `index.html` | Ready | Same date, same events for everyone. Works offline |
-| 6. Review and release | Integrator, with a security reviewer | all | Backlog | All tests pass, merged to `main`, Claude version updated |
-| 7. Public link | Owner of the repository | GitHub settings | Blocked | GitHub Pages switched on |
-| 8. Test with three friends | Owner of the repository | `docs/friend-test.md` | Backlog | Notes from three people |
+| 1. Rules ready for replays and daily seeds | Integrator | `index.html` (rules), `tests/replay.js` | Merged | 120 of 120 replayed rounds give exactly the same score |
+| 2. Public leaderboard server | Leaderboard agent, checked by a security reviewer | `supabase/`, `tests/server.js` | Merged and live | `tests/server.js` passes. On the live server, honest rounds were accepted, and made-up scores, rude names, wrong keys and direct writes were refused. Supabase's security check found nothing |
+| 3. Score picture | Picture agent | `index.html`, `tests/picture.js` | Merged | `tests/picture.js` passes |
+| 4. Mongolian | Integrator, checked by a language reviewer | `index.html`, `tests/online.js` | Merged | No English left on any screen, fits from 320 px. Still needs a native speaker's eye |
+| 5. Daily challenge and leaderboard screen | Integrator | `index.html`, `tests/online.js` | Merged | Same date gives the same events everywhere. Works offline and sends scores later |
+| 6. Review and release | Integrator | all | Merged | All tests pass, two full rounds played in real time without errors |
+| 7. Public link | Owner of the repository | GitHub settings | Blocked | Next action: Settings, Pages, Deploy from a branch, `main`, `/ (root)`, Save |
+| 8. Test with three friends | Owner of the repository | `docs/friend-test.md` | Ready after card 7 | Notes from three people |
 
-Only the integrator edits `index.html`. Each agent works in its own copy of the repository and hands over its files.
+## Worth remembering
+
+- A native speaker should look at: "Сонгино дүүрэг" (the real district is Сонгинохайрхан), "Дээд хүч" for Overdrive, "Яаруул ₮80", "Тог өгөх", and the greeting "Хотоо ажиллуулаарай".
+- Winter smog is the heaviest scene. A very slow phone may drop below 30 pictures a second there.
+- Not tested on a real phone, or in Safari or Firefox.
