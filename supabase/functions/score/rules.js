@@ -78,15 +78,15 @@ const UP = [['Bigger buses','+7 seats, 10% faster'],['More power','+9 power, big
 // What each event does. The words in quotes after need, coal, slow, crowd, all and pay name a number in TUNE.
 const EVT = {
   cold:     {i:'snow', soon:'Cold snap in',        now:'Cold snap',      dur:22,need:'coldSnapNeed',chill:1,say:'Cold snap! Homes need more power',why:'the cold snap hit'},
-  concert:  {i:'note', soon:' concert ends in',    now:' crowd',         dur:14,crowd:'concertCrowd',named:1,say:'The concert is over. Send buses to '},
+  concert:  {i:'note', soon:'{0} concert ends in', now:'{0} crowd',      dur:14,crowd:'concertCrowd',named:1,say:'The concert is over. Send buses to {0}'},
   bus:      {i:'bus',  soon:'Bus failing in',      now:'',               dur:0},
   fuel:     {i:'truck',soon:'Fuel delay in',       now:'Fuel delay',     dur:24,coal:'fuelDelayPower',say:'Coal trucks are late. Less power for a while',why:'the coal was late'},
   smog:     {i:'haze', soon:'Smog in',             now:'Smog',           dur:20,slow:'smogSlow',wind:0,say:'Thick smog. Buses crawl and the wind has stopped',why:'the smog stopped the wind'},
-  wrestling:{i:'medal',soon:'Wrestling final ends in',now:'Wrestling crowd',dur:15,crowd:'wrestlingCrowd',d:3,say:'We have a champion! Send buses to '},
+  wrestling:{i:'medal',soon:'Wrestling final ends in',now:'Wrestling crowd',dur:15,crowd:'wrestlingCrowd',d:3,say:'We have a champion! Send buses to {0}'},
   visits:   {i:'gift', soon:'Family visits in',    now:'Family visits',  dur:16,all:'visitCrowd',pay:'visitPay',say:'Families are visiting. Every stop is busy, and fares are doubled'},
   buuz:     {i:'bowl', soon:'Buuz time in',        now:'Buuz time',      dur:18,need:'kitchenNeed',say:'Every kitchen is steaming buuz. Homes need more power',why:'every kitchen steamed buuz at once'},
-  opening:  {i:'flag', soon:'Naadam opening ends in',now:'Stadium crowd',dur:15,crowd:'stadiumCrowd',d:4,say:'The opening ceremony is over. Send buses to '},
-  race:     {i:'horse',soon:'Horse race ends in',  now:'Race crowd',     dur:15,crowd:'raceCrowd',d:0,say:'The horses are in! Send buses to '},
+  opening:  {i:'flag', soon:'Naadam opening ends in',now:'Stadium crowd',dur:15,crowd:'stadiumCrowd',d:4,say:'The opening ceremony is over. Send buses to {0}'},
+  race:     {i:'horse',soon:'Horse race ends in',  now:'Race crowd',     dur:15,crowd:'raceCrowd',d:0,say:'The horses are in! Send buses to {0}'},
   storm:    {i:'storm',soon:'Thunderstorm in',     now:'Thunderstorm',   dur:18,slow:'stormSlow',wind:1,jolt:'stormJolt',say:'Lightning hit the grid! Strong wind, slow roads',why:'lightning hit the grid'},
   fry:      {i:'bowl', soon:'Khuushuur rush in',   now:'Khuushuur rush', dur:18,need:'kitchenNeed',say:'Every stall is frying khuushuur. Homes need more power',why:'every stall fried khuushuur at once'}
 };
