@@ -49,6 +49,7 @@ The scripts in `tests` need [Node.js](https://nodejs.org) 22.7 or newer and Play
 node tests/features.js
 node tests/extras.js
 node tests/online.js
+node tests/picture.js
 node tests/replay.js
 node tests/server.js
 node tests/balance.js
