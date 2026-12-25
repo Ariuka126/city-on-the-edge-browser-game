@@ -1444,7 +1444,7 @@ function drawRewards(){
    Inside Claude it uses the page's own shared board, which only the owner and editors can write to.
    Other people there send a score code, which the owner can paste in. */
 const WEB={url:'https://nhwikzcwezmmcordqaul.supabase.co',key:'sb_publishable_tLpAee7uHyIuLafczv0AYA_IIdzvkTE'};   // made to be public: it can only read the board
-const HOME='https://ariuka126.github.io/city-on-the-edge-browser-game/';
+const HOME='https://ariuka126.github.io/game/';
 const online=!window.claude&&location.protocol==='https:';
 const cleanName=n=>String(n??'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,14);
 function cleanRow(o){ const name=cleanName(o?.name), score=Math.floor(Number(o?.score)); return name&&score>0&&score<1e6?{id:String(o.id||''),name,score,day:DAY[o.day]?o.day:'winter',dd:String(o.dd||''),ds:Math.floor(Number(o.ds))||0}:null; }

@@ -1,7 +1,7 @@
 // Checks the picture players share after a round: size, saving, words that fit, and that the map on screen is left alone. Pictures go to tests/shots. Half a minute.
 const path=require('path'),fs=require('fs'),GAME='file://'+path.join(__dirname,'..','index.html'),shot=f=>path.join(__dirname,'shots',f);
 const {chromium}=require('playwright');let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'PASS':'FAIL',n,x)};
-const link='ariuka126.github.io/city-on-the-edge-browser-game';
+const link='ariuka126.github.io/game';
 const EN={title:'City on the Edge',place:'Улаанбаатар',head:'The city made it to midnight',score:'124,673',scoreWord:'Score',stats:[['Trust','72'],['People moved','2,659'],['Best combo','×5']],badges:['Midnight','Combo master'],name:'Тэмүүлэн',dare:'Can you beat me?',link,won:true};
 const MN={...EN,title:'Ирмэг дээрх хот',head:'Хот шөнө дунд хүртэл тэсэж чадлаа',scoreWord:'Оноо',stats:[['Иргэдийн итгэл','72'],['Зөөсөн хүн','2,659'],['Дээд комбо','×5']],badges:['Шөнө дунд','Гэрэл тасраагүй өдөр'],dare:'Чи намайг хожиж чадах уу?'};
 const OUT={won:false,score:'41,208',badges:[]},NINE=['Анхны ээлж','Комбоны эзэн','Хот хөдөлгөгч','Зургаан оронтой тоо','Цагаан сарын баяр','Наадмын аварга','Шөнө дунд','Тогтвортой гар','Гэрэл тасраагүй өдөр'];

@@ -1,6 +1,6 @@
 // Checks stage 2: Mongolian, the daily challenge, and the public leaderboard (with a pretend server). Under a minute.
 const path=require('path'),fs=require('fs'),FILE=path.join(__dirname,'..','index.html'),HTML=fs.readFileSync(FILE,'utf8'),shot=f=>path.join(__dirname,'shots',f);
-const {chromium}=require('playwright'),SITE='https://ariuka126.github.io/city-on-the-edge-browser-game/';let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'PASS':'FAIL',n,x)};
+const {chromium}=require('playwright'),SITE='https://ariuka126.github.io/game/';let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'PASS':'FAIL',n,x)};
 (async()=>{const b=await chromium.launch();
 // srv: {rows:{best:[],today:[]}, reply(body) -> [status,json], down:true}
 const mk=async(o={},srv=null,init)=>{const c=await b.newContext({viewport:{width:390,height:760},locale:'en-US',timezoneId:'Europe/Paris',...o});

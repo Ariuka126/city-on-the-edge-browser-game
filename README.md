@@ -4,7 +4,7 @@ City on the Edge is a five-minute browser game about running Ulaanbaatar's buses
 
 ## Play
 
-Play it at https://ariuka126.github.io/city-on-the-edge-browser-game/ or open `index.html` in a browser. The whole game is in that one file, with nothing to install. It works on phones and computers, in Mongolian and English. The button at the top of the start screen switches language.
+Play it at https://ariuka126.github.io/game/ or open `index.html` in a browser. The whole game is in that one file, with nothing to install. It works on phones and computers, in Mongolian and English. The button at the top of the start screen switches language.
 
 - Tap a district, then **Send bus** when its stop gets crowded.
 - Keep power above what the city needs. Use **Battery**, **Overdrive** or **Cut power** when it runs short.
@@ -18,6 +18,10 @@ Play it at https://ariuka126.github.io/city-on-the-edge-browser-game/ or open `i
 - After a round, make a picture of your score to post.
 
 Keys on a computer: `1` to `5` district, `B` bus, `R` crew, `C` cut, `O` overdrive, `V` battery, `L` new line, `E` charging, `Space` pause.
+
+## Update the public page
+
+The public page is a copy of `index.html` in https://github.com/Ariuka126/game . After a change here, copy the file there and push it to both `main` and `gh-pages`. The page is served from `gh-pages`.
 
 ## Change the difficulty
 
