@@ -13,7 +13,8 @@ create table public.scores (
 );
 create index scores_order on public.scores (board, score desc, at);
 
--- Counts recent requests, so nobody can flood the board. 'ip:...' is a scrambled internet address, 'id:...' is a player.
+-- Counts recent requests, so nobody can flood the board. 'ip:...' is a scrambled internet address, 'id:...' is a player,
+-- and 'all' is everyone together.
 create table public.score_limits (
   who   text        primary key,
   posts integer     not null default 1,
@@ -30,22 +31,27 @@ grant select, insert, update, delete on public.scores, public.score_limits to se
 create policy "Anyone can read rows that are not hidden" on public.scores for select to anon, authenticated using (not hidden);
 create policy "Players never see this table" on public.score_limits for all to anon, authenticated using (false) with check (false);
 
--- Counts one request from an internet address. Answers false after 200 in an hour.
--- Many phones in Mongolia share one address, so the limit is loose.
+-- Counts one request from an internet address. Answers false after 200 in an hour, or after 3000 in an hour from everyone.
+-- Many phones in Mongolia share one address, so the first limit is loose. The game sends a refused score again later.
 create function public.score_gate(p_ip text) returns boolean
 language plpgsql set search_path = '' as $$
-declare v_posts integer;
+declare
+  v_who   text;
+  v_posts integer;
 begin
-  insert into public.score_limits as l (who) values ('ip:' || p_ip)
-  on conflict (who) do update set
-    posts = case when l.since <= now() - interval '1 hour' then 1 else l.posts + 1 end,
-    since = case when l.since <= now() - interval '1 hour' then now() else l.since end
-  returning l.posts into v_posts;
+  foreach v_who in array array['ip:' || p_ip, 'all'] loop
+    insert into public.score_limits as l (who) values (v_who)
+    on conflict (who) do update set
+      posts = case when l.since <= now() - interval '1 hour' then 1 else l.posts + 1 end,
+      since = case when l.since <= now() - interval '1 hour' then now() else l.since end
+    returning l.posts into v_posts;
+    if v_posts > (case v_who when 'all' then 3000 else 200 end) then return false; end if;   -- a flooding address stops here, so it can't use up everyone's share
+  end loop;
 
   -- Forget anything older than a day. "skip locked" means two requests never wait for each other here.
   delete from public.score_limits l where l.who in (
     select o.who from public.score_limits o where o.since < now() - interval '1 day' for update skip locked);
-  return v_posts <= 200;
+  return true;
 end $$;
 
 -- Saves a round the server has already checked, and answers with the player's place on each board.

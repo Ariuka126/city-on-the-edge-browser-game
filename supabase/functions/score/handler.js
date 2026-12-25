@@ -29,9 +29,11 @@ const RUDE = [   // short on purpose. For anything else, set "hidden" to true on
 ];
 function goodName(raw) {
   need(typeof raw === 'string', 'name');
-  const name = cleanName(raw), plain = name.normalize('NFKC').toLowerCase();
-  need(/\S/.test(plain.replace(/[\p{Default_Ignorable_Code_Point}\u2800]/gu, '')), 'name');   // something must be visible
-  need(!LINK.test(plain) && !RUDE.some(r => r.test(plain)), 'name');
+  const name = cleanName(raw);
+  const plain = name.normalize('NFKC').toLowerCase().replace(/[\p{Default_Ignorable_Code_Point}\p{M}\u2800]/gu, '');   // without invisible letters and stacked accents, which could hide a word
+  need(/\S/.test(plain) && !/\p{M}{3}/u.test(name), 'name');       // something must be visible, and accents may not pile up over other rows
+  need((plain.match(/\p{Nd}/gu) || []).length < 7, 'name');         // looks like a phone number. Children play too
+  need(!LINK.test(plain) && !RUDE.some(r => r.test(plain)) && !RUDE[0].test(plain.replace(/[^\p{L}]/gu, '')), 'name');   // the last one catches f.u.c.k
   return name;
 }
 
@@ -60,7 +62,8 @@ const publicId = async key => hex(await crypto.subtle.digest('SHA-256', bytes(ke
 
 // An internet address is only stored scrambled, so the database never knows where anyone plays.
 async function scrambledAddress(req, salt) {
-  const address = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  // cf-connecting-ip is written by the network in front of Supabase. A sender can add lies to x-forwarded-for, so that is only the spare.
+  const address = req.headers.get('cf-connecting-ip') || (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
   const key = await crypto.subtle.importKey('raw', bytes(salt), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', key, bytes(address)));
 }

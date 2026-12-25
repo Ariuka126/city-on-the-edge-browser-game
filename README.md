@@ -29,7 +29,7 @@ Every Mongolian line is in `MN`, near the top of the script in `index.html`, nex
 
 On its web page the game uses a public leaderboard, kept in Supabase. The game sends the moves of a round, not just the score. The server in `supabase/functions/score` plays the round again and works out the score itself, so nobody can type in a made-up number. A program that plays the game well could still get on the board.
 
-The leaderboard stores a nickname, scores, and a code made from a random number on the player's device. Internet addresses are only kept scrambled, to stop flooding, and are cleared after about a day.
+The leaderboard stores a nickname, scores, and a code made from a random number on the player's device. Internet addresses are only kept scrambled, to stop flooding, and are cleared after about a day. A player can change their name at any time, and it changes on every row. All-time scores are kept until someone deletes them, daily ones for 40 days.
 
 To take a rude name off the board, open the `scores` table in Supabase and set `hidden` to true on that player's rows.
 

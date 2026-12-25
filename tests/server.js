@@ -37,7 +37,8 @@ const idOf = key => crypto.createHash('sha256').update(key).digest('hex').slice(
 let handler, calls = [], logged = '', addresses = 0;
 console.error = (...a) => { logged += a.join(' ') + '\n'; };
 async function send(body, { ip = '203.0.113.' + (++addresses % 250), apikey = env.publicKeys[0], method = 'POST' } = {}) {   // a new address each time, unless told otherwise
-  const headers = { 'content-type': 'application/json', 'x-forwarded-for': ip + ', 10.0.0.1' }; if (apikey) headers.apikey = apikey;
+  const headers = { 'content-type': 'application/json', 'x-forwarded-for': `fake-${Math.random()}, ${ip}`, 'cf-connecting-ip': ip };   // a flooder can lie in the first header, not in the second
+  if (apikey) headers.apikey = apikey;
   const text = typeof body === 'string' ? body : JSON.stringify(body);
   const r = await handler(new Request('http://server.test/functions/v1/score', { method, headers, body: method === 'POST' ? text : undefined }), env);
   const out = await r.text(); return { status: r.status, body: out ? JSON.parse(out) : null, headers: r.headers };
@@ -102,9 +103,9 @@ globalThis.fetch = async (url, o) => {
 
   // Names. What reaches the database is what the player will see.
   const named = async name => { calls = []; const r = await send({ key: player(), name, rename: true }); return r.status === 200 ? calls.at(-1).values.p_name : r.body.error; };
-  for (const [name, want] of [['Тэмүүлэн', 'Тэмүүлэн'], ['  Bat   Bold ', 'Bat Bold'], ['<b>Bold</b>', '<b>Bold</b>'], ['Fifteen letters', 'Fifteen letter'], ['1234567890123😀', '1234567890123'], ['A\u202eB\u0000', 'AB'], ['Б.Болд', 'Б.Болд'], ['小明 ★', '小明 ★'],
+  for (const [name, want] of [['Тэмүүлэн', 'Тэмүүлэн'], ['  Bat   Bold ', 'Bat Bold'], ['<b>Bold</b>', '<b>Bold</b>'], ['Fifteen letters', 'Fifteen letter'], ['Abcdefghijklm😀', 'Abcdefghijklm'], ['Bold 1234', 'Bold 1234'], ['Zoë', 'Zoë'], ['Цэцэгээ', 'Цэцэгээ'], ['A\u202eB\u0000', 'AB'], ['Б.Болд', 'Б.Болд'], ['小明 ★', '小明 ★'],
     ...['Баянхан', 'Баасандорж', 'Хуягбаатар', 'Ганхуяг', 'Сүхбаатар', 'Suhee', 'Bayankhan', 'Новшил', 'Scunthorpe', 'Hancock', 'Yoshitaka', 'Enkhtuya', 'Мөнхцэцэг', 'Э.Мөнх-Од', 'Mr. Bat'].map(n => [n, n])]) same('name kept: ' + JSON.stringify(name), await named(name), want);
-  for (const name of ['', '   ', '\u200b\u200b', '\u3164', null, 7, 'a@b.mn', 'x://y', 'www.x', 'evil.com', 'EVIL.MN now', 'Fuck', 'sHiT', 'big PUSSY', 'Янхан', 'новшийн', 'pizda', 'ＦＵＣＫ']) same('name refused: ' + JSON.stringify(name), await named(name), 'name');
+  for (const name of ['', '   ', '\u200b\u200b', '\u3164', null, 7, 'a@b.mn', 'x://y', 'www.x', 'evil.com', 'EVIL.MN now', 'Fuck', 'sHiT', 'big PUSSY', 'Янхан', 'новшийн', 'pizda', 'ＦＵＣＫ', 'fu\u00adck', 'fu\u2060ck', 'fu\u034fck', 'f.u.c.k', '99112233', '9911-22 33', 'a\u0301\u0302\u0303\u0304b']) same('name refused: ' + JSON.stringify(name), await named(name), 'name');
 
   // When the database is down, the player learns nothing about the inside, and neither does the log.
   logged = ''; run = async () => { throw new Error('relation "scores" is broken, key ' + env.secret); };
@@ -180,6 +181,8 @@ globalThis.fetch = async (url, o) => {
   for (let n = 0; n < 201; n++) { const s = (await send({ key: nobody, name: 'New', rename: true }, { ip })).status; codes[s] = (codes[s] || 0) + 1; }
   same('200 posts an hour from one address, then no more', codes, { 200: 200, 429: 1 });
   await refused('that goes for rounds too', from(round), 429, 'busy', { ip }); same('another address is not affected', (await send(from(round), { ip: '198.51.100.8' })).status, 200);
+  same('a refused post does not use up the limit for everyone', (await sql(`select posts from public.score_limits where who = 'ip:${gate}'`))[0].posts > 200 && (await sql(`select posts from public.score_limits where who = 'all'`))[0].posts < 3000, true);
+  await sql(`update public.score_limits set posts = 3000 where who = 'all'`); await refused('3000 posts an hour from everyone is the most', from(round), 429, 'busy', { ip: '198.51.100.9' }); await wait('all', '61 minutes');
   await wait('ip:' + gate, '61 minutes'); same('an hour later it works again', (await send(from(round), { ip })).status, 200);
   ok('addresses are only stored scrambled', !/198\.51|203\.0/.test(JSON.stringify(await sql('select who from public.score_limits'))));
 
