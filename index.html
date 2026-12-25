@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>City on the Edge</title>
-<meta name="claude:search" content="City on the Edge: a five-minute browser strategy game about running Ulaanbaatar's buses and electricity. The player sends buses, redraws a bus line, cuts or boosts power, repairs failures and buys upgrades before public trust runs out. Three days to play: a winter day, Tsagaan Sar and a summer Naadam. Badges unlock bus colours and night lights, and a leaderboard compares best scores. Cartoon night map with landmarks such as Blue Sky Tower and Zaisan Memorial. Similar to Mini Metro style time-management games.">
+<meta name="claude:search" content="City on the Edge: a five-minute browser strategy game about running Ulaanbaatar's buses and electricity. The player sends buses, redraws a bus line, cuts or boosts power, repairs failures and buys upgrades before public trust runs out. Three days to play: a winter day, Tsagaan Sar and a summer Naadam, plus a daily challenge that is the same for everyone. In Mongolian and English. Badges, a leaderboard and a score picture to share. Cartoon night map with landmarks such as Blue Sky Tower and Zaisan Memorial. Similar to Mini Metro style time-management games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b1d45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;700&family=Russo+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;700&family=Russo+One&family=Exo+2:wght@800&display=swap">
 <style>
 :root{color-scheme:dark;--night:#1b1d45;--raise:#2c2f6b;--line:#474c94;--snow:#e8eeff;--dim:#b3bce6;--ink:#1a1c40;--glow:#ffcf70;--hot:#ff8040;--sky:#6fd0ff;--bad:#ff6b83;--good:#8fe3c0;
  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;--sign:"Russo One","Golos Text",system-ui,sans-serif}
+html[lang=mn]{--sign:"Exo 2","Golos Text",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--night);color:var(--snow);font:500 16px/1.4 var(--body);overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
@@ -105,7 +106,7 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 #start .in{margin:0 auto}
 #start .in:last-child{grid-row:3}
 #best0{text-align:center;margin-top:8px}
-#start .mn{font:400 17px/1.2 var(--sign);color:var(--glow);margin:0 0 4px}
+#start .mn{font:400 17px/44px var(--sign);color:var(--glow);margin:-6px 0 0}
 #pause,#end{background:#12143af2}
 #end .in{padding-bottom:10px}
 .res{display:flex;gap:26px;margin-top:16px;align-items:flex-end}
@@ -119,9 +120,10 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 .why u{grid-column:2/-1;height:8px;border-radius:4px;background:var(--bad);text-decoration:none;min-width:4px}
 #tip{background:var(--raise);border-radius:12px;padding:10px 13px;font-size:15px}
 .keys{display:none}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;border-radius:16px;background:#12143ad9}
-.days button{min-height:52px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.15;color:var(--dim);display:grid;justify-items:center;align-content:center;gap:3px;padding:4px 2px;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:16px;background:#12143af2}
+.days button{min-height:46px;border-radius:12px;font-weight:700;font-size:15px;line-height:1.15;color:var(--dim);display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 6px;white-space:nowrap}
 .days button svg{font-size:14px}
+#tabs{margin-bottom:10px}
 .days button[aria-pressed=true]{background:var(--glow);color:var(--ink)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .tri button{min-height:54px;border-radius:14px;background:var(--raise);font-weight:700;font-size:13px;line-height:1.15;display:grid;justify-items:center;align-content:center;gap:4px;padding:5px 2px}
@@ -129,8 +131,12 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 .tri button:active{background:var(--line)}
 .tri button[aria-pressed=true]{background:var(--glow);color:var(--ink)}
 .tri button[aria-pressed=true] svg{color:var(--ink)}
-#rewards,#board{background:#171a46;padding-top:0}
-#rewards .in,#board .in{margin:0 auto;padding-bottom:20px}
+#lang{position:absolute;top:-6px;right:0;min-height:44px;padding:0 14px;border-radius:12px;background:var(--raise);font-weight:700;font-size:14px}
+#start .in:first-child{position:relative}
+#shI{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 300px);min-height:220px;margin:4px auto 12px;border-radius:12px}
+#shG[hidden]+#shS{background:var(--hot)}
+#rewards,#board,#share{background:#171a46;padding-top:0}
+#rewards .in,#board .in,#share .in{margin:0 auto;padding-bottom:20px}
 .hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;background:#171a46;padding:14px 0 10px}
 .hd h2{flex:1}
 .ov h3{font:400 18px/1.2 var(--sign);margin:20px 0 8px}
@@ -169,7 +175,9 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
 
 @media(max-width:480px){#snd em{display:none}}
 @media(max-width:380px){.days button{font-size:13px}.bar span:last-child{min-width:132px}.k{font-size:14px;column-gap:4px}.k svg.i{font-size:13px}.top{gap:9px}}
-@media(max-width:350px){.k{font-size:13px}.ups{gap:4px;grid-template-columns:52px repeat(3,minmax(0,1fr))}.u b{font-size:12px;letter-spacing:-.02em}#cash b{font-size:16px}#info{gap:2px 8px}}
+@media(max-width:480px){html[lang=mn] .k{letter-spacing:-.03em;font-size:14px}}
+@media(max-width:480px),(max-height:520px){html[lang=mn] #kO.alert svg{display:none}html[lang=mn] #kO.alert span{grid-column:1/-1}}   /* 'Fix the plant' is long in Mongolian, so the flame makes room for it */
+@media(max-width:350px){.k,html[lang=mn] .k{font-size:12.5px;column-gap:3px}.ups{gap:4px;grid-template-columns:52px repeat(3,minmax(0,1fr))}.u b{font-size:12px;letter-spacing:-.02em}#cash b{font-size:16px}#info{gap:2px 8px}}
 @media(max-height:620px) and (orientation:portrait){.k{min-height:48px}.u{min-height:44px}#desk,.acts{gap:6px}}
 @media(min-width:860px),(orientation:landscape) and (max-height:520px){
  #app{grid-template:"map hud" auto "map desk" minmax(0,1fr)/minmax(0,1fr) 372px}
@@ -241,12 +249,12 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
   <div id="info"></div>
   <div class="acts" id="acts"></div>
   <div class="ups" id="ups"></div>
-  <p class="keys"><b>1 to 5</b> district, <b>B</b> bus, <b>R</b> crew, <b>C</b> cut, <b>O</b> overdrive, <b>V</b> battery, <b>L</b> line, <b>Space</b> pause</p>
+  <p class="keys" id="keys"><b>1 to 5</b> district, <b>B</b> bus, <b>R</b> crew, <b>C</b> cut, <b>O</b> overdrive, <b>V</b> battery, <b>L</b> line, <b>Space</b> pause</p>
  </section>
 </div>
 
 <div class="ov" id="start">
- <div class="in"><p class="mn" lang="mn">Улаанбаатар</p><h1>City on the Edge</h1><p id="dayP"></p></div>
+ <div class="in"><button id="lang"></button><p class="mn" lang="mn">Улаанбаатар</p><h1>City on the Edge</h1><p id="dayP"></p></div>
  <div class="in"><div class="days" id="days" role="group" aria-label="Choose a day"></div><button class="go" id="go1"></button><button class="go b" id="go2"></button><div class="tri"><button id="rw1"></button><button id="lb1"></button><button id="snd1"></button></div><p id="best0"></p></div>
 </div>
 <div class="ov" id="pause" hidden><div class="in"><h2>Paused</h2><p>The city waits for you.</p><button class="go" id="res">Keep going</button><button class="go b" id="rst">Start over</button><button class="go b" id="menu2">Change day</button><button class="sn" id="snd2"></button></div></div>
@@ -254,6 +262,7 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
  <h2 id="eH"></h2><p id="eP"></p><span id="nb" hidden>New best score</span>
  <div class="res"><div><b id="eS"></b><small>Score</small></div><div><b id="eB"></b><small>Best</small></div></div>
  <button class="go" id="again">Play again</button>
+ <button class="go b" id="sh1">Share my score</button>
  <div class="tri"><button id="lb2"></button><button id="rw2"></button><button id="menu1"></button></div>
  <div id="won"></div>
  <h3>What went wrong</h3><div class="why" id="why"></div><p id="tip"></p></div></div>
@@ -262,10 +271,15 @@ svg.i{width:1.35em;height:1.35em;flex:none;display:block}
  <p id="rP"></p><h3>Bus colours</h3><div id="rB"></div><h3>Night lights</h3><div id="rL"></div></div></div>
 <div class="ov" id="board" hidden role="dialog" aria-labelledby="bH"><div class="in">
  <div class="hd"><button class="ico" data-back aria-label="Back"></button><h2 id="bH">Leaderboard</h2></div>
+ <div class="days" id="tabs" role="group" aria-label="Which scores"><button data-tab="today">Today</button><button data-tab="best">All time</button></div>
  <ol id="rows"></ol><p class="nt" id="bN" role="status"></p>
  <form id="nf"><label for="nm">Your name on the board</label><div class="fm"><input id="nm" name="nickname" maxlength="14" autocomplete="off" spellcheck="false" placeholder="A nickname"><button>Save</button></div><p class="nt" id="nN">Use a nickname. Everyone who opens the game can see it.</p></form>
  <button class="wide" id="cp">Copy my score code</button><input id="cpT" hidden readonly aria-label="Your score code">
  <form id="cf"><label for="cd">Add a friend's score</label><div class="fm"><input id="cd" name="scorecode" autocomplete="off" spellcheck="false" placeholder="Paste their score code"><button>Add</button></div><p class="nt" id="cN" role="status">A friend can copy their code from this page after a round.</p></form></div></div>
+<div class="ov" id="share" hidden role="dialog" aria-labelledby="sH"><div class="in">
+ <div class="hd"><button class="ico" data-back aria-label="Back"></button><h2 id="sH">Share your score</h2></div>
+ <p class="nt" id="shN" role="status"></p><img id="shI" alt="Your score picture" hidden>
+ <button class="go" id="shG" hidden>Share</button><button class="go b" id="shS" hidden>Save picture</button><button class="wide" id="shL">Copy link</button><p class="nt" id="shH" hidden>You can also press and hold the picture to save it.</p></div></div>
 
 <script>
 {
@@ -346,15 +360,15 @@ const UP = [['Bigger buses','+7 seats, 10% faster'],['More power','+9 power, big
 // What each event does. The words in quotes after need, coal, slow, crowd, all and pay name a number in TUNE.
 const EVT = {
   cold:     {i:'snow', soon:'Cold snap in',        now:'Cold snap',      dur:22,need:'coldSnapNeed',chill:1,say:'Cold snap! Homes need more power',why:'the cold snap hit'},
-  concert:  {i:'note', soon:' concert ends in',    now:' crowd',         dur:14,crowd:'concertCrowd',named:1,say:'The concert is over. Send buses to '},
+  concert:  {i:'note', soon:'{0} concert ends in', now:'{0} crowd',      dur:14,crowd:'concertCrowd',named:1,say:'The concert is over. Send buses to {0}'},
   bus:      {i:'bus',  soon:'Bus failing in',      now:'',               dur:0},
   fuel:     {i:'truck',soon:'Fuel delay in',       now:'Fuel delay',     dur:24,coal:'fuelDelayPower',say:'Coal trucks are late. Less power for a while',why:'the coal was late'},
   smog:     {i:'haze', soon:'Smog in',             now:'Smog',           dur:20,slow:'smogSlow',wind:0,say:'Thick smog. Buses crawl and the wind has stopped',why:'the smog stopped the wind'},
-  wrestling:{i:'medal',soon:'Wrestling final ends in',now:'Wrestling crowd',dur:15,crowd:'wrestlingCrowd',d:3,say:'We have a champion! Send buses to '},
+  wrestling:{i:'medal',soon:'Wrestling final ends in',now:'Wrestling crowd',dur:15,crowd:'wrestlingCrowd',d:3,say:'We have a champion! Send buses to {0}'},
   visits:   {i:'gift', soon:'Family visits in',    now:'Family visits',  dur:16,all:'visitCrowd',pay:'visitPay',say:'Families are visiting. Every stop is busy, and fares are doubled'},
   buuz:     {i:'bowl', soon:'Buuz time in',        now:'Buuz time',      dur:18,need:'kitchenNeed',say:'Every kitchen is steaming buuz. Homes need more power',why:'every kitchen steamed buuz at once'},
-  opening:  {i:'flag', soon:'Naadam opening ends in',now:'Stadium crowd',dur:15,crowd:'stadiumCrowd',d:4,say:'The opening ceremony is over. Send buses to '},
-  race:     {i:'horse',soon:'Horse race ends in',  now:'Race crowd',     dur:15,crowd:'raceCrowd',d:0,say:'The horses are in! Send buses to '},
+  opening:  {i:'flag', soon:'Naadam opening ends in',now:'Stadium crowd',dur:15,crowd:'stadiumCrowd',d:4,say:'The opening ceremony is over. Send buses to {0}'},
+  race:     {i:'horse',soon:'Horse race ends in',  now:'Race crowd',     dur:15,crowd:'raceCrowd',d:0,say:'The horses are in! Send buses to {0}'},
   storm:    {i:'storm',soon:'Thunderstorm in',     now:'Thunderstorm',   dur:18,slow:'stormSlow',wind:1,jolt:'stormJolt',say:'Lightning hit the grid! Strong wind, slow roads',why:'lightning hit the grid'},
   fry:      {i:'bowl', soon:'Khuushuur rush in',   now:'Khuushuur rush', dur:18,need:'kitchenNeed',say:'Every stall is frying khuushuur. Homes need more power',why:'every stall fried khuushuur at once'}
 };
@@ -631,7 +645,68 @@ function daily(date){
 const $ = id => document.getElementById(id);
 
 /* ---------- What the player has earned and picked. Kept on this device ---------- */
-const prof={best:0,bestDay:'winter',seen:false,day:'winter',bus:'orange',lights:'warm',badges:[],name:'',friends:[]};
+const prof={best:0,bestDay:'winter',seen:false,day:'winter',daily:false,dd:{date:'',score:0},lang:'',bus:'orange',lights:'warm',badges:[],name:'',friends:[],
+  key:'',pid:'',sent:'',wait:{best:null,today:null}};   // for the public leaderboard: secret key, public id, name it knows, rounds not posted yet
+const today8=()=>dateAt(Date.now());
+
+/* ================= Mongolian. The English text is the key, so a missing line simply shows in English ================= */
+const MN = {
+'City on the Edge':'Ирмэг дээрх хот','Winter day':'Өвлийн өдөр','Tsagaan Sar':'Цагаан сар','Naadam':'Наадам','Daily challenge':'Өдрийн сорил',
+'Keep the buses moving and the lights on until midnight.':'Шөнө дунд хүртэл автобусаа явуулж, гэрлээ асаалттай байлгаарай.',
+'Families visit all over the city and every kitchen steams buuz.':'Хүмүүс хот даяар золгож, айл бүр бууз жигнэнэ.',
+'Stadium crowds, horse races and summer storms.':'Цэнгэлдэхийн олон, хурдан морь, зуны аадар бороо.',
+'Today: {0}. Everyone gets the same events. How high can you score?':'Өнөөдөр: {0}. Бүгдэд яг ижил үйл явдал тохионо. Хэдэн оноо авах вэ?',
+'Good morning. Keep the city running':'Өглөөний мэнд! Хотоо ажиллуулаарай','Happy Tsagaan Sar! Get everyone to their family':'Сар шинэдээ сайхан шинэлээрэй! Хүн бүрийг ар гэрт нь хүргээрэй','Happy Naadam! The whole city is going out':'Сайхан наадаарай! Хот даяараа гадаа гарлаа',
+'Learn in 30 seconds':'30 секундэд сурах','Skip, just play':'Алгасаад тоглох','Start the day':'Өдрөө эхлэх','Show the tutorial':'Заавар үзэх','Start the challenge':'Сорилыг эхлэх',
+'Rewards':'Шагнал','Leaderboard':'Онооны самбар','Sound on':'Дуу асаалттай','Sound off':'Дуу хаалттай','Sound is on. Turn it off':'Дуу асаалттай. Хаах','Sound is off. Turn it on':'Дуу хаалттай. Асаах',
+'Best score: {0}':'Дээд оноо: {0}','Best today: {0}':'Өнөөдрийн дээд оноо: {0}',
+'Time':'Цаг','Score':'Оноо','Combo':'Комбо','Best':'Дээд оноо','Best today':'Өнөөдрийн дээд','Money':'Мөнгө',
+'Trust {0}':'Итгэл {0}','Trust {0} (danger)':'Итгэл {0} (аюултай)','Blackout in {0} s':'Тог тасрахад {0} сек','Power {0}, need {1}':'Хүч {0}, хэрэгцээ {1}',
+'New bus line':'Шинэ чиглэл','Tap districts in the order you want':'Дүүргүүдээ дарааллаар нь дар','Broken, half power':'Эвдэрсэн, хагас хүчтэй','Running':'Ажиллаж байна','Lit':'Гэрэлтэй','Blackout':'Тасарсан','Cut':'Салгасан','Jammed':'Түгжрэлтэй','Slow':'Удаан','Clear':'Чөлөөтэй',
+'Songino':'Сонгино','Chingeltei':'Чингэлтэй','Sükhbaatar':'Сүхбаатар','Bayanzürkh':'Баянзүрх','Khan-Uul':'Хан-Уул','Coal plant':'Цахилгаан станц',
+'Send bus':'Автобус','Send crew':'Засварчин','Cut power':'Тог салгах','Turn on':'Тог залгах','Overdrive':'Дээд хүч','Stop now':'Зогсоох','Fix plant':'Станц засах','Battery':'Батарей','New line':'Чиглэл','Cancel':'Болих','Done':'Болсон',
+'Ready in {0} s':'{0} сек дараа','Nearest: {0} s':'Ойрх нь {0} сек','Pick a district':'Дүүрэг сонго','None free':'Сул нь алга','Nothing broken':'Эвдрэл алга','Fixing, {0} s':'Засахад {0} сек','Driving':'Замдаа яваа','Fix it here':'Эндхийг засах','{0} broken, pick':'{0} эвдрэл бий','Already dark':'Тоггүй байна','Needs {0}':'Хэрэгцээ {0}','Frees {0}':'Хэмнэлт {0}','Crew on it':'Засаж байна','Half power':'Хагас хүчтэй',
+'Risk: low':'Эрсдэл бага','Risk: medium':'Эрсдэл дунд','Risk: high':'Эрсдэл өндөр','Still hot':'Халуун хэвээр','+{0} power':'+{0} хүч','{0}% full':'{0}% цэнэгтэй','On, {0}% full':'Асаалттай, {0}%','{0} of 5 stops':'{0}/5 буудал','{0} stops':'{0} буудал',
+'Bigger buses':'Том автобус','+7 seats, 10% faster':'+7 суудал, 10% хурдан','More power':'Илүү хүч','+9 power, bigger battery':'+9 хүч, том батарей','Faster crew':'Хурдан баг','40% faster, clears jams':'40% хурдан, түгжрэл багасна','Max':'Дээд',
+'You can afford an upgrade. Pick one of the blue buttons':'Сайжруулалт авах мөнгөтэй боллоо. Цэнхэр товчнуудаас сонгоорой','Rush ₮80':'Түргэн ₮80','{0} s':'{0} сек',
+'Bus coming':'Автобус явлаа','Crew coming':'Засварчид явлаа','Fixed!':'Заслаа!','Power cut':'Тог салгалаа','Lights on':'Гэрэл аслаа','Overdrive!':'Дээд хүч!','Cooling down':'Хөрж байна','Battery on: +{0} power':'Батарей аслаа: +{0} хүч','Battery off':'Батарей унтарлаа','Battery is empty':'Батарей дууслаа','Breakdown!':'Эвдэрлээ!',
+'The coal plant broke. Press Fix plant':'Цахилгаан станц эвдэрлээ. «Станц засах» товчийг дар','Blackout!':'Тог тасарлаа!','{0} went dark. Traffic lights are out':'{0} дүүрэг харанхуй боллоо. Гэрлэн дохио ажиллахгүй байна','Too crowded!':'Хэт олон хүн!','Combo ×{0}':'Комбо ×{0}','Bus broke down':'Автобус эвдэрлээ','A bus broke down in {0}. Send the crew':'{0} дүүрэгт автобус эвдэрлээ. Засварчин явуул','You got through it: +{0}':'Амжилттай давлаа: +{0}','Coal is here. Full power again':'Нүүрс ирлээ. Хүч бүрэн сэргэлээ','Time slows while you draw':'Чиглэл зурах үед цаг удааширна','New line: {0}':'Шинэ чиглэл: {0}',
+'Pick a district first':'Эхлээд дүүрэг сонго','Next bus in {0} s':'Дараагийн автобус {0} секундийн дараа','No bus is free right now':'Одоогоор сул автобус алга','Nothing is broken':'Эвдэрсэн зүйл алга','Tap the place you want to fix first':'Эхлээд засуулах газраа дар','The crew is already on it':'Засварчид хэдийн ажиллаж байна','Blackout here. Send the crew':'Энд тог тасарсан. Засварчин явуул','Battery is empty. It refills when you have spare power':'Батарей хоосон. Илүү хүчтэй үед өөрөө цэнэглэгдэнэ','You need ₮{0} more':'₮{0} дутуу байна','Already fully upgraded':'Дээд түвшинд хүрсэн','You need ₮80 to rush the trucks':'Нүүрсийг яаравчлуулахад ₮80 хэрэгтэй','The day is over':'Өдөр дууссан',
+'Cold snap in':'Их хүйтрэхэд','Cold snap':'Их хүйтрэл','Cold snap! Homes need more power':'Хүйтэрлээ! Айл өрхөд илүү хүч хэрэгтэй','the cold snap hit':'их хүйтэрч',
+'{0} concert ends in':'{0}: концерт дуусахад','{0} crowd':'{0}: олон хүн','The concert is over. Send buses to {0}':'Концерт дууслаа. {0} дүүрэг рүү автобус явуул','Bus failing in':'Автобус эвдрэхэд',
+'Fuel delay in':'Нүүрс хоцроход','Fuel delay':'Нүүрс хоцорлоо','Coal trucks are late. Less power for a while':'Нүүрсний машин хоцорч байна. Түр хугацаанд хүч багасна','the coal was late':'нүүрс хоцорч',
+'Smog in':'Утаа буухад','Smog':'Өтгөн утаа','Thick smog. Buses crawl and the wind has stopped':'Өтгөн утаа! Автобус удааширч, салхи зогслоо','the smog stopped the wind':'утаатай үед салхи зогсож',
+'Wrestling final ends in':'Барилдаан дуусахад','Wrestling crowd':'Барилдааны үзэгчид','We have a champion! Send buses to {0}':'Түрүү бөх тодорлоо! {0} дүүрэг рүү автобус явуул',
+'Family visits in':'Золголт эхлэхэд','Family visits':'Золголт','Families are visiting. Every stop is busy, and fares are doubled':'Хүмүүс золгож явна. Буудал бүр хүнтэй, орлого хоёр дахин',
+'Buuz time in':'Бууз жигнэхэд','Buuz time':'Буузны цаг','Every kitchen is steaming buuz. Homes need more power':'Айл бүр бууз жигнэж байна. Илүү хүч хэрэгтэй','every kitchen steamed buuz at once':'айл бүр зэрэг бууз жигнэж',
+'Naadam opening ends in':'Наадмын нээлт дуусахад','Stadium crowd':'Цэнгэлдэхийн үзэгчид','The opening ceremony is over. Send buses to {0}':'Наадмын нээлт дууслаа. {0} дүүрэг рүү автобус явуул',
+'Horse race ends in':'Морь барианд ороход','Race crowd':'Морины үзэгчид','The horses are in! Send buses to {0}':'Морьд барианд орлоо! {0} дүүрэг рүү автобус явуул',
+'Thunderstorm in':'Аадар бороо ороход','Thunderstorm':'Аадар бороо','Lightning hit the grid! Strong wind, slow roads':'Цахилгаан шугамд аянга буулаа! Салхи хүчтэй, зам удаан','lightning hit the grid':'шугамд аянга бууж',
+'Khuushuur rush in':'Хуушуур хайрахад','Khuushuur rush':'Хуушуурны цаг','Every stall is frying khuushuur. Homes need more power':'Бүх мухлаг хуушуур хайрч байна. Илүү хүч хэрэгтэй','every stall fried khuushuur at once':'бүх мухлаг зэрэг хуушуур хайрч',
+'the coal plant broke down':'цахилгаан станц эвдэрч','the wind dropped':'салхи намдаж','demand outgrew your power':'хэрэглээ хүчнээс давж',
+'People are waiting. Tap <b>Sükhbaatar</b> on the map.':'Хүмүүс хүлээж байна. Газрын зураг дээр <b>Сүхбаатар</b> дүүргийг дар.','Press <b>Send bus</b>. The nearest bus races there and earns you money.':'<b>Автобус</b> товчийг дар. Хамгийн ойрын автобус очиж, танд мөнгө олж өгнө.','You need more power than you have. Press <b>Overdrive</b>, but stop it before it overheats.':'Хүч хүрэлцэхгүй байна. <b>Дээд хүч</b> товчийг дар, гэхдээ хэт халахаас нь өмнө зогсоо.','Blackout! Dark streets jam up. Tap <b>Bayanzürkh</b>, then <b>Send crew</b>.':'Тог тасарлаа! Харанхуй гудамж түгжирнэ. <b>Баянзүрх</b>, дараа нь <b>Засварчин</b> товчийг дар.','Keep trust above zero until midnight. Good luck!':'Шөнө дунд хүртэл итгэлээ тэгээс дээш байлга. Амжилт!','Skip':'Алгасах',
+'Paused':'Түр зогссон','The city waits for you.':'Хот таныг хүлээж байна.','Keep going':'Үргэлжлүүлэх','Start over':'Дахин эхлэх','Change day':'Өдөр солих',
+'The city made it to midnight':'Хот шөнө дунд хүртэл тэсэж чадлаа','The city lost its trust in you':'Хотынхон танд итгэхээ больлоо','You finished with {0} trust and moved {1} people.':'Та {0} итгэлтэй дуусгаж, {1} хүн зөөлөө.','You held on until {0} and moved {1} people.':'Та {0} цаг хүртэл тэсэж, {1} хүн зөөлөө.','New best score':'Шинэ дээд оноо','Your best today':'Өнөөдрийн шинэ дээд оноо','Play again':'Дахин тоглох','What went wrong':'Юу буруу болов',
+'{0} unlocked':'Нээгдлээ: {0}','Use':'Хэрэглэх','In use':'Сонгосон','Use {0}':'{0} хэрэглэх',
+'Blackouts. {0} was dark for {1} s':'Тог тасралт. {0} дүүрэг {1} секунд харанхуй байв','Crowded stops, worst in {0}':'Хүн ихтэй буудал. Хамгийн их нь {0}','Power you cut, mostly in {0}':'Таны салгасан тог. Ихэнх нь {0}','-{0} trust':'-{0} итгэл','Almost nothing. A very smooth day.':'Бараг юу ч үгүй. Тун саадгүй өдөр байлаа.',
+'Trouble began at {0}, when {1} and {2} went dark.':'Асуудал {0} цагт эхэлсэн: {1}, {2} дүүрэг харанхуй болсон.','Next time, stop overdrive while the risk is still low.':'Дараагийн удаа эрсдэл бага байхад нь «Дээд хүч»-ийг зогсоогоорой.','Next time, use the battery or a short power cut before the countdown ends.':'Дараагийн удаа тоолуур дуусахаас өмнө батарейгаа асаа, эсвэл нэг дүүргийн тогийг түр салга.','Next time, send a bus when the crowd badge turns yellow.':'Дараагийн удаа хүний тоо шар болмогц автобус явуулаарай.','Next time, turn districts back on within {0} seconds, before homes freeze.':'Дараагийн удаа айлууд даарахаас өмнө {0} секундийн дотор тогийг нь буцааж залгаарай.','Next time, turn districts back on within {0} seconds, before people lose patience.':'Дараагийн удаа хүмүүсийн тэвчээр барагдахаас өмнө {0} секундийн дотор тогийг нь буцааж залгаарай.','Try for a higher combo next time.':'Дараагийн удаа илүү өндөр комбо хийгээрэй.',
+'You have {0} of {1} badges. Each one unlocks a new look for the city.':'Тэмдэг: {0}/{1}. Тэмдэг бүр хотод шинэ өнгө төрх нээнэ.','Bus colours':'Автобусны өнгө','Night lights':'Шөнийн гэрэл','Yours from the start':'Эхнээсээ таных','Locked':'Түгжээтэй','{0} buses':'«{0}» автобус','{0} lights':'«{0}» гэрэл',
+'City orange':'Хотын улбар шар','Sky blue':'Тэнгэрийн цэнхэр','Express red':'Экспресс улаан','Steppe green':'Талын ногоон','Gold':'Алтан','Khadag blue':'Хадаг хөх','Warm windows':'Дулаан цонх','Garlands':'Гэрлэн чимэглэл','Ice blue':'Мөсөн цэнхэр','Rainbow':'Солонго',
+'First shift':'Анхны ээлж','Finish a day, win or lose':'Хожсон ч, хожигдсон ч нэг өдрийг дуусга','Combo master':'Комбоны мастер','Reach a ×5 combo':'×5 комбо хий','City mover':'Хотын хөдөлгүүр','Move 2,700 people in one day':'Нэг өдөрт 2,700 хүн зөө','Six figures':'Зуун мянгат','Score 100,000':'100,000 оноо ав','White Moon':'Сар шинэ','Reach midnight on Tsagaan Sar':'Цагаан сарын өдөр шөнө дунд хүр','Naadam champion':'Наадмын түрүү','Reach midnight at Naadam':'Наадмын өдөр шөнө дунд хүр','Midnight':'Шөнө дунд','Reach midnight on any day':'Аль ч өдөр шөнө дунд хүр','Steady hands':'Тогтуун гар','Reach midnight without breaking the coal plant':'Станцаа эвдэлгүй шөнө дунд хүр','No blackouts':'Тог тасраагүй өдөр','Reach midnight without a blackout':'Тог нэг ч тасралгүй шөнө дунд хүр',
+'Today':'Өнөөдөр','All time':'Бүх үеийн','Your name on the board':'Самбар дээрх нэр','A nickname':'Хоч нэр','Save':'Хадгалах','Add':'Нэмэх','You':'Та','{0} (you)':'{0} (та)','{0} of {1}':'{0}/{1} байр','Add your name':'Нэрээ нэмэх','Remove':'Хасах','Sure?':'Итгэлтэй юу?','Remove {0}':'{0} хасах','Try again':'Дахин оролдох',
+'Use a nickname. Everyone who opens the game can see it.':'Хоч нэр ашиглаарай. Тоглоомыг нээсэн хүн бүр харна.','Type a nickname first.':'Эхлээд хоч нэрээ бич.','Please choose another name.':'Өөр нэр сонгоно уу.','Saved. Everyone who opens the game can see this name.':'Хадгаллаа. Тоглоомыг нээсэн хүн бүр энэ нэрийг харна.','Saved on this device. Your score code will carry this name.':'Энэ төхөөрөмжид хадгаллаа. Онооны код дээр энэ нэр гарна.',
+'No scores yet. Finish a day to get on the board.':'Одоогоор оноо алга. Нэг өдрийг дуусгаад самбарт гараарай.','No scores yet today. Be the first.':'Өнөөдөр оноо алга. Та эхнийх нь болоорой.',
+'Loading the leaderboard…':'Онооны самбарыг ачаалж байна…','The leaderboard can\'t be reached right now. Your scores are safe on this device.':'Онооны самбарт одоогоор холбогдож чадсангүй. Таны оноо энэ төхөөрөмжид хадгалагдсан.','Your score could not be posted yet. It will try again by itself.':'Таны оноог илгээж чадсангүй. Дараа нь өөрөө дахин оролдоно.','Open to everyone. Your best scores are posted by themselves.':'Бүх хүнд нээлттэй. Таны дээд оноо өөрөө нэмэгдэнэ.','Open to everyone. Save a name to join.':'Бүх хүнд нээлттэй. Нэрээ хадгалаад нэгдээрэй.',
+'Looking for the shared board…':'Хамтын самбарыг хайж байна…','The shared board can\'t be reached. Sign in to Claude to see it. This list is kept on this device.':'Хамтын самбарт холбогдож чадсангүй. Харахын тулд Claude-д нэвтэрнэ үү. Энэ жагсаалт энэ төхөөрөмжид хадгалагдсан.','The shared board is slow to answer. Your scores are safe on this device.':'Хамтын самбар удаан хариулж байна. Таны оноо энэ төхөөрөмжид хадгалагдсан.','The shared board could not save your score. It will try again next time.':'Хамтын самбар таны оноог хадгалж чадсангүй. Дараагийн удаа дахин оролдоно.','You can see the shared board but not post to it. Copy your score code and send it to the person who shared the game.':'Та самбарыг харж болох ч оноо нэмэх боломжгүй. Онооны кодоо хуулаад тоглоомыг илгээсэн хүн рүү явуулаарай.','Shared board. Your best score is posted by itself.':'Хамтын самбар. Таны дээд оноо өөрөө нэмэгдэнэ.','Shared board. Save a name to join it.':'Хамтын самбар. Нэрээ хадгалаад нэгдээрэй.',
+'Copy my score code':'Онооны кодоо хуулах','Finish a day to get a score code':'Код авахын тулд нэг өдрийг дуусга','Copied. Now send it to a friend':'Хууллаа. Одоо найздаа илгээ','Copy the text below':'Доорх бичвэрийг хуул','Add a friend\'s score':'Найзынхаа оноог нэмэх','Paste their score code':'Онооны кодыг нь тавь','A friend can copy their code from this page after a round.':'Найз тань тоглосныхоо дараа энэ хуудаснаас кодоо хуулна.','That code is not complete. Ask your friend to copy it again.':'Код дутуу байна. Найзаасаа дахин хуулахыг хүс.','{0} already has {1} here.':'{0} энд аль хэдийн {1} оноотой байна.','Added {0} with {1}.':'{0} нэмэгдлээ: {1} оноо.','Added {0} to the shared board.':'{0} хамтын самбарт нэмэгдлээ.','{0} is saved on this device, but not on the shared board. Try again later.':'{0} энэ төхөөрөмжид хадгалагдсан ч хамтын самбарт нэмэгдсэнгүй. Дараа дахин оролдоорой.','I scored {0} in City on the Edge. My score code: {1}':'Би «Ирмэг дээрх хот» тоглоомд {0} оноо авлаа. Миний онооны код: {1}',
+'Share my score':'Оноогоо хуваалцах','Share your score':'Оноогоо хуваалц','Share':'Хуваалцах','Save picture':'Зургийг хадгалах','Copy link':'Холбоос хуулах','Copied':'Хууллаа','Painting your picture…':'Зургийг тань зурж байна…','The picture could not be made on this device.':'Энэ төхөөрөмж дээр зураг үүсгэж чадсангүй.','You can also press and hold the picture to save it.':'Зураг дээр удаан дарж бас хадгалж болно.','Your score picture':'Таны онооны зураг','Can you beat me?':'Чи намайг хожиж чадах уу?','I scored {0} in City on the Edge. Can you beat me?':'Би «Ирмэг дээрх хот» тоглоомд {0} оноо авлаа. Чи намайг хожиж чадах уу?','I scored {0} in today\'s City on the Edge challenge. Can you beat me?':'Би «Ирмэг дээрх хот»-ын өнөөдрийн сорилд {0} оноо авлаа. Чи намайг хожиж чадах уу?',
+'Trust':'Итгэл','People moved':'Зөөсөн хүн','Best combo':'Дээд комбо','Daily challenge, {0}':'Өдрийн сорил, {0}',
+'Sound':'Дуу','Pause':'Түр зогсоох','Back':'Буцах','Choose a day':'Өдрөө сонго','Controls':'Удирдлага','Your score code':'Таны онооны код','Which scores':'Аль оноо','Map of five city districts, the coal plant and the wind farm':'Хотын таван дүүрэг, цахилгаан станц, салхин паркийн газрын зураг'
+};
+let lang='en'; const missed=new Set();   // 'missed' is for the tests: lines that still need Mongolian
+const txt=(s,...v)=>{ let t=s; if(lang==='mn'){ t=MN[s]; if(t===undefined){ missed.add(s); t=s; } } return v.length?t.replace(/\{(\d)\}/g,(m,i)=>v[i]??''):t; };
+const num=n=>Math.floor(n).toLocaleString('en-US');
+
 
 /* ================= Icons, shared by buttons and the map ================= */
 const IC = {
@@ -659,6 +734,7 @@ const IC = {
   flag:['M4 2h2.300v20H4zM7.800 3.500c4-2 6.500 1.500 12.700 0v9.500c-6.200 1.500-8.700-2-12.700 0z'],
   lock:['M7 10V7.500a5 5 0 0 1 10 0V10h1.500v11h-13V10zM9.300 10h5.400V7.500a2.700 2.700 0 0 0-5.400 0z'],
   cup:['M7 3h10v2h4v3a4.500 4.500 0 0 1-4.700 4.500A5.500 5.500 0 0 1 13.200 15v3H17v3H7v-3h3.800v-3a5.500 5.500 0 0 1-3.100-2.500A4.500 4.500 0 0 1 3 8V5h4zM5 7v1a2.500 2.500 0 0 0 2 2.300V7zM19 7h-2v3.300A2.500 2.500 0 0 0 19 8z'],
+  star:['M12 1.8l3.100 6.700 7.300.8-5.400 5 1.500 7.200L12 17.900l-6.500 3.600L7 14.300l-5.400-5 7.300-.8z'],
   back:['M14.500 4.500 7 12l7.500 7.500',1],
   day:['M3 5h18v16H3zM5.200 10v8.800h13.600V10zM7 2.500h2.500V6H7zM14.500 2.500H17V6h-2.500z'],
   heart:['M12 21S2.500 14.700 2.500 8.500A5 5 0 0 1 12 6.200a5 5 0 0 1 9.500 2.300C21.500 14.700 12 21 12 21z'],
@@ -1005,7 +1081,7 @@ function render(dt){
   if(rain){ g.fillStyle='rgba(26,35,80,.3)'; g.fillRect(0,0,W,H); }
   // names and warnings
   for(let i=0;i<6;i++){
-    const p=pos[i], T=NAME[i], fs=clamp(13*Math.sqrt(sc),13,16), d=S.d[i], dark=d&&d.dark; g.font=font(fs,1);
+    const p=pos[i], T=txt(NAME[i]), fs=clamp(13*Math.sqrt(sc),13,16), d=S.d[i], dark=d&&d.dark; g.font=font(fs,1);
     const nw=i<5?20:0, tot=g.measureText(T).width+nw+14, lx=clamp(p[0]-tot/2,3,W-tot-3), ly=Math.min(p[1]+29*sc,H-25), sel=S.sel===i&&!S.draw;
     box(lx,ly,tot,22,7,sel?'#fff':dark?'#12143a':'#1f2250e0'); g.textAlign='left'; g.fillStyle=sel?'#1a1c40':dark?'#b3bce6':'#fff'; g.fillText(T,lx+nw+6,ly+16);
     if(i<5){ box(lx+3,ly+3,16,16,5,'#ffcf70'); g.fillStyle='#1a1c40'; g.textAlign='center'; g.font=font(13,1); g.fillText(i+1,lx+11,ly+15.5); }
@@ -1043,7 +1119,7 @@ function setSound(on){
     humO=ac.createOscillator(); hum=ac.createGain(); hum.gain.value=0; humO.type='sawtooth'; humO.frequency.value=58; const f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.value=260; humO.connect(f); f.connect(hum); hum.connect(master); humO.start();
   }catch(e){ ac=null; hum=null; on=false; toast('This browser cannot play sound'); } }
   if(ac) (on?ac.resume():ac.suspend()).catch(()=>{});
-  snd=on; $('snd').innerHTML=svg(on?'on':'off')+`<em>${on?'Sound on':'Sound off'}</em>`; for(const id of ['snd','snd1']) $(id).setAttribute('aria-pressed',on); $('snd1').innerHTML=svg(on?'on':'off')+(on?'Sound on':'Sound off'); $('snd2').innerHTML=svg(on?'on':'off')+(on?'Sound is on. Turn it off':'Sound is off. Turn it on'); if(on) arp([523,659,784]);
+  snd=on; $('snd').innerHTML=svg(on?'on':'off')+`<em>${txt(on?'Sound on':'Sound off')}</em>`; for(const id of ['snd','snd1']) $(id).setAttribute('aria-pressed',on); $('snd1').innerHTML=svg(on?'on':'off')+txt(on?'Sound on':'Sound off'); $('snd2').innerHTML=svg(on?'on':'off')+txt(on?'Sound is on. Turn it off':'Sound is off. Turn it on'); if(on) arp([523,659,784]);
 }
 const quiet=()=>{ if(hum) hum.gain.setTargetAtTime(0,ac.currentTime,.03); };
 const SONG=[0,2,4,2,1,3,4,3,0,3,2,4,1,2,3,1], PENTA=[220,261.6,293.7,329.6,392];
@@ -1055,8 +1131,11 @@ function music(dt){
 /* ================= Buttons and readouts ================= */
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
 const KEYS=[['kB','bus','Send bus','B','bus'],['kR','wrench','Send crew','R','crew'],['kC','power','Cut power','C','cut'],['kO','flame','Overdrive','O','over'],['kV','battery','Battery','V','bat'],['kL','route','New line','L','line']];
-$('acts').innerHTML=KEYS.map(k=>`<button class="k" id="${k[0]}" data-a="${k[4]}"><i></i>${svg(k[1])}<span>${k[2]}</span><small></small><kbd>${k[3]}</kbd></button>`).join('');
-$('ups').innerHTML=`<div id="cash">Money<b>₮0</b></div>`+UP.map((u,i)=>`<button class="u" id="u${i}" data-u="${i}" aria-label="${u[0]}: ${u[1]}"><b>${u[0]}</b><em>${u[1]}</em><span></span></button>`).join('');
+function drawKeys(){
+$('acts').innerHTML=KEYS.map(k=>`<button class="k" id="${k[0]}" data-a="${k[4]}"><i></i>${svg(k[1])}<span>${txt(k[2])}</span><small></small><kbd>${k[3]}</kbd></button>`).join('');
+$('ups').innerHTML=`<div id="cash">${txt('Money')}<b>₮0</b></div>`+UP.map(([a,b],i)=>`<button class="u" id="u${i}" data-u="${i}" aria-label="${txt(a)}: ${txt(b)}"><b>${txt(a)}</b><em>${txt(b)}</em><span></span></button>`).join('');
+cache.clear();
+}
 const cache=new Map(); let qn=0;
 function put(el,k,v){ const id=(el.id||el.dataset.q||(el.dataset.q='q'+qn++))+k; if(cache.get(id)===v) return; cache.set(id,v); if(k==='text') el.textContent=v; else if(k==='html') el.innerHTML=v; else if(k==='class') el.className=v; else el.style[k]=v; }
 function key(id,label,sub,cls,fill=0){ const e=$(id); put(e,'class','k '+cls+(tut&&tut.btn===id?' pulse':'')); put(e.children[2],'text',label); put(e.children[3],'text',sub); put(e.children[0],'transform',`scaleX(${fill.toFixed(2)})`); }
@@ -1064,71 +1143,71 @@ let hinted=0;
 let toastT=0; function toast(m,s=1.8){ $('toast').textContent=m; $('toast').classList.add('s'); toastT=s; }
 let shown=0,hudT=0;
 function hud(){
-  put($('hT'),'text',clock(S.t)); put($('hS'),'text',Math.floor(shown).toLocaleString('en-US')); put($('hC'),'text','×'+S.combo);
+  put($('hT'),'text',clock(S.t)); put($('hS'),'text',num(shown)); put($('hC'),'text','×'+S.combo);
   const tr=Math.ceil(S.trust), bT=$('bT'), bP=$('bP'), sup=supply(), dem=demand(), M=190, r=strainRate();
-  put(bT,'class','bar'+(tr<30?' warn':'')); put(bT.children[1].children[0],'transform',`scaleX(${(S.trust/100).toFixed(3)})`); put(bT.children[2],'text','Trust '+tr+(tr<30?' (danger)':''));
+  put(bT,'class','bar'+(tr<30?' warn':'')); put(bT.children[1].children[0],'transform',`scaleX(${(S.trust/100).toFixed(3)})`); put(bT.children[2],'text',txt(tr<30?'Trust {0} (danger)':'Trust {0}',tr));
   put(bP,'class','bar'+(r?' warn':'')); put(bP.children[1].children[0],'transform',`scaleX(${clamp(sup/M,0,1).toFixed(3)})`); put(bP.children[1].children[1],'left',(clamp(dem/M,0,1)*100).toFixed(1)+'%');
-  put(bP.children[2],'text',r?'Blackout in '+Math.max(1,Math.ceil((1-S.strain)/r))+' s':`Power ${Math.round(sup)}, need ${Math.round(dem)}`);
+  put(bP.children[2],'text',r?txt('Blackout in {0} s',Math.max(1,Math.ceil((1-S.strain)/r))):txt('Power {0}, need {1}',Math.round(sup),Math.round(dem)));
   const i=S.sel, d=S.d[i], noD=i===PLANT; let h;
-  if(S.draw) h=`<b>New bus line</b><span>Tap districts in the order you want</span>`;
-  else if(noD) h=`<b>Coal plant</b>`+(S.plant?`<span class="x">${svg('wrench')}Broken, half power</span>`:`<span>${svg('bolt')}Running</span>`);
-  else h=`<b>${NAME[i]}</b><span class="${d.dark?'x':''}">${svg(d.dark===1?'power':'bolt')}${d.dark===2?'Blackout':d.dark?'Cut':'Lit'}</span><span class="${d.full?'x':''}">${svg('people')}${Math.floor(d.w)}</span><span class="${d.jam>.4?'x':''}">${svg('car')}${d.jam>.4?'Jammed':d.jam>.15?'Slow':'Clear'}</span>`;
+  if(S.draw) h=`<b>${txt('New bus line')}</b><span>${txt('Tap districts in the order you want')}</span>`;
+  else if(noD) h=`<b>${txt('Coal plant')}</b>`+(S.plant?`<span class="x">${svg('wrench')}${txt('Broken, half power')}</span>`:`<span>${svg('bolt')}${txt('Running')}</span>`);
+  else h=`<b>${txt(NAME[i])}</b><span class="${d.dark?'x':''}">${svg(d.dark===1?'power':'bolt')}${txt(d.dark===2?'Blackout':d.dark?'Cut':'Lit')}</span><span class="${d.full?'x':''}">${svg('people')}${Math.floor(d.w)}</span><span class="${d.jam>.4?'x':''}">${svg('car')}${txt(d.jam>.4?'Jammed':d.jam>.15?'Slow':'Clear')}</span>`;
   put($('info'),'html',h);
   const best=noD?null:S.bus.filter(b=>!b.broken&&b.goal<0&&b.at!==i).sort((a,b)=>eta(a,i)-eta(b,i))[0];
-  key('kB','Send bus',S.busCd>0?'Ready in '+Math.ceil(S.busCd)+' s':best?'Nearest: '+Math.max(1,Math.round(eta(best,i)/1.6))+' s':noD?'Pick a district':'None free',S.busCd>0||!best?'off':'');
+  key('kB',txt('Send bus'),S.busCd>0?txt('Ready in {0} s',Math.ceil(S.busCd)):best?txt('Nearest: {0} s',Math.max(1,Math.round(eta(best,i)/1.6))):txt(noD?'Pick a district':'None free'),S.busCd>0||!best?'off':'');
   const j=jobs(), c=S.crew, work=c.need>0, busy=work||c.goal>=0;
-  key('kR','Send crew',!j.length?'Nothing broken':work?'Fixing, '+Math.ceil(c.need-c.work)+' s':busy?'Driving':broken(i)?'Fix it here':j.length>1?j.length+' broken, pick':NAME[j[0]],!j.length?'off':busy&&!(broken(i)&&c.goal!==i&&c.at!==i)?'on':'alert');
-  key('kC',!noD&&d.dark===1?'Turn on':'Cut power',noD?'Pick a district':d.dark===2?'Already dark':(d.dark?'Needs ':'Frees ')+Math.round(needOf(i,1)),noD||d.dark===2?'off':d.dark?'on':'');
-  if(S.plant){ const o=c.goal===PLANT||(c.at===PLANT&&work); key('kO','Fix plant',o?'Crew on it':'Half power',o?'on':'alert'); }
-  else key('kO',S.od?'Stop now':'Overdrive',S.od?(S.heat<.35?'Risk: low':S.heat<.65?'Risk: medium':'Risk: high'):S.heat>.2?'Still hot':'+'+TUNE.overdrivePower+' power','',S.heat);
-  key('kV','Battery',(S.batOn?'On, ':'')+Math.round(S.bat/batMax()*100)+'% full',S.batOn?'on':S.bat<TUNE.batteryPower?'off':'');
-  key('kL',S.draw?(S.draw.length<2?'Cancel':'Done'):'New line',S.draw?S.draw.length+' of 5 stops':S.line.length+' stops',S.draw?'on':'');
+  key('kR',txt('Send crew'),!j.length?txt('Nothing broken'):work?txt('Fixing, {0} s',Math.ceil(c.need-c.work)):busy?txt('Driving'):broken(i)?txt('Fix it here'):j.length>1?txt('{0} broken, pick',j.length):txt(NAME[j[0]]),!j.length?'off':busy&&!(broken(i)&&c.goal!==i&&c.at!==i)?'on':'alert');
+  key('kC',txt(!noD&&d.dark===1?'Turn on':'Cut power'),noD?txt('Pick a district'):d.dark===2?txt('Already dark'):txt(d.dark?'Needs {0}':'Frees {0}',Math.round(needOf(i,1))),noD||d.dark===2?'off':d.dark?'on':'');
+  if(S.plant){ const o=c.goal===PLANT||(c.at===PLANT&&work); key('kO',txt('Fix plant'),txt(o?'Crew on it':'Half power'),o?'on':'alert'); }
+  else key('kO',txt(S.od?'Stop now':'Overdrive'),S.od?txt(S.heat<.35?'Risk: low':S.heat<.65?'Risk: medium':'Risk: high'):S.heat>.2?txt('Still hot'):txt('+{0} power',TUNE.overdrivePower),'',S.heat);
+  key('kV',txt('Battery'),txt(S.batOn?'On, {0}% full':'{0}% full',Math.round(S.bat/batMax()*100)),S.batOn?'on':S.bat<TUNE.batteryPower?'off':'');
+  key('kL',txt(S.draw?(S.draw.length<2?'Cancel':'Done'):'New line'),S.draw?txt('{0} of 5 stops',S.draw.length):txt('{0} stops',S.line.length),S.draw?'on':'');
   put($('cash').children[0],'text','₮'+Math.floor(S.money));
-  for(let k=0;k<3;k++){ const e=$('u'+k),l=S.up[k],cost=TUNE.upgradeCost[l]; put(e,'class','u'+(l<3&&S.money>=cost?' can':'')); put(e.children[2],'html','<span class="p">'+[0,1,2].map(q=>`<s${q<l?' class="f"':''}></s>`).join('')+'</span>'+(l<3?'₮'+cost:'Max')); }
-  if(!hinted&&mode==='play'&&S.money>=TUNE.upgradeCost[0]){ hinted=1; toast('You can afford an upgrade. Pick one of the blue buttons',3.5); }
+  for(let k=0;k<3;k++){ const e=$('u'+k),l=S.up[k],cost=TUNE.upgradeCost[l]; put(e,'class','u'+(l<3&&S.money>=cost?' can':'')); put(e.children[2],'html','<span class="p">'+[0,1,2].map(q=>`<s${q<l?' class="f"':''}></s>`).join('')+'</span>'+(l<3?'₮'+cost:txt('Max'))); }
+  if(!hinted&&mode==='play'&&S.money>=TUNE.upgradeCost[0]){ hinted=1; toast(txt('You can afford an upgrade. Pick one of the blue buttons'),3.5); }
   banners(); put($('frost'),'class',active('cold')?'s':'');
 }
 function banners(){
-  const L=tut?[]:S.ev.slice(-2), k=L.map(e=>e.k+(e.warn>0)+e.d).join(), box=$('ban');
-  if(cache.get('ban')!==k){ cache.set('ban',k); box.innerHTML=L.map(e=>{ const E=EVT[e.k],w=e.warn>0; return `<div class="ev ${w?'soon':''}">${svg(E.i)}<span>${(E.named?NAME[e.d]:'')+(w?E.soon:E.now)}</span><b></b>${e.k==='fuel'?'<button data-rush>Rush ₮80</button>':''}</div>`; }).join(''); }
-  L.forEach((e,i)=>{ const b=box.children[i].querySelector('b'), v=Math.max(1,Math.ceil(e.warn>0?e.warn:e.left))+' s'; if(b.textContent!==v) b.textContent=v; });
+  const L=tut?[]:S.ev.slice(-2), k=lang+L.map(e=>e.k+(e.warn>0)+e.d).join(), box=$('ban');
+  if(cache.get('ban')!==k){ cache.set('ban',k); box.innerHTML=L.map(e=>{ const E=EVT[e.k],w=e.warn>0; return `<div class="ev ${w?'soon':''}">${svg(E.i)}<span>${txt(w?E.soon:E.now||'Slow',txt(NAME[e.d]))}</span><b></b>${e.k==='fuel'?'<button data-rush>'+txt('Rush ₮80')+'</button>':''}</div>`; }).join(''); }
+  L.forEach((e,i)=>{ const b=box.children[i].querySelector('b'), v=txt('{0} s',Math.max(1,Math.ceil(e.warn>0?e.warn:e.left))); if(b.textContent!==v) b.textContent=v; });
 }
 
 /* ================= Reactions to what happens in the game ================= */
 const FX={
   select(i){ ring(i,'#fff'); tone(520+i*50,.07); },
-  sent(i){ ring(i,'#ff7434'); pop(i,'Bus coming','#ffcf70',15); arp([330,415],.11,.16,'square',.05); },
-  crew(i){ ring(i,'#ffd23f'); pop(i,'Crew coming','#ffd23f',15); arp([440,587],.09,.12,'square',.05); },
+  sent(i){ ring(i,'#ff7434'); pop(i,txt('Bus coming'),'#ffcf70',15); arp([330,415],.11,.16,'square',.05); },
+  crew(i){ ring(i,'#ffd23f'); pop(i,txt('Crew coming'),'#ffd23f',15); arp([440,587],.09,.12,'square',.05); },
   work(){ tone(180,.08,'square',.06); tone(180,.08,'square',.06,0,.16); },
-  fixed(i){ ring(i,'#8fe3c0'); ring(i,'#fff'); pop(i,'Fixed!','#8fe3c0',21); arp([392,523,659,784],.06,.2); },
-  cut(i){ tone(300,.25,'triangle',.12,110); pop(i,'Power cut','#e8eeff',15); },
-  uncut(i){ arp([262,392,523],.05); ring(i,'#ffcf70'); pop(i,'Lights on','#ffcf70',16); },
-  odon(){ shake=.35; tone(80,.4,'sawtooth',.12,240); pop(5,'Overdrive!','#ff8040',19); ring(5,'#ff8040'); },
-  odoff(){ tone(240,.3,'sawtooth',.07,80); pop(5,'Cooling down','#e8eeff',15); },
-  baton(){ arp([523,784],.05); toast('Battery on: +'+TUNE.batteryPower+' power'); },
-  batoff(){ tone(400,.1); toast('Battery off'); },
-  flat(){ toast('Battery is empty'); tone(300,.3,'triangle',.1,150); },
-  plant(){ shake=1; ring(5,'#ff4f6d'); pop(5,'Breakdown!','#ff6b83',21); toast('The coal plant broke. Press Fix plant',3); tone(120,.7,'sawtooth',.2,35); },
-  blackout(i){ shake=.9; ring(i,'#ff4f6d'); pop(i,'Blackout!','#ff6b83',22); if(!tut) toast(NAME[i]+' went dark. Traffic lights are out',2.6); tone(420,.7,'sawtooth',.16,45); },
-  full(i){ pop(i,'Too crowded!','#ff6b83',17); tone(200,.16,'square',.07); tone(170,.2,'square',.07,0,.16); },
+  fixed(i){ ring(i,'#8fe3c0'); ring(i,'#fff'); pop(i,txt('Fixed!'),'#8fe3c0',21); arp([392,523,659,784],.06,.2); },
+  cut(i){ tone(300,.25,'triangle',.12,110); pop(i,txt('Power cut'),'#e8eeff',15); },
+  uncut(i){ arp([262,392,523],.05); ring(i,'#ffcf70'); pop(i,txt('Lights on'),'#ffcf70',16); },
+  odon(){ shake=.35; tone(80,.4,'sawtooth',.12,240); pop(5,txt('Overdrive!'),'#ff8040',19); ring(5,'#ff8040'); },
+  odoff(){ tone(240,.3,'sawtooth',.07,80); pop(5,txt('Cooling down'),'#e8eeff',15); },
+  baton(){ arp([523,784],.05); toast(txt('Battery on: +{0} power',TUNE.batteryPower)); },
+  batoff(){ tone(400,.1); toast(txt('Battery off')); },
+  flat(){ toast(txt('Battery is empty')); tone(300,.3,'triangle',.1,150); },
+  plant(){ shake=1; ring(5,'#ff4f6d'); pop(5,txt('Breakdown!'),'#ff6b83',21); toast(txt('The coal plant broke. Press Fix plant'),3); tone(120,.7,'sawtooth',.2,35); },
+  blackout(i){ shake=.9; ring(i,'#ff4f6d'); pop(i,txt('Blackout!'),'#ff6b83',22); if(!tut) toast(txt('{0} went dark. Traffic lights are out',txt(NAME[i])),2.6); tone(420,.7,'sawtooth',.16,45); },
+  full(i){ pop(i,txt('Too crowded!'),'#ff6b83',17); tone(200,.16,'square',.07); tone(170,.2,'square',.07,0,.16); },
   deliver({d,n}){ pop(d,'+'+(n*10*S.combo),S.combo>2?'#ffcf70':'#fff',14+S.combo*1.5); tone(500+S.combo*90,.09,'sine',.09); tone((500+S.combo*90)*1.5,.12,'sine',.07,0,.06); },
-  combo(){ pop(2,'Combo ×'+S.combo,'#ffcf70',26); arp([523,659,784,1047].slice(0,S.combo),.06,.18); },
-  busbroke(i){ shake=.4; pop(i,'Bus broke down','#ff6b83',17); toast('A bus broke down in '+NAME[i]+'. Send the crew',2.6); tone(160,.4,'sawtooth',.13,70); },
+  combo(){ pop(2,txt('Combo ×{0}',S.combo),'#ffcf70',26); arp([523,659,784,1047].slice(0,S.combo),.06,.18); },
+  busbroke(i){ shake=.4; pop(i,txt('Bus broke down'),'#ff6b83',17); toast(txt('A bus broke down in {0}. Send the crew',txt(NAME[i])),2.6); tone(160,.4,'sawtooth',.13,70); },
   warn(){ tone(740,.1,'square',.05); tone(740,.1,'square',.05,0,.18); },
-  event(e){ const E=EVT[e.k]; if(E.say) toast(E.say+(E.crowd?NAME[e.d]:''),2.8); if(E.crowd){ ring(e.d,'#ffcf70'); arp([392,494,587,784],.09,.16,'square',.04); } if(E.chill) tone(900,.8,'sine',.08,300); if(E.jolt){ vis.flash=calm?0:1; shake=.7; tone(90,1.1,'sawtooth',.2,30); } if(e.k==='smog') tone(130,.9,'sine',.12,80); if(E.need&&!E.chill||E.pay) arp([523,587,784],.09,.18); },
-  evend(){ toast('You got through it: +'+200*S.combo); arp([523,784],.08); },
-  up(k){ toast(UP[k][0]+': '+UP[k][1]); arp([523,659,784,1047],.05,.22); ring(k===1?5:2,'#6fd0ff'); },
-  rush(){ toast('Coal is here. Full power again'); arp([392,587],.08); },
-  draw(){ toast('Time slows while you draw',2); tone(600,.1); },
+  event(e){ const E=EVT[e.k]; if(E.say) toast(txt(E.say,txt(NAME[e.d])),2.8); if(E.crowd){ ring(e.d,'#ffcf70'); arp([392,494,587,784],.09,.16,'square',.04); } if(E.chill) tone(900,.8,'sine',.08,300); if(E.jolt){ vis.flash=calm?0:1; shake=.7; tone(90,1.1,'sawtooth',.2,30); } if(e.k==='smog') tone(130,.9,'sine',.12,80); if(E.need&&!E.chill||E.pay) arp([523,587,784],.09,.18); },
+  evend(){ toast(txt('You got through it: +{0}',200*S.combo)); arp([523,784],.08); },
+  up(k){ toast(txt(UP[k][0])+': '+txt(UP[k][1])); arp([523,659,784,1047],.05,.22); ring(k===1?5:2,'#6fd0ff'); },
+  rush(){ toast(txt('Coal is here. Full power again')); arp([392,587],.08); },
+  draw(){ toast(txt('Time slows while you draw'),2); tone(600,.1); },
   point(){ tone(500+S.draw.length*90,.1); },
-  drawn(){ toast('New line: '+S.line.map(i=>i+1).join(', ')); arp([440,554,659],.06); },
+  drawn(){ toast(txt('New line: {0}',S.line.map(i=>i+1).join(', '))); arp([440,554,659],.06); },
   drawx(){ tone(300,.1); },
   end(){ finish(); }
 };
 emit=(k,v)=>{ if(FX[k]) FX[k](v); };
 function press(name,el,arg){
   if(mode!=='play'&&mode!=='tut') return; const r=move(name,arg);
-  if(r!==true){ toast(Array.isArray(r)?r[0].replace('{0}',r[1]):r); tone(190,.1,'square',.05); if(el){ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(()=>el.classList.remove('no'),260); } }
+  if(r!==true){ toast(Array.isArray(r)?txt(...r):txt(r)); tone(190,.1,'square',.05); if(el){ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(()=>el.classList.remove('no'),260); } }
   hudT=0;
 }
 
@@ -1141,7 +1220,7 @@ const LESSON=[
   {s:7,T:'Blackout! Dark streets jam up. Tap <b>Bayanzürkh</b>, then <b>Send crew</b>.',map:3,btn:'kR',go(){ S.need=1; S.od=0; S.strain=0; blackout(3); S.sel=2; },ok:()=>S.crew.goal===3||S.crew.at===3},
   {s:3,T:'Keep trust above zero until midnight. Good luck!',go(){},ok:()=>false}
 ];
-function lesson(i){ if(i>=LESSON.length) return play(); const l=LESSON[i]; tut={i,left:l.s,map:l.map??-1,btn:l.btn,done:0}; l.go(); $('coach').children[0].innerHTML=l.T; hudT=0; }
+function lesson(i){ if(i>=LESSON.length) return play(); const l=LESSON[i]; tut={i,left:l.s,map:l.map??-1,btn:l.btn,done:0}; l.go(); $('coach').children[0].innerHTML=txt(l.T); hudT=0; }
 function tutStep(dt){ const l=LESSON[tut.i]; tut.left-=dt; $('coach').lastElementChild.style.transform=`scaleX(${clamp(tut.left/l.s,0,1)})`; if(S.sel===tut.map) tut.map=-1; if(!tut.done&&l.ok()){ tut.done=1; tut.left=Math.min(tut.left,.9); arp([659,880],.07); } if(tut.left<=0) lesson(tut.i+1); }
 
 /* ================= What this device remembers ================= */
@@ -1150,7 +1229,10 @@ const KEY='city-on-the-edge';
 function load(){
   try{
     const o=JSON.parse(localStorage.getItem(KEY)||'{}'); prof.best=Math.max(0,Number(o.best)||0); prof.seen=!!o.seen;
-    if(DAY[o.day]) prof.day=o.day; if(DAY[o.bestDay]) prof.bestDay=o.bestDay; if(BUSES[o.bus]) prof.bus=o.bus; if(LIGHTS[o.lights]) prof.lights=o.lights;
+    if(DAY[o.day]) prof.day=o.day; if(DAY[o.bestDay]) prof.bestDay=o.bestDay; prof.daily=!!o.daily; if(o.lang==='mn'||o.lang==='en') prof.lang=o.lang;
+    if(/^\d{4}-\d\d-\d\d$/.test(o.dd?.date)) prof.dd={date:o.dd.date,score:Math.max(0,Number(o.dd.score)||0)};
+    for(const k of ['key','pid','sent']) if(typeof o[k]==='string') prof[k]=o[k].slice(0,40); for(const k of ['best','today']){ const w=o.wait?.[k]; if(w&&w.rules===RULES&&Array.isArray(w.log)&&w.score>0) prof.wait[k]=w; }
+    if(BUSES[o.bus]) prof.bus=o.bus; if(LIGHTS[o.lights]) prof.lights=o.lights;
     if(Array.isArray(o.badges)) prof.badges=o.badges.filter(k=>BADGES.some(b=>b.id===k)); prof.name=cleanName(o.name);
     if(Array.isArray(o.friends)) prof.friends=o.friends.map(cleanRow).filter(Boolean).slice(0,50);
   }catch(e){ /* saving is blocked here: play on without it */ }
@@ -1169,7 +1251,7 @@ const BADGES=[
   {id:'steady',  n:'Steady hands',   how:'Reach midnight without breaking the coal plant',ok:s=>s.over>0&&!s.n.plant,gift:['lights','rainbow']},
   {id:'bright',  n:'No blackouts',   how:'Reach midnight without a blackout',ok:s=>s.over>0&&!s.n.blackout,gift:['lights','ice']}
 ];
-const giftName=b=>b.gift[0]==='bus'?BUSES[b.gift[1]].n+' buses':LIGHTS[b.gift[1]].n+(b.gift[1]==='party'?'':' lights');
+const giftName=b=>b.gift[0]==='bus'?txt('{0} buses',txt(BUSES[b.gift[1]].n)):b.gift[1]==='party'?txt('Garlands'):txt('{0} lights',txt(LIGHTS[b.gift[1]].n));
 function wear(kind,id){ prof[kind]=id; save(); layout(); }
 function preview(kind,id){ // a small picture of the reward
   const k0=sc, s0=skin, w0=WARM, u0=sum; sc=1; sum=0; let c;
@@ -1178,20 +1260,27 @@ function preview(kind,id){ // a small picture of the reward
   sc=k0; skin=s0; WARM=w0; sum=u0; return c;
 }
 function drawRewards(){
-  $('rP').textContent=`You have ${prof.badges.length} of ${BADGES.length} badges. Each one unlocks a new look for the city.`;
+  $('rP').textContent=txt('You have {0} of {1} badges. Each one unlocks a new look for the city.',prof.badges.length,BADGES.length);
   const row=(kind,id,b)=>{
     const open=!b||prof.badges.includes(b.id), on=prof[kind]===id, e=document.createElement('button'); e.className='rw'; e.disabled=!open; e.dataset.k=kind; e.dataset.v=id; e.setAttribute('aria-pressed',on);
-    e.append(preview(kind,id)); for(const [t,x] of [['b',(kind==='bus'?BUSES:LIGHTS)[id].n],['em',b?b.n+': '+b.how.toLowerCase().replace('tsagaan sar','Tsagaan Sar').replace('naadam','Naadam'):'Yours from the start']]){ const n=document.createElement(t); n.textContent=x; e.append(n); }
-    const m=document.createElement('span'); if(open) m.textContent=on?'In use':'Use'; else m.innerHTML=svg('lock'); if(!open) e.setAttribute('aria-label',e.textContent+'. Locked'); e.append(m); return e; };
+    e.append(preview(kind,id)); for(const [t,x] of [['b',txt((kind==='bus'?BUSES:LIGHTS)[id].n)],['em',b?txt(b.n)+'. '+txt(b.how):txt('Yours from the start')]]){ const n=document.createElement(t); n.textContent=x; e.append(n); }
+    const m=document.createElement('span'); if(open) m.textContent=txt(on?'In use':'Use'); else m.innerHTML=svg('lock'); if(!open) e.setAttribute('aria-label',e.textContent+'. '+txt('Locked')); e.append(m); return e; };
   for(const [box,kind,first] of [['rB','bus','orange'],['rL','lights','warm']]) $(box).replaceChildren(row(kind,first),...BADGES.filter(b=>b.gift[0]===kind).map(b=>row(kind,b.gift[1],b)));
 }
 
 /* ================= Leaderboard =================
-   Everyone's best score, one row each. The shared board needs a signed-in Claude account. People who
-   may not write to it send a score code instead, which the owner of the game can paste in. */
+   Everyone's best scores, one row per player, for today's challenge and for all time.
+   On its own web page the game uses a public board. There the server plays each round again from its
+   moves and works out the score itself, so nobody can simply type in a big number.
+   Inside Claude it uses the page's own shared board, which only the owner and editors can write to.
+   Other people there send a score code, which the owner can paste in. */
+const WEB={url:'https://nhwikzcwezmmcordqaul.supabase.co',key:'sb_publishable_tLpAee7uHyIuLafczv0AYA_IIdzvkTE'};   // made to be public: it can only read the board
+const HOME='https://ariuka126.github.io/city-on-the-edge-browser-game/';
+const online=!window.claude&&location.protocol==='https:';
 const cleanName=n=>String(n??'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,14);
-function cleanRow(o){ const name=cleanName(o?.name), score=Math.floor(Number(o?.score)); return name&&score>0&&score<1e6?{id:String(o.id||''),name,score,day:DAY[o.day]?o.day:'winter'}:null; }
-const net={db:null,id:null,can:null,admin:false,rows:null,own:null,state:'wait',busy:false};
+function cleanRow(o){ const name=cleanName(o?.name), score=Math.floor(Number(o?.score)); return name&&score>0&&score<1e6?{id:String(o.id||''),name,score,day:DAY[o.day]?o.day:'winter',dd:String(o.dd||''),ds:Math.floor(Number(o.ds))||0}:null; }
+const net={db:null,id:null,can:null,admin:false,rows:null,own:null,state:'wait',busy:false,today:null,rank:{},read:0,badName:false};
+let tab='best';
 const hash=t=>{ let h=2166136261; for(const c of t) h=Math.imul(h^c.codePointAt(0),16777619); return (h>>>0).toString(36).padStart(7,'0'); };
 function scoreCode(){
   const b=new TextEncoder().encode(JSON.stringify([prof.name||'Player',prof.best,DAY_IDS.indexOf(prof.bestDay)])), t=btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1201,38 +1290,82 @@ function readCode(x){
   const m=/UB1\.([\w-]+)\.([0-9a-z]{4})/.exec(String(x)); if(!m||hash('edge'+m[1]).slice(-4)!==m[2]) return null;
   try{ const [name,score,d]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))); const row=cleanRow({name,score,day:DAY_IDS[d]}); if(row) row.id='f-'+hash(row.name.toLowerCase()); return row; }catch(e){ return null; }
 }
-function boardRows(){
-  const L=(net.rows||[]).map(r=>({...r,me:!!net.id&&r.id===net.id,shared:1}));
-  const mine=L.find(r=>r.me); if(mine) mine.score=Math.max(mine.score,prof.best); else if(prof.best) L.push({id:'me',name:prof.name||'You',score:prof.best,day:prof.bestDay,me:true});
-  for(const f of prof.friends){ const o=L.find(r=>r.id===f.id); if(!o) L.push({...f}); else if(!o.shared||f.score>o.score) o.score=Math.max(o.score,f.score); }
+function boardRows(t){ // t is 'today' or 'best'
+  const day=today8(), td=t==='today', src=!td?net.rows:online?net.today:(net.rows||[]).filter(r=>r.dd===day&&r.ds>0).map(r=>({...r,score:r.ds,day:daily(day).day}));
+  const me=online?prof.pid:net.id, best=td?(prof.dd.date===day?prof.dd.score:0):prof.best;
+  const L=(src||[]).map(r=>({...r,me:!!me&&r.id===me,shared:1}));
+  const mine=L.find(r=>r.me); if(mine) mine.score=Math.max(mine.score,best); else if(best) L.push({id:'me',name:prof.name||txt('You'),score:best,day:td?daily(day).day:prof.bestDay,me:true});
+  if(!td&&!online) for(const f of prof.friends){ const o=L.find(r=>r.id===f.id); if(!o) L.push({...f}); else if(!o.shared||f.score>o.score) o.score=Math.max(o.score,f.score); }
   L.sort((a,b)=>b.score-a.score);
   return L.filter((x,i)=>!(x.id.startsWith('f-')&&L.some((y,j)=>j<i&&!y.id.startsWith('f-')&&y.name.toLowerCase()===x.name.toLowerCase())));   // a pasted code gives way to the same player's own row
 }
+function place8(t){ // my place on a board: [place, how many players]
+  const L=boardRows(t), i=L.findIndex(r=>r.me), k=net.rank[t]; if(i<0) return null;
+  return online&&k&&L.length>=50?[Math.max(k.rank,i+1),Math.max(k.of,L.length)]:[i+1,L.length];
+}
 function boardLabel(){
-  const L=boardRows(), i=L.findIndex(r=>r.me); let t='Leaderboard'; if(i>=0&&L.length>1&&prof.name) t=`${['1st','2nd','3rd'][i]||i+1+'th'} of ${L.length}`;
-  for(const id of ['lb1','lb2']) put($(id),'html',svg('cup')+(id==='lb2'&&!prof.name?'Add your name':t));
+  const p=place8(prof.daily?'today':'best'), t=p&&p[1]>1&&prof.name?txt('{0} of {1}',lang==='mn'?p[0]:['1st','2nd','3rd'][p[0]-1]||p[0]+'th',p[1]):txt('Leaderboard');
+  for(const id of ['lb1','lb2']) put($(id),'html',svg('cup')+(id==='lb2'&&!prof.name?txt('Add your name'):t));
 }
 let sure='';
+const boardNote=()=>online?(net.badName?'Please choose another name.':net.state==='wait'?'Loading the leaderboard…':net.state==='off'?'The leaderboard can\'t be reached right now. Your scores are safe on this device.':net.state==='full'?'Your score could not be posted yet. It will try again by itself.':prof.name?'Open to everyone. Your best scores are posted by themselves.':'Open to everyone. Save a name to join.')
+  :net.state==='wait'?'Looking for the shared board…':net.state==='off'?'The shared board can\'t be reached. Sign in to Claude to see it. This list is kept on this device.':net.state==='late'?'The shared board is slow to answer. Your scores are safe on this device.':net.state==='full'?'The shared board could not save your score. It will try again next time.':net.can===false?'You can see the shared board but not post to it. Copy your score code and send it to the person who shared the game.':prof.name?'Shared board. Your best score is posted by itself.':'Shared board. Save a name to join it.';
 function drawBoard(){
   boardLabel(); if($('board').hidden) return;
-  const L=boardRows(), top=L.slice(0,20), me=L.findIndex(r=>r.me); if(me>=20) top.push(L[me]);
+  const L=boardRows(tab), top=L.slice(0,20), me=L.findIndex(r=>r.me); if(me>=20) top.push(L[me]);
+  for(const b of $('tabs').children) b.setAttribute('aria-pressed',b.dataset.tab===tab);
   $('rows').replaceChildren(...top.map(r=>{
     const li=document.createElement('li'), add=(t,x,c)=>{ const n=document.createElement(t); if(c) n.className=c; n.textContent=x; li.append(n); return n; }; if(r.me) li.className='me';
-    add('b',L.indexOf(r)+1,'pl'); const ic=document.createElement('i'); ic.innerHTML=svg(DAY[r.day].i); ic.title=DAY[r.day].n; li.append(ic); add('span',r.name+(r.me&&prof.name?' (you)':'')); add('b',r.score.toLocaleString('en-US'));
-    if(!r.me&&(r.shared?net.admin:true)){ const x=add('button',sure===r.id?'Sure?':'Remove'); x.dataset.rm=r.id; x.setAttribute('aria-label','Remove '+r.name); }
+    add('b',r.me?place8(tab)[0]:L.indexOf(r)+1,'pl'); const ic=document.createElement('i'); ic.innerHTML=svg(DAY[r.day].i); ic.title=txt(DAY[r.day].n); li.append(ic); add('span',r.me&&prof.name?txt('{0} (you)',r.name):r.name); add('b',num(r.score));
+    if(!r.me&&!online&&tab==='best'&&(r.shared?net.admin:true)){ const x=add('button',txt(sure===r.id?'Sure?':'Remove')); x.dataset.rm=r.id; x.setAttribute('aria-label',txt('Remove {0}',r.name)); }
     return li; }));
-  if(!top.length){ const li=document.createElement('li'); li.className='no'; li.textContent='No scores yet. Finish a day to get on the board.'; $('rows').append(li); }
-  $('bN').textContent=net.state==='wait'?'Looking for the shared board…':net.state==='off'?'The shared board can\'t be reached. Sign in to Claude to see it. This list is kept on this device.':net.state==='late'?'The shared board is slow to answer. Your scores are safe on this device.':net.state==='full'?'The shared board could not save your score. It will try again next time.':net.can===false?'You can see the shared board but not post to it. Copy your score code and send it to the person who shared the game.':prof.name?'Shared board. Your best score is posted by itself.':'Shared board. Save a name to join it.';
-  $('cp').disabled=!prof.best; $('cp').textContent=prof.best?'Copy my score code':'Finish a day to get a score code';
+  if(!top.length){ const li=document.createElement('li'); li.className='no'; li.textContent=txt(tab==='today'?'No scores yet today. Be the first.':'No scores yet. Finish a day to get on the board.'); $('rows').append(li); }
+  $('bN').textContent=txt(boardNote()); $('cp').hidden=$('cf').hidden=online;
+  $('cp').disabled=!prof.best; $('cp').textContent=txt(prof.best?'Copy my score code':'Finish a day to get a score code');
 }
-async function sendRow(path,row){ const w=()=>net.db.doc(path).set({name:row.name,score:row.score,day:row.day}); try{ await w(); }catch(e){ if(e?.code!=='unavailable') throw e; await new Promise(z=>setTimeout(z,700+Math.random()*600)); await w(); } }
+/* ---- The public board ---- */
+async function ask(path,body){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),12000);
+  try{ const q=await fetch(WEB.url+path,{signal:c.signal,headers:{apikey:WEB.key,...(body?{'content-type':'application/json'}:{})},...(body?{method:'POST',body:JSON.stringify(body)}:{})}); return {ok:q.ok,status:q.status,j:await q.json().catch(()=>null)}; } finally{ clearTimeout(t); }
+}
+async function readBoard(){
+  try{
+    const [a,b]=await Promise.all(['best',today8()].map(k=>ask(`/rest/v1/scores?board=eq.${k}&select=id,name,score,day&order=score.desc,at.asc&limit=50`))); if(!a.ok||!b.ok) throw 0;
+    [net.rows,net.today]=[a,b].map(x=>x.j.map(cleanRow).filter(Boolean)); net.read=Date.now(); if(net.state!=='full') net.state='on';
+  }catch(e){ if(net.state!=='full') net.state='off'; }
+  drawBoard();
+}
+function newKey(){ const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128; return [...b].map((x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join(''); }
+async function post8(){ // send the rounds that are waiting, one at a time
+  const w=prof.wait, R=w.today||w.best; if(net.busy||net.badName||!prof.name||(!R&&prof.sent===prof.name)) return;
+  net.busy=true; let more=0;
+  try{
+    if(!prof.key){ prof.key=newKey(); save(); }
+    const name=prof.name, a=await ask('/functions/v1/score',R?{key:prof.key,name,rules:R.rules,seed:R.seed,day:R.day,date:w.today?R.date:null,score:R.score,log:R.log}:{key:prof.key,name,rename:true});
+    if(a.ok){ prof.pid=a.j.id; prof.sent=name; if(a.j.best) net.rank={best:a.j.best,today:a.j.today||net.rank.today}; net.state='on'; if(R){ if(w.best&&w.best.score<=R.score) w.best=null; if(w.today===R) w.today=null; } }
+    else if(a.j?.error==='name') net.badName=true;
+    else if(a.status===400&&a.j?.error!=='rules'){ if(w.today) w.today=null; else w.best=null; }   // the server will never take this one
+    else { net.state='full'; if(a.status===429) more=30; }
+    if(a.ok&&(w.best||w.today)) more=22;
+  }catch(e){ net.state='full'; }
+  net.busy=false; save(); if(more) setTimeout(post8,more*1000); await readBoard();
+}
+function keepRound(best,todayBest){ // remember the moves of a round worth posting
+  if(!online||!S.log||(!best&&!todayBest)) return; const R={rules:RULES,seed:S.seed,day:S.day,date:S.daily||null,score:Math.floor(S.score),log:S.log.slice()};
+  if(best) prof.wait.best=R; if(todayBest) prof.wait.today=R;
+}
+const putUp=()=>online?post8():sync();
+/* ---- The board inside Claude ---- */
+async function sendRow(path,row){ const w=()=>net.db.doc(path).set({name:row.name,score:row.score,day:row.day,...(row.dd?{dd:row.dd,ds:row.ds}:{})}); try{ await w(); }catch(e){ if(e?.code!=='unavailable') throw e; await new Promise(z=>setTimeout(z,700+Math.random()*600)); await w(); } }
 async function sync(){ // put my best score on the shared board, once, and only if it is better or the name changed
   if(net.db&&net.id&&!net.own) return mine().catch(()=>{});
   if(!net.db||!net.id||net.can===false||net.busy||!net.own||!prof.name||!prof.best) return;
-  const o=net.own, up=prof.best>(o.score||0), row={name:prof.name,score:up?prof.best:o.score,day:up?prof.bestDay:o.day}; if(!up&&o.name===prof.name) return;
+  const o=net.own, up=prof.best>(o.score||0), d=prof.dd, ud=d.date===today8()&&d.score>0&&(o.dd!==d.date||d.score>(o.ds||0));
+  const row={name:prof.name,score:up?prof.best:o.score,day:up?prof.bestDay:o.day,dd:ud?d.date:o.dd,ds:ud?d.score:o.ds}; if(!up&&!ud&&o.name===prof.name) return;
   net.busy=true; try{ await sendRow('scores/'+net.id,row); net.own=row; if(net.state==='full') net.state='on'; }catch(e){ if(e?.code==='invalid_argument') net.can=false; else net.state='full'; } net.busy=false; drawBoard();
 }
 async function connect(){ // the board shows as soon as it can be read; who is looking is worked out alongside, since that can take a while
+  if(online) return post8().then(()=>net.read||readBoard());
   try{
     if(!window.claude?.use) throw 0; const who=claude.use('user'), db=await claude.use('db'); if(!db) throw 0; net.db=db;
     const late=setTimeout(()=>{ if(net.state==='wait'){ net.state='late'; drawBoard(); } },10000);
@@ -1247,47 +1380,82 @@ async function mine(){ // my own row, read fresh, so an older score never replac
   if(d.metadata?.fromCache){ if(net.state!=='on'||net.rows.length>99) return; net.own=net.rows.find(q=>q.id===net.id)||{}; } else net.own=d.exists?{...d.data()}:{};
    if(!prof.name&&net.own.name){ prof.name=cleanName(net.own.name); $('nm').value=$('nm').value||prof.name; save(); } sync();
 }
-$('nf').addEventListener('submit',e=>{ e.preventDefault(); const n=cleanName($('nm').value); if(!n){ $('nN').textContent='Type a nickname first.'; return; } prof.name=n; $('nm').value=n; save(); $('nN').textContent=net.db&&net.can!==false?'Saved. Everyone who opens the game can see this name.':'Saved on this device. Your score code will carry this name.'; $('nm').blur(); sync(); drawBoard(); });
+$('nf').addEventListener('submit',e=>{ e.preventDefault(); const n=cleanName($('nm').value); if(!n){ $('nN').textContent=txt('Type a nickname first.'); return; } prof.name=n; $('nm').value=n; save(); net.badName=false; $('nN').textContent=txt(online||net.db&&net.can!==false?'Saved. Everyone who opens the game can see this name.':'Saved on this device. Your score code will carry this name.'); $('nm').blur(); putUp(); drawBoard(); });
 $('cf').addEventListener('submit',async e=>{
-  e.preventDefault(); const row=readCode($('cd').value), say=t=>$('cN').textContent=t; if(!row) return say('That code is not complete. Ask your friend to copy it again.');
-  const old=prof.friends.find(f=>f.id===row.id); if(old&&old.score>=row.score) say(`${row.name} already has ${old.score.toLocaleString('en-US')} here.`); else { prof.friends=[row,...prof.friends.filter(f=>f.id!==row.id)].slice(0,50); save(); say(`Added ${row.name} with ${row.score.toLocaleString('en-US')}.`); }
+  e.preventDefault(); const row=readCode($('cd').value), say=t=>$('cN').textContent=t; if(!row) return say(txt('That code is not complete. Ask your friend to copy it again.'));
+  const old=prof.friends.find(f=>f.id===row.id); if(old&&old.score>=row.score) say(txt('{0} already has {1} here.',row.name,num(old.score))); else { prof.friends=[row,...prof.friends.filter(f=>f.id!==row.id)].slice(0,50); save(); say(txt('Added {0} with {1}.',row.name,num(row.score))); }
   $('cd').value=''; drawBoard();
-  if(net.admin&&net.db){ const on=net.rows?.find(q=>q.id===row.id); if(!on||on.score<row.score) try{ await sendRow('scores/'+row.id,row); say(`Added ${row.name} to the shared board.`); }catch(e){ say(`${row.name} is saved on this device, but not on the shared board. Try again later.`); } }
+  if(net.admin&&net.db){ const on=net.rows?.find(q=>q.id===row.id); if(!on||on.score<row.score) try{ await sendRow('scores/'+row.id,row); say(txt('Added {0} to the shared board.',row.name)); }catch(e){ say(txt('{0} is saved on this device, but not on the shared board. Try again later.',row.name)); } }
 });
 $('rows').addEventListener('click',async e=>{
   const id=e.target.dataset?.rm; if(!id) return; if(sure!==id){ sure=id; drawBoard(); $('rows').querySelector(`[data-rm="${CSS.escape(id)}"]`)?.focus(); return; }
   sure=''; prof.friends=prof.friends.filter(f=>f.id!==id); save(); if(net.admin&&net.rows?.some(q=>q.id===id)) try{ await net.db.doc('scores/'+id).delete(); }catch(e){ net.state='full'; } drawBoard();
 });
 $('cp').addEventListener('click',async()=>{
-  const t=`I scored ${prof.best.toLocaleString('en-US')} in City on the Edge. My score code: ${scoreCode()}`;
-  try{ await navigator.clipboard.writeText(t); $('cp').textContent='Copied. Now send it to a friend'; }catch(e){ const i=$('cpT'); i.hidden=false; i.className='wide'; i.value=t; i.focus(); i.select(); $('cp').textContent='Copy the text below'; }
+  const t=txt('I scored {0} in City on the Edge. My score code: {1}',num(prof.best),scoreCode());
+  try{ await navigator.clipboard.writeText(t); $('cp').textContent=txt('Copied. Now send it to a friend'); }catch(e){ const i=$('cpT'); i.hidden=false; i.className='wide'; i.value=t; i.focus(); i.select(); $('cp').textContent=txt('Copy the text below'); }
 });
 
+/* ================= A picture of your score, to post ================= */
+let pic=null, picUrl='', saver=null;
+const niceDate=d=>{ const [,m,n]=d.split('-').map(Number); return lang==='mn'?`${m}-р сарын ${n}`:`${n} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]}`; };
+const brag=()=>txt(S.daily?'I scored {0} in today\'s City on the Edge challenge. Can you beat me?':'I scored {0} in City on the Edge. Can you beat me?',num(S.score));
+async function openShare(){
+  openPage('share'); const mine=S; pic=null; $('shI').hidden=$('shG').hidden=$('shS').hidden=$('shH').hidden=true; $('shN').hidden=false; $('shN').textContent=txt('Painting your picture…'); $('shL').textContent=txt('Copy link');
+  await new Promise(z=>setTimeout(z,60));
+  try{
+    const c=await shareCard({title:txt('City on the Edge'),place:'Улаанбаатар',head:$('eH').textContent,day:S.day,dayName:S.daily?txt('Daily challenge, {0}',niceDate(S.daily)):txt(DAY[S.day].n),score:num(S.score),scoreWord:txt('Score'),
+      stats:[[txt('Trust'),String(Math.ceil(S.trust))],[txt('People moved'),num(S.n.rode)],[txt('Best combo'),'×'+S.n.combo]],badges:BADGES.filter(b=>b.ok(S)).map(b=>txt(b.n)),name:prof.name,dare:txt('Can you beat me?'),link:HOME.slice(8,-1),won:S.over>0,S});
+    const blob=await new Promise(z=>c.toBlob(z,'image/png')); if(!blob) throw 0; if(S!==mine) return;
+    pic=new File([blob],'city-on-the-edge.png',{type:'image/png'}); if(picUrl) URL.revokeObjectURL(picUrl); picUrl=URL.createObjectURL(blob);
+    $('shI').src=picUrl; $('shI').hidden=false; $('shN').hidden=true; $('shH').hidden=!matchMedia('(hover:none)').matches;
+    $('shG').hidden=!navigator.canShare?.({files:[pic]}); if(window.claude){ saver=saver||await claude.use?.('downloads'); $('shS').hidden=!saver; } else $('shS').hidden=false;
+  }catch(e){ $('shN').hidden=false; $('shN').textContent=txt('The picture could not be made on this device.'); }
+}
+
 /* ================= Screens ================= */
-function show(id){ for(const o of ['start','pause','end','rewards','board']) $(o).hidden=o!==id; $('app').inert=!!id; }
-function openPage(id){ back=mode==='end'?'end':'start'; show(id); $(id).scrollTop=0; if(id==='rewards') drawRewards(); else { sure=''; $('nm').value=$('nm').value||prof.name; $('cpT').hidden=true; drawBoard(); } $(id).querySelector('[data-back]').focus({preventScroll:true}); }
-function closePage(){ const id=['rewards','board'].find(k=>!$(k).hidden); if(!id) return; show(back); boardLabel(); $((id==='rewards'?'rw':'lb')+(back==='end'?2:1)).focus({preventScroll:true}); }
-function reset(){ S=newGame(undefined,prof.day); hinted=0; shown=0; pops=[]; rings=[]; puffs=[]; shake=0; vis.flash=vis.haze=0; toastT=0; $('toast').classList.remove('s'); hudT=0; }
-function drawDays(){ $('dayP').textContent=DAY[prof.day].p; $('days').innerHTML=DAY_IDS.map(k=>`<button data-d="${k}" aria-pressed="${k===prof.day}">${svg(DAY[k].i)}${DAY[k].n}</button>`).join(''); }
-function menu(){ mode='menu'; reset(); S.tut=1; if(artDay!==prof.day) layout(); drawDays(); show('start'); $('go1').textContent=prof.seen?'Start the day':'Learn in 30 seconds'; $('go2').textContent=prof.seen?'Show the tutorial':'Skip, just play'; $('best0').textContent=prof.best?'Best score: '+prof.best.toLocaleString('en-US'):''; boardLabel(); }
-function play(){ tut=null; $('coach').hidden=true; prof.seen=true; save(); reset(); mode='play'; show(null); toast(DAY[prof.day].hi,2.2); }
+const PAGES={rewards:'rw',board:'lb',share:'sh'};   // screens with a Back button, and the buttons that open them
+function show(id){ for(const o of ['start','pause','end','rewards','board','share']) $(o).hidden=o!==id; $('app').inert=!!id; }
+function openPage(id){ back=mode==='end'?'end':'start'; show(id); $(id).scrollTop=0; if(id==='rewards') drawRewards(); if(id==='board'){ sure=''; tab=prof.daily?'today':'best'; $('nm').value=$('nm').value||prof.name; $('cpT').hidden=true; drawBoard(); if(online){ if(net.state==='full'||prof.wait.best||prof.wait.today) post8(); if(Date.now()-net.read>15000) readBoard(); } } $(id).querySelector('[data-back]').focus({preventScroll:true}); }
+function closePage(){ const id=Object.keys(PAGES).find(k=>!$(k).hidden); if(!id) return; show(back); boardLabel(); $(PAGES[id]+(id==='share'?1:back==='end'?2:1)).focus({preventScroll:true}); }
+function reset(){ // a fresh round. The daily challenge takes its day and its events from today's date
+  const d=prof.daily?daily(today8()):null; if(d) prof.day=d.day; S=newGame(d?.seed,prof.day); S.daily=d?d.date:''; if(artDay!==prof.day) layout();
+  hinted=0; shown=0; pops=[]; rings=[]; puffs=[]; shake=0; vis.flash=vis.haze=0; toastT=0; $('toast').classList.remove('s'); hudT=0; }
+function setLang(l){ // the words on the buttons are written in English in the page, and swapped here
+  lang=l; document.documentElement.lang=l; $('lang').textContent=l==='mn'?'English':'Монгол'; $('lang').lang=l==='mn'?'en':'mn';
+  for(const e of document.querySelectorAll('[data-t]')) e.textContent=txt(e.dataset.t); for(const [a,k] of [['aria-label','l'],['placeholder','p'],['alt','a']]) for(const e of document.querySelectorAll(`[data-${k}w]`)) e.setAttribute(a,txt(e.dataset[k+'w']));
+  $('keys').innerHTML=l==='mn'?'<b>1–5</b> дүүрэг, <b>B</b> автобус, <b>R</b> засварчин, <b>C</b> тог салгах, <b>O</b> дээд хүч, <b>V</b> батарей, <b>L</b> чиглэл, <b>Space</b> зогсоох':keysEn;
+  for(const n of [1,2]) $('rw'+n).innerHTML=svg('medal')+txt('Rewards'); $('menu1').innerHTML=svg('day')+txt('Change day'); drawKeys(); setSound(snd,1);
+}
+const keysEn=$('keys').innerHTML;
+for(const e of document.querySelectorAll('#start *,#pause *,#end *,#rewards *,#board *,#share *,#app *')){ if(!e.children.length&&MN[e.textContent]) e.dataset.t=e.textContent; for(const [a,k] of [['aria-label','lw'],['placeholder','pw'],['alt','aw']]) if(MN[e.getAttribute(a)]) e.dataset[k]=e.getAttribute(a); }
+function drawDays(){
+  $('dayP').textContent=prof.daily?txt('Today: {0}. Everyone gets the same events. How high can you score?',txt(DAY[prof.day].n)):txt(DAY[prof.day].p);
+  $('days').innerHTML=[...DAY_IDS,'daily'].map(k=>`<button data-d="${k}" aria-pressed="${k===(prof.daily?'daily':prof.day)}">${svg(DAY[k]?DAY[k].i:'star')}${txt(DAY[k]?DAY[k].n:'Daily challenge')}</button>`).join('');
+}
+function menu(){
+  mode='menu'; reset(); S.tut=1; drawDays(); show('start'); $('go1').textContent=txt(!prof.seen?'Learn in 30 seconds':prof.daily?'Start the challenge':'Start the day'); $('go2').textContent=txt(prof.seen?'Show the tutorial':'Skip, just play');
+  const t=prof.dd.date===today8()?prof.dd.score:0; $('best0').textContent=prof.daily&&t?txt('Best today: {0}',num(t)):prof.best?txt('Best score: {0}',num(prof.best)):''; boardLabel();
+}
+function play(){ tut=null; $('coach').hidden=true; prof.seen=true; save(); reset(); mode='play'; show(null); toast(txt(DAY[prof.day].hi),2.2); }
 function learn(){ reset(); S.tut=1; mode='tut'; show(null); $('coach').hidden=false; lesson(0); }
 function pause(){ if(mode!=='play'&&mode!=='tut') return; was=mode; mode='paused'; quiet(); show('pause'); }
 function resume(){ if(mode!=='paused') return; mode=was; show(null); }
 function finish(){
   mode='end'; quiet(); const sc=Math.floor(S.score), win=S.over>0, nb=sc>prof.best; if(nb){ prof.best=sc; prof.bestDay=S.day; }
-  const won=BADGES.filter(b=>!prof.badges.includes(b.id)&&b.ok(S)); prof.badges.push(...won.map(b=>b.id)); save(); sync(); boardLabel();
-  $('won').innerHTML=won.map(b=>`<div class="won">${svg('medal')}<span><b>${b.n}</b><br>${giftName(b)} unlocked</span><button data-k="${b.gift[0]}" data-v="${b.gift[1]}" aria-label="Use ${giftName(b)}">Use</button></div>`).join('');
-  $('eH').textContent=win?'The city made it to midnight':'The city lost its trust in you';
-  $('eP').textContent=(win?`You finished with ${Math.ceil(S.trust)} trust`:`You held on until ${clock(S.t)}`)+` and moved ${S.n.rode.toLocaleString('en-US')} people.`;
-  $('nb').hidden=!nb; $('eS').textContent=sc.toLocaleString('en-US'); $('eB').textContent=prof.best.toLocaleString('en-US');
-  const top=a=>a.indexOf(Math.max(...a)), rows=[
-    ['blackout','bolt',S.lost.blackout,`Blackouts. ${NAME[top(S.darkBy)]} was dark for ${Math.round(Math.max(...S.darkBy))} s`],
-    ['crowd','people',S.lost.crowd,`Crowded stops, worst in ${NAME[top(S.crowdBy)]}`],
-    ['cut','power',S.lost.cut,`Power you cut, mostly in ${NAME[top(S.cutBy)]}`]].filter(r=>r[2]>=1).sort((a,b)=>b[2]-a[2]);
-  $('why').innerHTML=rows.length?rows.map(r=>`<div>${svg(r[1])}<span>${r[3]}</span><b>-${Math.round(r[2])} trust</b><u style="width:${Math.round(r[2]/rows[0][2]*100)}%"></u></div>`).join(''):'Almost nothing. A very smooth day.';
-  const f=S.first?`Trouble began at ${clock(S.first.t)}, when ${S.first.why} and ${NAME[S.first.d]} went dark. `:'';
-  $('tip').textContent=f+({blackout:S.n.plant>1?'Next time, stop overdrive while the risk is still low.':'Next time, use the battery or a short power cut before the countdown ends.',crowd:'Next time, send a bus when the crowd badge turns yellow.',cut:`Next time, turn districts back on within ${TUNE.coldAfter} seconds, before ${S.day==='naadam'?'people lose patience':'homes freeze'}.`}[rows[0]?.[0]]||'Try for a higher combo next time.');
+  if(S.daily&&prof.dd.date!==S.daily) prof.dd={date:S.daily,score:0}; const nt=S.daily&&sc>prof.dd.score; if(nt) prof.dd.score=sc; keepRound(nb,nt);
+  const won=BADGES.filter(b=>!prof.badges.includes(b.id)&&b.ok(S)); prof.badges.push(...won.map(b=>b.id)); save(); putUp(); boardLabel();
+  $('won').innerHTML=won.map(b=>`<div class="won">${svg('medal')}<span><b>${txt(b.n)}</b><br>${txt('{0} unlocked',giftName(b))}</span><button data-k="${b.gift[0]}" data-v="${b.gift[1]}" aria-label="${txt('Use {0}',giftName(b))}">${txt('Use')}</button></div>`).join('');
+  $('eH').textContent=txt(win?'The city made it to midnight':'The city lost its trust in you');
+  $('eP').textContent=txt(win?'You finished with {0} trust and moved {1} people.':'You held on until {0} and moved {1} people.',win?Math.ceil(S.trust):clock(S.t),num(S.n.rode));
+  $('nb').hidden=!nb&&!nt; $('nb').textContent=txt(nb?'New best score':'Your best today'); $('eS').textContent=num(sc); $('eB').textContent=num(S.daily?prof.dd.score:prof.best); $('eB').nextElementSibling.textContent=txt(S.daily?'Best today':'Best');
+  const top=a=>a.indexOf(Math.max(...a)), at=a=>txt(NAME[top(a)]), rows=[
+    ['blackout','bolt',S.lost.blackout,txt('Blackouts. {0} was dark for {1} s',at(S.darkBy),Math.round(Math.max(...S.darkBy)))],
+    ['crowd','people',S.lost.crowd,txt('Crowded stops, worst in {0}',at(S.crowdBy))],
+    ['cut','power',S.lost.cut,txt('Power you cut, mostly in {0}',at(S.cutBy))]].filter(r=>r[2]>=1).sort((a,b)=>b[2]-a[2]);
+  $('why').innerHTML=rows.length?rows.map(r=>`<div>${svg(r[1])}<span>${r[3]}</span><b>${txt('-{0} trust',Math.round(r[2]))}</b><u style="width:${Math.round(r[2]/rows[0][2]*100)}%"></u></div>`).join(''):txt('Almost nothing. A very smooth day.');
+  const f=S.first?txt('Trouble began at {0}, when {1} and {2} went dark.',clock(S.first.t),txt(S.first.why),txt(NAME[S.first.d]))+' ':'', w=rows[0]?.[0];
+  $('tip').textContent=f+(w==='blackout'?txt(S.n.plant>1?'Next time, stop overdrive while the risk is still low.':'Next time, use the battery or a short power cut before the countdown ends.'):w==='crowd'?txt('Next time, send a bus when the crowd badge turns yellow.'):w==='cut'?txt(S.day==='naadam'?'Next time, turn districts back on within {0} seconds, before people lose patience.':'Next time, turn districts back on within {0} seconds, before homes freeze.',TUNE.coldAfter):txt('Try for a higher combo next time.'));
   hudT=0; hud(); show('end'); $('end').scrollTop=0; const a=$('again'); a.disabled=true; setTimeout(()=>{ a.disabled=false; if(mode==='end'&&!$('end').hidden) a.focus({preventScroll:true}); },500);
   arp(win?[523,659,784,1047,1319]:[392,330,262,196],win?.1:.17,.35);
 }
@@ -1303,12 +1471,16 @@ $('ban').addEventListener('click',e=>{ if(e.target.closest('[data-rush]')) press
 const tap=(id,f)=>$(id).addEventListener('click',e=>{ f(); if(e.detail) $(id).blur(); });
 tap('go1',()=>prof.seen?play():learn()); tap('go2',()=>prof.seen?learn():play()); tap('skip',play); tap('res',resume); tap('rst',()=>was==='tut'?learn():play()); tap('again',play); tap('pz',pause); tap('menu1',menu); tap('menu2',menu); for(const n of [1,2]){ tap('rw'+n,()=>openPage('rewards')); tap('lb'+n,()=>openPage('board')); }
 for(const e of document.querySelectorAll('[data-back]')){ e.innerHTML=svg('back'); e.addEventListener('click',closePage); }
-for(const n of [1,2]) $('rw'+n).innerHTML=svg('medal')+'Rewards'; $('menu1').innerHTML=svg('day')+'Change day';
-$('days').addEventListener('click',e=>{ const b=e.target.closest('[data-d]'); if(!b||b.dataset.d===prof.day) return; prof.day=b.dataset.d; save(); menu(); $('days').querySelector('[aria-pressed=true]').focus({preventScroll:true}); arp([523,784],.06); });
+tap('sh1',openShare); tap('lang',()=>{ prof.lang=lang==='mn'?'en':'mn'; save(); setLang(prof.lang); menu(); });
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(b){ tab=b.dataset.tab; drawBoard(); } });
+$('shG').addEventListener('click',()=>{ if(pic) navigator.share({files:[pic],text:brag()+' '+HOME}).catch(()=>{}); });
+$('shS').addEventListener('click',()=>{ if(!pic) return; if(saver) return saver.save({filename:pic.name,data:pic}).catch(()=>{}); const a=document.createElement('a'); a.href=picUrl; a.download=pic.name; a.click(); });
+$('shL').addEventListener('click',async()=>{ const t=brag()+' '+HOME; try{ await navigator.clipboard.writeText(t); $('shL').textContent=txt('Copied'); }catch(e){ $('shN').hidden=false; $('shN').textContent=t; } });
+$('days').addEventListener('click',e=>{ const b=e.target.closest('[data-d]'); if(!b||b.getAttribute('aria-pressed')==='true') return; prof.daily=b.dataset.d==='daily'; if(!prof.daily) prof.day=b.dataset.d; menu(); save(); $('days').querySelector('[aria-pressed=true]').focus({preventScroll:true}); arp([523,784],.06); });
 $('rewards').addEventListener('click',e=>{ const b=e.target.closest('.rw'); if(!b||b.disabled) return; const y=$('rewards').scrollTop; wear(b.dataset.k,b.dataset.v); drawRewards(); $('rewards').scrollTop=y; $('rewards').querySelector(`[data-v="${b.dataset.v}"]`).focus({preventScroll:true}); arp([523,784],.06); });
-$('won').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; wear(b.dataset.k,b.dataset.v); for(const o of $('won').querySelectorAll('button')) if(o.dataset.k===b.dataset.k) o.textContent=o===b?'In use':'Use'; arp([523,784],.06); }); for(const id of ['snd','snd1','snd2']) tap(id,()=>setSound(!snd));
+$('won').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; wear(b.dataset.k,b.dataset.v); for(const o of $('won').querySelectorAll('button')) if(o.dataset.k===b.dataset.k) o.textContent=txt(o===b?'In use':'Use'); arp([523,784],.06); }); for(const id of ['snd','snd1','snd2']) tap(id,()=>setSound(!snd));
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='Escape'&&!(($('rewards').hidden)&&$('board').hidden)) return closePage(); const live=mode==='play'||mode==='tut';
+  if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='Escape'&&Object.keys(PAGES).some(k=>!$(k).hidden)) return closePage(); const live=mode==='play'||mode==='tut';
   if(e.code==='Space'){ if(live||mode==='paused'){ e.preventDefault(); if(!e.repeat) live?pause():resume(); } return; }
   if(!live||e.repeat) return; const n=+e.key; if(n>=1&&n<=5) return press('select',null,n-1);
   if(e.key==='Escape'&&S.draw) return press('nodraw');
@@ -1336,16 +1508,17 @@ function frame(t){
 }
 const sizeWatch=new ResizeObserver(()=>{ const r=$('map').getBoundingClientRect(); if(r.width!==W||r.height!==H) layout(); });
 document.fonts?.load('700 10px "Golos Text"','ДРАГОНҮӨ').then(f=>{ if(f.length&&bg) layout(); }).catch(()=>{});
+const zone=()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){ return ''; } };
 let up=false;
 function boot(d){
   if(up) return; up=true;
-  const old=d&&d.S&&d.S.d&&!d.S.over&&!d.S.tut&&DAY[d.S.day||'winter']; load(); setSound(false); $('pz').innerHTML=svg('pause'); if(old) prof.day=d.S.day||'winter'; menu(); connect();
+  const old=d&&d.S&&d.S.d&&!d.S.over&&!d.S.tut&&DAY[d.S.day||'winter']; load(); setLang(prof.lang||(/^mn/i.test(navigator.language||'')||/Ulaanbaatar|Ulan_Bator|Hovd|Choibalsan/.test(zone())?'mn':'en')); $('pz').innerHTML=svg('pause'); if(old){ prof.day=d.S.day||'winter'; prof.daily=!!d.S.daily; } menu(); connect();
   if(d&&d.nm) $('nm').value=String(d.nm).slice(0,14); if(d&&d.cd) $('cd').value=String(d.cd);
-  if(old){ S=d.S; S.day=prof.day; S.n.combo=S.n.combo||S.combo; if(!S.k) S.log=null; was='play'; mode='paused'; show('pause'); }
+  if(old){ S=d.S; S.day=prof.day; S.n.combo=S.n.combo||S.combo; if(!S.k) S.log=null; S.daily=S.daily||''; if(artDay!==prof.day) layout(); was='play'; mode='paused'; show('pause'); }
   hud(); sizeWatch.observe($('map')); requestAnimationFrame(t=>{ prev=t; frame(t); });
 }
 // For testing only
-window.cityTest={TUNE,act,step,newGame,move,replay,daily,dateAt,ACTS,get S(){return S;},set S(v){S=v;},get mode(){return mode;},get frameQuality(){return maxDpr;},quiet(f){ const e=emit; emit=()=>{}; try{ return f(); } finally{ emit=e; } },supply,demand,strainRate,jobs,atRisk,eta,needOf,batMax,active,prof,net,DAY,EVT,BADGES,layout,readCode,scoreCode,get pos(){return pos;},get sc(){return sc;}};
+window.cityTest={txt,MN,missed,setLang,finish,boardRows,TUNE,act,step,newGame,move,replay,daily,dateAt,ACTS,get S(){return S;},set S(v){S=v;},get mode(){return mode;},get frameQuality(){return maxDpr;},quiet(f){ const e=emit; emit=()=>{}; try{ return f(); } finally{ emit=e; } },supply,demand,strainRate,jobs,atRisk,eta,needOf,batMax,active,prof,net,DAY,EVT,BADGES,layout,readCode,scoreCode,get pos(){return pos;},get sc(){return sc;}};
 // If a new version of the page arrives while you play, your round comes back paused.
 const hot=window.claude?.hot; hot?.snapshot?.(()=>({S:(mode==='play'||(mode==='paused'&&was==='play'))?S:null,nm:$('nm').value,cd:$('cd').value}));
 if(hot?.ready) hot.ready(boot); else boot(hot?.data);
