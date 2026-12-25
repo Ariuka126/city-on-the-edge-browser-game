@@ -9,7 +9,7 @@
 | 5. Daily challenge and leaderboard screen | Integrator | `index.html`, `tests/online.js` | Merged | Same date gives the same events everywhere. Works offline and sends scores later |
 | 6. Review and release | Integrator | all | Merged | All tests pass, two full rounds played in real time without errors |
 | 7. Public link | Owner of the repository | GitHub settings | Blocked | Next action: Settings, Pages, Deploy from a branch, `main`, `/ (root)`, Save |
-| 9. Update the version inside Claude | Integrator | the Claude artifact | Running | The owner said yes to combining. Electric buses, spreading blackouts, rush hours, failing transformers, the Electric upgrade and the Firebreak badge are in this version (rules 3), checked by `tests/spread.js`. Next action: put the combined game back into Claude |
+| 9. Update the version inside Claude | Integrator | the Claude artifact | Done | The owner said yes to combining. Electric buses, spreading blackouts, rush hours, failing transformers, the Electric upgrade and the Firebreak badge are in this version (rules 3), checked by `tests/spread.js`. The version inside Claude is now the same file, and the leaderboard server runs the same rules |
 | 8. Test with three friends | Owner of the repository | `docs/friend-test.md` | Ready after card 7 | Notes from three people |
 
 ## Worth remembering
