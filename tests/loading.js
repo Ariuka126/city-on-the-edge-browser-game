@@ -1,0 +1,3 @@
+// Measures how long the game takes to open on a slow phone.
+const path=require('path'),GAME='file://'+path.join(__dirname,'..','index.html'),shot=f=>path.join(__dirname,'shots',f);
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:760},deviceScaleFactor:3,hasTouch:true,isMobile:true});const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:4});const t=Date.now();await p.goto(GAME);await p.waitForFunction(()=>document.querySelector('#go1').textContent);console.log('ready on slow phone in',Date.now()-t,'ms');await b.close()})();
