@@ -9,6 +9,7 @@
 | 5. Daily challenge and leaderboard screen | Integrator | `index.html`, `tests/online.js` | Merged | Same date gives the same events everywhere. Works offline and sends scores later |
 | 6. Review and release | Integrator | all | Merged | All tests pass, two full rounds played in real time without errors |
 | 7. Public link | Owner of the repository | GitHub settings | Blocked | Next action: Settings, Pages, Deploy from a branch, `main`, `/ (root)`, Save |
+| 9. Update the version inside Claude | Integrator | the Claude artifact | Blocked | It was changed outside this repository on 25 December (electric buses, spreading blackouts, rush hours). Next action: the owner decides whether to bring those into this version |
 | 8. Test with three friends | Owner of the repository | `docs/friend-test.md` | Ready after card 7 | Notes from three people |
 
 ## Worth remembering
